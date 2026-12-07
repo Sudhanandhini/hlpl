@@ -1,0 +1,97 @@
+---
+import { url } from "../lib/url";
+import { VERTICALS } from "../data/catalog";
+// Solutions page: the five business verticals as image panels in one row.
+// Hover, focus or tap a panel to expand it and show its content; the first one starts open.
+// Phones/tablets: panels stack and all content is shown.
+---
+
+<section class="sp" aria-label="Solutions by business vertical">
+  <div class="wrap">
+    <div class="sp-row" data-sp>
+      {
+        VERTICALS.map((v, n) => {
+          const cta = v.solution.href
+            ? { href: v.solution.href, attrs: { target: "_blank", rel: "noopener" } }
+            : { href: url("/solutions/#finder"), attrs: { "data-finder-vertical": v.id } };
+          return (
+            <article class={`sp-panel${n === 0 ? " on" : ""}`} id={v.id} data-rv style={`--d:${(n * 0.08).toFixed(2)}s`}>
+              <img class="sp-img" src={url(`/images/${v.image.img}.webp`)} alt={v.image.alt} loading={n < 2 ? "eager" : "lazy"} />
+              <span class="sp-shade" aria-hidden="true" />
+
+              <button class="sp-tab" type="button" aria-expanded={n === 0 ? "true" : "false"} aria-controls={`sp-${v.id}`}>
+                <span class="sp-tab-num">{v.num}</span>
+                <span class="sp-tab-name">{v.name}</span>
+                <span class="sp-tab-plus" aria-hidden="true" />
+              </button>
+
+              <div class="sp-body" id={`sp-${v.id}`}>
+                <span class="sp-ghost" aria-hidden="true">{v.num}</span>
+                <span class="sp-kicker sp-a" style="--a:0">
+                  {v.num}. {v.name}
+                </span>
+                <h2 class="sp-a" style="--a:1">{v.solution.title}</h2>
+                {v.solution.body.map((para, i) => (
+                  <p class="sp-text sp-a" style={`--a:${2 + i}`}>
+                    {para}
+                  </p>
+                ))}
+                <div class="sp-a" style="--a:4">
+                  <h3>Key Solution Areas</h3>
+                  <ul class="sp-areas">
+                    {v.solution.challenges.map((c, i) => (
+                      <li style={`--i:${i}`}>{c.name}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div class="sp-act sp-a" style="--a:5">
+                  <a href={cta.href} class="btn btn-white" {...cta.attrs}>
+                    {v.solution.cta}
+                    {v.solution.href && <span class="sr"> (opens SERICARE website)</span>}
+                    <svg class="chev"><use href="#i-chev" /></svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  const row = document.querySelector<HTMLElement>("[data-sp]");
+  if (row) {
+    const panels = [...row.querySelectorAll<HTMLElement>(".sp-panel")];
+    const wide = matchMedia("(min-width: 901px)");
+
+    const open = (panel: HTMLElement) => {
+      panels.forEach((p) => {
+        const on = p === panel;
+        p.classList.toggle("on", on);
+        p.querySelector(".sp-tab")?.setAttribute("aria-expanded", String(on));
+      });
+    };
+
+    panels.forEach((p) => {
+      // small delay so sweeping the mouse across the row doesn't flicker through every panel
+      let timer = 0;
+      p.addEventListener("mouseenter", () => {
+        if (!wide.matches) return;
+        timer = window.setTimeout(() => open(p), 90);
+      });
+      p.addEventListener("mouseleave", () => clearTimeout(timer));
+      p.addEventListener("focusin", () => wide.matches && open(p));
+      p.querySelector(".sp-tab")?.addEventListener("click", () => open(p)); // touch + keyboard
+    });
+
+    // links like /solutions/#poultry open that panel
+    const fromHash = () => {
+      const p = panels.find((x) => "#" + x.id === location.hash);
+      if (p) open(p);
+    };
+    addEventListener("hashchange", fromHash);
+    fromHash();
+  }
+</script>

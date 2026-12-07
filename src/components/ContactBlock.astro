@@ -1,0 +1,82 @@
+---
+import EnquiryForm from "./EnquiryForm.tsx";
+import { SITE } from "../data/site";
+// Contact page body (white theme): contact cards overlapping the hero, then the
+// "what happens next" timeline beside the enquiry form.
+
+type Props = { showHead?: boolean };
+const { showHead = true } = Astro.props;
+
+const STEPS = ["You send your enquiry", "The right business team reviews it", "We call or email you back", "A technical expert follows up if needed"];
+const CARDS = [
+  { icon: "i-pin", label: "Visit", value: `${SITE.locality}, ${SITE.region}, India` },
+  { icon: "i-phone", label: "Call", value: SITE.phone, href: SITE.phoneHref },
+  { icon: "i-mail", label: "Email", value: SITE.email, href: `mailto:${SITE.email}` },
+];
+---
+
+<section class="ct" id="contact">
+  <div class="wrap">
+    <ul class="ct-cards">
+      {
+        CARDS.map((c, i) => {
+          const Tag = c.href ? "a" : "div";
+          return (
+            <li data-rv style={`--d:${(i * 0.1).toFixed(1)}s`}>
+              <Tag class="ct-card" href={c.href}>
+                <span class="ct-ico" aria-hidden="true">
+                  <svg>
+                    <use href={`#${c.icon}`} />
+                  </svg>
+                </span>
+                <span class="ct-card-txt">
+                  <small>{c.label}</small>
+                  <strong>{c.value}</strong>
+                </span>
+                {c.href && (
+                  <span class="ct-card-go" aria-hidden="true">
+                    <svg class="chev">
+                      <use href="#i-chev" />
+                    </svg>
+                  </span>
+                )}
+              </Tag>
+            </li>
+          );
+        })
+      }
+    </ul>
+
+    <div class="ct-grid">
+      <div class="ct-side">
+        {
+          showHead && (
+            <>
+              <span class="ct-kicker" data-rv>
+                Contact HLPL
+              </span>
+              <h2 data-rv style="--d:.08s">
+                How can we help?
+              </h2>
+            </>
+          )
+        }
+        <p class="ct-lede" data-rv style="--d:.1s">Tell us about your business area and requirement. Here is what happens next:</p>
+        <ol class="ct-steps" data-rv style="--d:.15s">
+          {
+            STEPS.map((s, i) => (
+              <li style={`--i:${i}`}>
+                <span class="ct-step-n">{String(i + 1).padStart(2, "0")}</span>
+                <span class="ct-step-t">{s}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+
+      <div class="ct-form" data-rv style="--d:.1s">
+        <EnquiryForm client:visible />
+      </div>
+    </div>
+  </div>
+</section>

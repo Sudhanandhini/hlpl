@@ -1,0 +1,19 @@
+---
+import { contactHref, SITE } from "../data/site";
+// Compact enquiry prompt; the full form lives only on the contact page
+type Props = { text?: string; label?: string; type?: string };
+const { text = "Have a question or requirement? Our team will get back to you.", label = "Send an enquiry", type } = Astro.props;
+---
+
+<section class="enq-cta">
+  <div class="wrap">
+    <div class="enq-cta-in" data-rv>
+      <span class="enq-cta-ico" aria-hidden="true"><svg><use href="#i-msg" /></svg></span>
+      <div class="enq-cta-copy">
+        <p>{text}</p>
+        <a href={SITE.phoneHref} class="enq-cta-call">or call {SITE.phone}</a>
+      </div>
+      <a href={contactHref({ type })} class="btn btn-solid">{label} <svg class="chev"><use href="#i-chev" /></svg></a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,23 @@
+---
+import { url } from "../lib/url";
+type Props = { title?: string; text?: string; href?: string; label?: string };
+const {
+  title = "Not sure which product you need?",
+  text = "Tell us your crop, animal or pond and the problem you're facing. The right HLPL team will get back to you.",
+  href = "/contact/#enquiry",
+  label = "Send an enquiry",
+} = Astro.props;
+---
+
+<section class="cta-band">
+  <div class="wrap cta-band-in">
+    <div>
+      <h2 data-rv>{title}</h2>
+      <p data-rv style="--d:.08s">{text}</p>
+    </div>
+    <div class="cta-band-act" data-rv style="--d:.16s">
+      <a href={url(href)} class="btn btn-light">{label}</a>
+      <a href="tel:+919448543333" class="btn btn-solid">Call +91 94485 43333</a>
+    </div>
+  </div>
+</section>

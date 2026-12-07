@@ -1,0 +1,250 @@
+---
+import { url } from "../lib/url";
+import PageHero from "./PageHero.astro";
+import ProductCard from "./ProductCard.astro";
+import CtaBand from "./CtaBand.astro";
+import { VERTICALS, verticalPage, verticalProducts, type Form, type Product, type Vertical } from "../data/catalog";
+import { contactHref } from "../data/site";
+// Product range page for one business vertical (/products/<vertical-slug>/): the vertical's content from
+// the Products brief, then every product grouped by category, with powder and liquid formulations shown
+// separately, each linking to its own product detail page.
+
+type Props = { v: Vertical };
+const { v } = Astro.props;
+
+const all = verticalProducts(v.id);
+const name = v.id === "seri" ? "Sericulture – SERICARE" : v.name;
+const FORMS: Form[] = ["Powder", "Liquid", "Gel"];
+const formsHere = FORMS.filter((f) => all.some((p) => p.form === f));
+const available = all.filter((p) => p.status === "available").length;
+const upcoming = all.length - available;
+
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+// categories in the brief's order (plus any extra category a cross-listed product brings in)
+const cats = [...v.products.categories, ...new Set(all.map((p) => p.category).filter((c) => !v.products.categories.includes(c)))];
+const groups = cats.map((c) => ({ name: c, id: `cat-${slug(c)}`, count: all.filter((p) => p.category === c).length }));
+const empty = groups.filter((g) => !g.count);
+// one grid of every product, ordered by category (brief order), then formulation
+const ordered: Product[] = [...all].sort(
+  (a, b) => cats.indexOf(a.category) - cats.indexOf(b.category) || FORMS.indexOf(a.form as Form) - FORMS.indexOf(b.form as Form),
+);
+
+const idx = VERTICALS.findIndex((x) => x.id === v.id);
+const prev = VERTICALS[(idx + VERTICALS.length - 1) % VERTICALS.length];
+const next = VERTICALS[(idx + 1) % VERTICALS.length];
+---
+
+<PageHero
+  kicker={`${v.num}. ${name}`}
+  title={v.products.title}
+  crumb={v.name}
+  image={v.image.img}
+  crumbs={[{ label: "Products", href: "/products/" }]}
+/>
+
+<!-- overview -->
+<section class="vr-top">
+  <div class="wrap vr-top-grid">
+    <div class="vr-intro">
+      <span class="vr-kicker" data-rv>{v.num}. {name}</span>
+      <h2 data-rv style="--d:.05s">{v.solution.title}</h2>
+      {
+        v.solution.body.map((para, i) => (
+          <p data-rv style={`--d:${(0.1 + i * 0.05).toFixed(2)}s`}>
+            {para}
+          </p>
+        ))
+      }
+      <ul class="vr-species" data-rv style="--d:.2s" aria-label={v.speciesLabel}>
+        {v.species.map((s) => <li>{s}</li>)}
+      </ul>
+      {
+        v.products.note && (
+          <p class="vr-note" data-rv style="--d:.22s">
+            {v.products.note}
+          </p>
+        )
+      }
+      <div class="vr-act" data-rv style="--d:.25s">
+        <a href="#range" class="btn btn-solid">
+          View all products <svg class="chev"><use href="#i-chev"></use></svg>
+        </a>
+        {
+          v.products.href && (
+            <a href={v.products.href} class="btn btn-ghost" target="_blank" rel="noopener">
+              {v.products.cta}
+              <span class="sr"> (opens SERICARE website)</span>
+            </a>
+          )
+        }
+      </div>
+    </div>
+
+    <div class="vr-side" data-rv style="--d:.1s">
+      <figure class="vr-photo">
+        <img src={url(`/images/${v.products.image.img}.webp`)} alt={v.products.image.alt} fetchpriority="high" />
+        <span class="vr-photo-num" aria-hidden="true">{v.num}</span>
+      </figure>
+      <dl class="vr-stats">
+        <div><dt>Products</dt><dd data-count={all.length}>{all.length}</dd></div>
+        <div><dt>Categories</dt><dd data-count={cats.length}>{cats.length}</dd></div>
+        <div><dt>{upcoming ? "Launching soon" : "Available"}</dt><dd data-count={upcoming || available}>{upcoming || available}</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- category overview -->
+<section class="vr-cats">
+  <div class="wrap">
+    <div class="vr-head" data-rv>
+      <span class="vr-kicker">{v.products.categories.length > 1 ? "Product Categories" : "Product Category"}</span>
+      <h2>Browse by category</h2>
+    </div>
+    <ul class="vr-cat-grid">
+      {
+        groups.map((g, i) => (
+          <li data-rv style={`--d:${(i * 0.05).toFixed(2)}s`}>
+            {g.count ? (
+              <a href="#range" class="vr-cat" data-cat={g.name}>
+                <span class="vr-cat-n">{String(i + 1).padStart(2, "0")}</span>
+                <strong>{g.name}</strong>
+                <small>
+                  {g.count} product{g.count > 1 ? "s" : ""}
+                </small>
+                <svg class="chev" aria-hidden="true"><use href="#i-chev"></use></svg>
+              </a>
+            ) : (
+              <div class="vr-cat is-empty">
+                <span class="vr-cat-n">{String(i + 1).padStart(2, "0")}</span>
+                <strong>{g.name}</strong>
+                <small>Products to be added after approval</small>
+              </div>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- the range -->
+<section class="vr-range" id="range">
+  <div class="wrap">
+    <div class="vr-range-head">
+      <div data-rv>
+        <span class="vr-kicker">{name}</span>
+        <h2>All {v.name} products</h2>
+      </div>
+      {
+        formsHere.length > 1 && (
+          <div class="vr-filter" role="group" aria-label="Filter by formulation" data-rv style="--d:.08s">
+            <button type="button" class="on" data-form="">All</button>
+            {formsHere.map((f) => (
+              <button type="button" data-form={f}>
+                {f}
+              </button>
+            ))}
+          </div>
+        )
+      }
+    </div>
+
+    <p class="vr-status" aria-live="polite">
+      Showing <b data-shown>{all.length}</b> of {all.length} products
+      <button type="button" class="vr-clear" data-clear hidden>
+        <span data-cat-name></span>
+        <svg aria-hidden="true"><use href="#i-x"></use></svg>
+        <span class="sr">Clear category filter</span>
+      </button>
+    </p>
+
+    <div class="p-grid vr-grid">
+      {ordered.map((p, i) => <ProductCard product={p} index={i} />)}
+    </div>
+    <p class="vr-none" hidden>No products match this filter yet.</p>
+
+    {
+      empty.length > 0 && (
+        <p class="vr-more" data-rv>
+          Additional products in {empty.map((g) => g.name.toLowerCase()).join(", ")} will be added following internal technical and
+          commercial approval.
+        </p>
+      )
+    }
+  </div>
+</section>
+
+<!-- previous / next vertical -->
+<nav class="vr-pager" aria-label="Other business verticals">
+  <div class="wrap vr-pager-in">
+    <a href={url(verticalPage(prev.id))} class="vr-pg is-prev">
+      <img src={url(`/images/${prev.products.image.img}.webp`)} alt="" loading="lazy" />
+      <span><small>Previous · {prev.num}</small><strong>{prev.name}</strong></span>
+    </a>
+    <a href={url("/products/")} class="vr-pg-all">All verticals</a>
+    <a href={url(verticalPage(next.id))} class="vr-pg is-next">
+      <span><small>Next · {next.num}</small><strong>{next.name}</strong></span>
+      <img src={url(`/images/${next.products.image.img}.webp`)} alt="" loading="lazy" />
+    </a>
+  </div>
+</nav>
+
+<CtaBand
+  kicker=""
+  title="The Right Product. The Right Application. Better Performance."
+  text="Connect with our technical and commercial teams for product selection, application guidance and business enquiries."
+  actions={[
+    { label: "Send Product Enquiry", href: contactHref({ area: v.name, type: "Product enquiry" }) },
+    { label: "Speak to Our Experts", href: "/knowledge-centre/#ask", ask: v.id },
+  ]}
+/>
+
+<script>
+  // filters on the single product grid: formulation (Powder / Liquid / Gel) and category (from the category cards)
+  const cards = [...document.querySelectorAll<HTMLElement>(".vr-grid .p-card")];
+  const shown = document.querySelector<HTMLElement>("[data-shown]");
+  const clear = document.querySelector<HTMLButtonElement>("[data-clear]");
+  const none = document.querySelector<HTMLElement>(".vr-none");
+  let form = "";
+  let cat = "";
+
+  function apply() {
+    let n = 0;
+    cards.forEach((c, i) => {
+      const ok = (!form || c.dataset.form === form) && (!cat || c.dataset.cat === cat);
+      c.hidden = !ok;
+      if (ok) {
+        c.style.setProperty("--i", String(n++));
+        c.classList.remove("vr-pop");
+        void c.offsetWidth; // restart the entrance animation
+        c.classList.add("vr-pop");
+      }
+    });
+    if (shown) shown.textContent = String(n);
+    if (none) none.hidden = n > 0;
+    if (clear) {
+      clear.hidden = !cat;
+      clear.querySelector("[data-cat-name]")!.textContent = cat;
+    }
+    document.querySelectorAll<HTMLElement>("a.vr-cat").forEach((a) => a.classList.toggle("on", a.dataset.cat === cat));
+  }
+
+  document.querySelector(".vr-filter")?.addEventListener("click", (e) => {
+    const btn = (e.target as Element).closest<HTMLButtonElement>("button[data-form]");
+    if (!btn) return;
+    form = btn.dataset.form ?? "";
+    btn.parentElement!.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b === btn));
+    apply();
+  });
+  document.querySelectorAll<HTMLAnchorElement>("a.vr-cat").forEach((a) =>
+    a.addEventListener("click", () => {
+      cat = cat === a.dataset.cat ? "" : (a.dataset.cat ?? "");
+      apply();
+    }),
+  );
+  clear?.addEventListener("click", () => {
+    cat = "";
+    apply();
+  });
+</script>

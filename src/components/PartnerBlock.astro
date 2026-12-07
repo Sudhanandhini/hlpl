@@ -1,0 +1,83 @@
+---
+import { url } from "../lib/url";
+type Props = { showHead?: boolean };
+const { showHead = true } = Astro.props;
+const href = (type: string) => url(`/contact/?type=${encodeURIComponent(type)}#enquiry`);
+
+const OPTIONS = [
+  {
+    n: "01",
+    title: "Dealer",
+    text: "Stock HLPL products for farmers in your area, with training and marketing support.",
+    cta: "Apply as a dealer",
+    type: "Dealership",
+    icon: '<path d="M3 9l1.5-5h15L21 9M3 9h18M3 9v11h18V9M9 20v-6h6v6"></path>',
+  },
+  {
+    n: "02",
+    title: "Distributor",
+    text: "Cover a district or state and grow with one of India's established farm-input brands.",
+    cta: "Apply as a distributor",
+    type: "Distributorship",
+    icon: '<path d="M2 6h12v10H2zM14 9h4l4 4v3h-8"></path><circle cx="6" cy="18" r="2"></circle><circle cx="18" cy="18" r="2"></circle>',
+  },
+  {
+    n: "03",
+    title: "Institutional",
+    text: "Government bodies, research institutes and large farms buying in bulk.",
+    cta: "Send a business enquiry",
+    type: "Institutional / Business",
+    icon: '<path d="M3 21h18M5 21V10M19 21V10M9 21v-7M15 21v-7M2 10l10-6 10 6z"></path>',
+  },
+];
+const WHO = [
+  "Dealers and distributors",
+  "Farmers, farms and veterinarians",
+  "Feed mills and allied businesses",
+  "Institutions and prospective partners",
+  "Domestic and international enquiries",
+];
+---
+
+<section class="partner" id="partner">
+  <div class="wrap partner-layout">
+    <div class="pt-panel" data-rv="left">
+      <span class="pt-panel-ring" aria-hidden="true"></span>
+      {
+        showHead && (
+          <div class="partner-head">
+            <span class="pt-kicker">Partner with HLPL</span>
+            <h2>Grow through meaningful partnerships.</h2>
+            <p class="lede">
+              Connect with Healthline for product enquiries, distribution discussions, institutional requirements and other business
+              opportunities.
+            </p>
+          </div>
+        )
+      }
+      <div class="pt-who">
+        <h3>Who can connect?</h3>
+        <ul>{WHO.map((w, i) => <li style={`--i:${i}`}>{w}</li>)}</ul>
+        <a href={href("Partnership enquiry")} class="btn btn-white">Start a partnership enquiry <svg class="chev"><use href="#i-chev" /></svg></a>
+      </div>
+    </div>
+
+    <div class="partner-box">
+      {
+        OPTIONS.map((o, i) => (
+          <a href={href(o.type)} class="pt-card" data-rv="right" style={`--d:${(0.1 + i * 0.12).toFixed(2)}s`}>
+            <span class="pt-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" set:html={o.icon} />
+            </span>
+            <span class="pt-body">
+              <span class="pt-num">{o.n}</span>
+              <h3>{o.title}</h3>
+              <p>{o.text}</p>
+              <span class="link">{o.cta} <svg class="chev"><use href="#i-chev" /></svg></span>
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>

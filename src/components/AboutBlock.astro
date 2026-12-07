@@ -1,0 +1,79 @@
+---
+import { url } from "../lib/url";
+// page: the About page version (brief's wording only, no stats row)
+type Props = { more?: boolean; page?: boolean };
+const { more = false, page = false } = Astro.props;
+---
+
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-media">
+        <figure class="about-img" data-rv="wipe">
+          <img src={url("/images/campus.webp")} alt="Healthline Private Limited (HLPL) headquarters in Bengaluru" loading="lazy" />
+        </figure>
+        <div class="about-seal" data-rv="pop" style="--d:.9s">
+          <svg class="about-seal-ring" viewBox="0 0 160 160" aria-hidden="true">
+            <defs><path id="about-seal-path" d="M80,80 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0" /></defs>
+            <text><textPath href="#about-seal-path" textLength="378">HEALTHLINE PRIVATE LIMITED · BENGALURU · INDIA ·</textPath></text>
+          </svg>
+          <div class="about-seal-core"><small>Since</small><b><span data-count="1984" data-from="1950" data-plain>1984</span></b></div>
+        </div>
+      </div>
+      <div class="about-txt">
+        <span class="about-kicker" data-rv>Who we are</span>
+        <h2 data-rv style="--d:.08s">Healthline Private Limited (HLPL)</h2>
+        <p class="about-est" data-rv style="--d:.12s">Established in 1984 <span class="about-est-sep" aria-hidden="true"></span> Bengaluru, India</p>
+        <p class="lede" data-rv style="--d:.16s">
+          Healthline Private Limited (HLPL) is an established Indian company serving the agricultural and allied sectors through
+          specialised products, technical expertise and customer-focused solutions.
+        </p>
+        <p data-rv style="--d:.24s">
+          With a legacy dating back to 1984, HLPL has built its business on quality, reliability, practical industry knowledge and
+          long-standing relationships with farmers, industry professionals, distributors, and institutional customers.
+        </p>
+        <div class="approach" data-rv style="--d:.32s">
+          {page ? (
+            <h3>Today, HLPL operates across five strategic business divisions:</h3>
+          ) : (
+            <>
+              <span class="approach-kicker">Today, HLPL operates across</span>
+              <h3>Five strategic business divisions</h3>
+            </>
+          )}
+          <ol class="divisions">
+            <li><span><b>Sericare</b> – Sericulture</span></li>
+            <li><span><b>Agriculture &amp; Horticulture</b></span></li>
+            <li><span><b>AWD</b> – Animal Welfare Division</span></li>
+            <li><span><b>AHP</b> – Animal Health Products Division</span></li>
+            <li><span><b>Aquaculture</b></span></li>
+          </ol>
+        </div>
+        <p class="about-after" data-rv style="--d:.36s">
+          By combining decades of experience with evolving technologies and changing market requirements, HLPL strives to deliver
+          solutions that support better health, productivity, operational efficiency, and sustainable business growth.
+        </p>
+        <p data-rv style="--d:.4s">
+          Our commitment is simple: understand customer needs, provide dependable solutions, and build lasting partnerships.
+        </p>
+        <div class="about-foot" data-rv style="--d:.44s">
+          <p class="about-motto">One Platform. Complete Health. Better Performance.</p>
+          {
+            page ? null : more ? (
+              <a href={url("/about/")} class="link">More about HLPL <svg class="chev"><use href="#i-chev" /></svg></a>
+            ) : (
+              <a href="#why" class="link">Why choose HLPL <svg class="chev"><use href="#i-chev" /></svg></a>
+            )
+          }
+        </div>
+      </div>
+    </div>
+    {!page && (
+    <div class="stats">
+      <div class="stat" data-rv style="--d:0s"><strong>1984</strong><span>Established in Bengaluru, India</span></div>
+      <div class="stat" data-rv style="--d:.12s"><strong>Four decades</strong><span>Of agricultural and allied-sector experience</span></div>
+      <div class="stat" data-rv style="--d:.24s"><strong><span data-count="5">5</span></strong><span>Business divisions, one commitment</span></div>
+    </div>
+    )}
+  </div>
+</section>

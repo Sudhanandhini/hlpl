@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import AboutBlock from "../components/AboutBlock.astro";
+import PurposeBlock from "../components/PurposeBlock.astro";
+import WhyBlock from "../components/WhyBlock.astro";
+import CommitmentBlock from "../components/CommitmentBlock.astro";
+---
+
+<BaseLayout
+  title="About Us"
+  description="Healthline Private Limited (HLPL), established in 1984 in Bengaluru, serves agriculture and allied industries through five business divisions. Our vision, mission, core values and commitment."
+  image="/images/about_banner.webp"
+>
+  <PageHero
+    kicker="About Us"
+    title="Four Decades of Trust. A Future of Possibilities."
+    sub="Rooted in Experience. Driven by Innovation."
+    lede="Delivering quality-focused solutions across sericulture, agriculture and horticulture, animal welfare, animal health, and aquaculture since 1984."
+    crumb="About Us"
+    image="about_banner"
+    imageSmall="about_banner-1000"
+    vivid
+  />
+  <AboutBlock page />
+  <PurposeBlock page />
+  <WhyBlock page />
+  <CommitmentBlock page />
+</BaseLayout>

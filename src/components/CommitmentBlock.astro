@@ -1,0 +1,27 @@
+---
+// Closing statement: our commitment. page: the About page version with the brief's heading only
+type Props = { page?: boolean };
+const { page = false } = Astro.props;
+---
+
+<section class="commit" id="commitment">
+  <span class="commit-ring commit-ring-a" aria-hidden="true"></span>
+  <span class="commit-ring commit-ring-b" aria-hidden="true"></span>
+  <div class="wrap commit-in">
+    <span class="commit-quote" data-rv="pop" aria-hidden="true">“</span>
+    {page ? (
+      <h2 class="commit-title" data-rv>Our Commitment</h2>
+    ) : (
+      <>
+        <span class="commit-kicker" data-rv>Our commitment</span>
+        <h2 class="commit-title" data-rv style="--d:.08s">More than supplying products.</h2>
+      </>
+    )}
+    <p data-rv style="--d:.16s">At HLPL, we believe sustainable success comes from more than supplying products.</p>
+    <p data-rv style="--d:.24s">
+      It comes from understanding challenges, sharing knowledge, providing dependable solutions, and standing alongside customers
+      as their businesses grow.
+    </p>
+    <p class="commit-sign" data-rv style="--d:.32s">HLPL – Building Trust Since 1984. Creating Value for Tomorrow.</p>
+  </div>
+</section>

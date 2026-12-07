@@ -1,0 +1,48 @@
+---
+// Vision, mission and core values
+const VALUES = [
+  { name: "Integrity", text: "Conduct business with honesty, transparency, and accountability." },
+  { name: "Quality", text: "Maintain consistent standards in products, processes, and customer service." },
+  { name: "Innovation", text: "Continuously explore practical technologies and solutions that address real-world challenges." },
+  { name: "Customer Commitment", text: "Build long-term relationships through understanding, responsiveness, and dependable support." },
+  { name: "Collaboration", text: "Work closely with farmers, veterinarians, industry experts, distributors, and business partners to achieve shared success." },
+  { name: "Sustainability", text: "Encourage responsible practices that support long-term agricultural and allied-sector development." },
+];
+---
+
+<section class="purpose" id="purpose">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="pv-kicker" data-rv>Vision &middot; Mission &middot; Values</span><h2 data-rv style="--d:.08s">What guides us</h2></div>
+    </div>
+
+    <div class="pv-grid">
+      <article class="pv-card pv-vision" data-rv>
+        <span class="pv-label">Our vision</span>
+        <p>
+          To become a trusted and respected leader in India’s agricultural and allied industries by delivering innovative, reliable,
+          and accessible solutions that create lasting value for customers, partners, and communities.
+        </p>
+      </article>
+      <article class="pv-card pv-mission" data-rv style="--d:.12s">
+        <span class="pv-label">Our mission</span>
+        <p>
+          To improve health, productivity, and performance across our business sectors through quality products, responsible
+          innovation, technical expertise and dependable customer service.
+        </p>
+      </article>
+    </div>
+
+    <h3 class="pv-values-title" data-rv>Our core values</h3>
+    <ul class="pv-values">
+      {
+        VALUES.map((v, i) => (
+          <li data-rv style={`--d:${(i % 3) * 0.08}s`}>
+            <h4>{v.name}</h4>
+            <p>{v.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

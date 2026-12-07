@@ -1,0 +1,132 @@
+---
+import { url } from "../../lib/url";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { EXPERTISE, PRODUCTS, VERTICALS, productsFor, verticalPage, type Expertise, type VerticalKey } from "../../data/catalog";
+import { SERICARE_URL, contactHref } from "../../data/site";
+
+// Sericulture is served by the SERICARE website, so it gets no page here
+export function getStaticPaths() {
+  return EXPERTISE.filter((e) => !e.external).map((e) => ({ params: { slug: e.slug }, props: { expertise: e } }));
+}
+
+const { expertise } = Astro.props as { expertise: Expertise };
+const products = PRODUCTS.filter((p) => expertise.areaIds?.includes(p.vertical));
+const areas = VERTICALS.filter((v) => expertise.areaIds?.includes(v.id));
+const others = EXPERTISE.filter((e) => e.slug !== expertise.slug);
+---
+
+<BaseLayout title={expertise.title} description={`${expertise.tagline} ${expertise.short} Healthline Private Limited (HLPL), Bengaluru.`} image={`/images/${expertise.hero}.webp`}>
+  <PageHero
+    kicker={`${expertise.num} / ${expertise.code ?? "Our Expertise"}`}
+    title={expertise.title}
+    sub={expertise.tagline}
+    lede={expertise.short}
+    image={expertise.hero}
+    crumb={expertise.name}
+    crumbs={[{ label: "Our Expertise", href: "/expertise/" }]}
+  >
+    <div class="page-hero-act">
+      {products.length > 0 && <a href="#x-products" class="btn btn-light">View products</a>}
+      <a href={contactHref({ product: expertise.title, area: expertise.name, type: "Product enquiry" })} class="btn btn-solid">Make an enquiry</a>
+    </div>
+  </PageHero>
+
+  <section>
+    <div class="wrap x-overview">
+      <div>
+        <span class="sol-kicker" data-rv>About the division</span>
+        {expertise.body.map((para, i) => <p class="x-body" data-rv style={`--d:${(i * 0.08).toFixed(2)}s`}>{para}</p>)}
+      </div>
+      <div class="x-focus" data-rv style="--d:.12s">
+        {
+          expertise.focus.map((f) => (
+            <div>
+              <h3>{f.label ? `${f.label} focus areas` : "Key focus areas"}</h3>
+              <ul class="x-tags">{f.items.map((t) => <li>{t}</li>)}</ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+    {expertise.gallery && (
+      <div class="wrap x-gallery">
+        {expertise.gallery.map((g, i) => (
+          <figure data-rv style={`--d:${(i * 0.08).toFixed(2)}s`}>
+            <img src={url(`/images/${g.img}.webp`)} alt={g.alt} loading="lazy" />
+          </figure>
+        ))}
+      </div>
+    )}
+  </section>
+
+  {areas.length > 0 && (
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="sol-kicker" data-rv>Common problems</span><h2 data-rv style="--d:.08s">What we help you solve</h2></div>
+        <p class="lede" data-rv style="--d:.16s">Each problem maps to an HLPL solution and product. Open the solution finder to compare them side by side.</p>
+      </div>
+      {
+        areas.map((area) => (
+          <div class="x-area">
+            {areas.length > 1 && <h3 class="x-area-title">{area.name}</h3>}
+            <ul class="x-needs">
+              {area.solution.challenges.map((c, i) => ({ c, i, list: productsFor(c) })).filter((x) => x.list.length).map(({ c, i, list }) => (
+                <li>
+                  <span class="x-need-p">{area.name}</span>
+                  <strong>{c.name}</strong>
+                  {list.slice(0, 3).map((product) => (
+                    <a href={url(`/products/${product.id}/`)} class="link">
+                      {product.name} <svg class="chev"><use href="#i-chev" /></svg>
+                    </a>
+                  ))}
+                  <a href={url(`/solutions/?vertical=${area.id}&challenge=${i}#finder`)} class="x-need-more">Open in solution finder</a>
+                </li>
+              ))}
+            </ul>
+            <a href={url(`/solutions/?vertical=${area.id}#finder`)} class="link">
+              Open in the solution finder <svg class="chev"><use href="#i-chev" /></svg>
+            </a>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+  )}
+
+  {products.length > 0 && (
+  <section class="prod" id="x-products">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="prod-kicker" data-rv>Products</span><h2 data-rv style="--d:.08s">{expertise.name} products</h2></div>
+        {expertise.areaIds?.[0] && <a href={url(verticalPage(expertise.areaIds[0] as VerticalKey))} class="link">All products in this range <svg class="chev"><use href="#i-chev" /></svg></a>}
+      </div>
+      <div class="p-grid">{products.map((p, i) => <ProductCard product={p} index={i} />)}</div>
+    </div>
+  </section>
+  )}
+
+  <section class="x-others">
+    <div class="wrap">
+      <h2>Other business divisions</h2>
+      <ul class="x-tags">
+        {
+          others.map((e) => (
+            <li>
+              {e.external ? (
+                <a href={SERICARE_URL} target="_blank" rel="noopener">{e.title}</a>
+              ) : (
+                <a href={url(`/expertise/${e.slug}/`)}>{e.title}</a>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

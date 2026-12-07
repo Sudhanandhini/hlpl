@@ -1,0 +1,14 @@
+---
+import { url } from "../lib/url";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+---
+
+<BaseLayout title="Page not found" noindex>
+  <PageHero kicker="404" title="Page not found" lede="The page you were looking for has moved or doesn't exist." image="hero_group">
+    <div class="page-hero-act">
+      <a href={url("/")} class="btn btn-light">Go to the home page</a>
+      <a href={url("/products/")} class="btn btn-solid">Browse products</a>
+    </div>
+  </PageHero>
+</BaseLayout>

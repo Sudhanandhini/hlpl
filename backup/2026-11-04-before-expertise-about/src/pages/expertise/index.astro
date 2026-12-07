@@ -1,0 +1,50 @@
+---
+import { url } from "../../lib/url";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import ExpertiseCards from "../../components/ExpertiseCards.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { EXPERTISE } from "../../data/catalog";
+import { SERICARE_URL } from "../../data/site";
+---
+
+<BaseLayout
+  title="Our Expertise"
+  description="HLPL's five areas of expertise: agriculture, horticulture, animal health and performance, aquaculture, and sericulture through SERICARE."
+>
+  <PageHero
+    kicker="Our expertise"
+    title="Our Expertise"
+    lede="Five areas of expertise, one Healthline commitment. Explore each area, understand our approach and connect with the right HLPL team."
+    image="hero_group"
+  />
+  <ExpertiseCards showHead={false} />
+
+  <section class="x-list">
+    <div class="wrap">
+      {
+        EXPERTISE.map((e) => (
+          <article class="x-row" data-rv>
+            <img src={url(`/images/${e.hero}.webp`)} alt="" loading="lazy" />
+            <div>
+              <span class="page-kicker">{e.num}</span>
+              <h2>{e.name}</h2>
+              <p class="lede">{e.intro}</p>
+              <ul class="x-tags">{e.tags.map((t) => <li>{t}</li>)}</ul>
+              {e.external ? (
+                <a href={SERICARE_URL} class="link" target="_blank" rel="noopener">
+                  Visit the SERICARE website <svg class="chev"><use href="#i-chev" /></svg>
+                </a>
+              ) : (
+                <a href={url(`/expertise/${e.slug}/`)} class="link">
+                  Explore {e.name} <svg class="chev"><use href="#i-chev" /></svg>
+                </a>
+              )}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+  <CtaBand />
+</BaseLayout>

@@ -1,0 +1,38 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+
+// TODO: point these at the real sign-in URLs once the apps are live
+const CONNECT_URL = "#";
+const ONE_URL = "#";
+---
+
+<BaseLayout title="Login" description="Sign in to HLPL Connect (employees) or Healthline One (customers and partners)." noindex>
+  <PageHero
+    kicker="HLPL digital ecosystem"
+    title="One platform. Connected experiences."
+    lede="This website is the public discovery gateway. Dedicated internal and external applications are separate secure experiences."
+    image="hero_group"
+  />
+  <section id="login">
+    <div class="wrap">
+      <div class="gate">
+        <a href={CONNECT_URL} class="dark" data-rv style="--d:0s">
+          <div class="g-top"><span class="g-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0113 0"></path><path d="M16 4.5a3.5 3.5 0 010 7M18 14a6 6 0 013.5 6"></path></svg></span><span class="g-for">Internal platform</span></div>
+          <h2 class="g-title">HLPL Connect</h2>
+          <p>Employee and management platform for field visits, enquiries, orders, collections, complaints, follow-ups, approvals and dashboards.</p>
+          <div class="who"><span>Employees</span><span>Sales</span><span>Technical</span><span>Management</span></div>
+          <div class="g-foot"><span class="link">Sign in to HLPL Connect</span><span class="g-go" aria-hidden="true"><svg class="chev"><use href="#i-chev"></use></svg></span></div>
+        </a>
+        <a href={ONE_URL} data-rv style="--d:.14s">
+          <div class="g-top"><span class="g-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg></span><span class="g-for">External platform</span></div>
+          <h2 class="g-title">Healthline One</h2>
+          <p>Customer and partner platform for catalogue access, enquiry, technical support, order requests and approved digital services.</p>
+          <div class="who"><span>Customers</span><span>Dealers</span><span>Distributors</span><span>Veterinarians</span><span>Farmers</span></div>
+          <div class="g-foot"><span class="link">Sign in to Healthline One</span><span class="g-go" aria-hidden="true"><svg class="chev"><use href="#i-chev"></use></svg></span></div>
+        </a>
+      </div>
+      <p class="g-secure" data-rv style="--d:.25s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 018 0v3"></path></svg>Secure sign-in for registered users.</p>
+    </div>
+  </section>
+</BaseLayout>

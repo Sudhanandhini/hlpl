@@ -1,0 +1,29 @@
+---
+import { url } from "../lib/url";
+// The customer journey that links the Solutions, Products and Knowledge Centre pages
+type Step = "challenge" | "solutions" | "products" | "knowledge" | "connect";
+type Props = { current: Step };
+const { current } = Astro.props;
+const STEPS: { id: Step; label: string; href: string }[] = [
+  { id: "challenge", label: "Identify a Challenge", href: "/solutions/#finder" },
+  { id: "solutions", label: "Explore Solutions", href: "/solutions/" },
+  { id: "products", label: "Discover Products", href: "/products/" },
+  { id: "knowledge", label: "Access Knowledge", href: "/knowledge-centre/" },
+  { id: "connect", label: "Connect with HLPL", href: "/contact/#enquiry" },
+];
+---
+
+<nav class="journey" aria-label="Your journey with HLPL" data-rv="journey">
+  <ol>
+    {
+      STEPS.map((s, i) => (
+        <li style={`--i:${i}`}>
+          <a href={url(s.href)} class={s.id === current ? "on" : undefined} aria-current={s.id === current ? "step" : undefined}>
+            <span class="journey-n">0{i + 1}</span>
+            {s.label}
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>

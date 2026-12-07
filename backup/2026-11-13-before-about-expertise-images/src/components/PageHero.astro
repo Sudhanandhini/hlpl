@@ -1,0 +1,38 @@
+---
+import { url } from "../lib/url";
+// Banner at the top of inner pages: breadcrumbs, the page's H1 and an intro line
+type Crumb = { label: string; href?: string };
+// crumb: short name for the breadcrumb trail when the title is a long headline
+type Props = { kicker: string; title: string; sub?: string; lede?: string; image?: string; crumb?: string; crumbs?: Crumb[] };
+
+const { kicker, title, sub, lede, image = "hero_group", crumb = title, crumbs = [] } = Astro.props;
+const trail: Crumb[] = [{ label: "Home", href: "/" }, ...crumbs, { label: crumb }];
+
+const breadcrumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: trail.map((c, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: c.label,
+    ...(c.href ? { item: new URL(url(c.href), Astro.site).href } : {}),
+  })),
+};
+---
+
+<section class="page-hero">
+  <img class="page-hero-bg" src={url(`/images/${image}.webp`)} alt="" fetchpriority="high" />
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        {trail.map((c) => (c.href ? <li><a href={url(c.href)}>{c.label}</a></li> : <li aria-current="page">{c.label}</li>))}
+      </ol>
+    </nav>
+    <span class="page-kicker">{kicker}</span>
+    <h1>{title}</h1>
+    {sub && <p class="page-hero-sub">{sub}</p>}
+    {lede && <p class="lede">{lede}</p>}
+    <slot />
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
+</section>

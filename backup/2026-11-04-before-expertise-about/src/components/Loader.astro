@@ -1,0 +1,153 @@
+---
+// Splash screen shown on the first page view of a browser session.
+// The artwork has the progress bar erased; the live bar below sits exactly where it was.
+import { url } from "../lib/url";
+
+const img = url("/images/loader.webp");
+---
+
+<div id="loader" role="progressbar" aria-label="Loading Healthline Pvt Ltd" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+  <div class="ld-bg" style={`background-image:url(${img})`}></div>
+  <div class="ld-stage">
+    <img src={img} alt="" width="1600" height="621" fetchpriority="high" decoding="sync" />
+    <div class="ld-track">
+      <div class="ld-fill"></div>
+      <svg class="ld-leaf" viewBox="0 0 40 44" aria-hidden="true">
+        <defs>
+          <linearGradient id="ld-leaf-g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#5fd34a" />
+            <stop offset="1" stop-color="#0d7a2c" />
+          </linearGradient>
+        </defs>
+        <path d="M4 40C2 22 12 6 37 3c2 22-10 36-33 37z" fill="url(#ld-leaf-g)" stroke="#e9ffe0" stroke-width="1.5" />
+        <path d="M5 39C14 28 22 18 33 7M14 29l-1-9M20 22l-1-8M14 29l9 1M20 22l9 1" fill="none" stroke="#e9ffe0" stroke-width="1.6" stroke-linecap="round" />
+      </svg>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var el = document.getElementById("loader");
+    var root = document.documentElement;
+    if (!el || root.classList.contains("no-loader")) return;
+    root.classList.add("loading");
+
+    var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var MIN = reduce ? 400 : 1800; // keep the splash up long enough to be seen
+    var start = performance.now();
+    var loaded = document.readyState === "complete";
+    var p = 0;
+    window.addEventListener("load", function () { loaded = true; });
+
+    function frame(now) {
+      var elapsed = now - start;
+      // creep towards 90% while the page loads, then run to 100% once it has
+      var target = loaded && elapsed >= MIN ? 1 : Math.min(0.9, elapsed / MIN);
+      p += (target - p) * (reduce ? 1 : 0.08);
+      if (target === 1 && p > 0.995) p = 1;
+      el.style.setProperty("--p", p.toFixed(4));
+      el.setAttribute("aria-valuenow", String(Math.round(p * 100)));
+      if (p < 1) return requestAnimationFrame(frame);
+      try { sessionStorage.setItem("hlpl-loaded", "1"); } catch (e) {}
+      setTimeout(function () {
+        el.classList.add("done");
+        root.classList.remove("loading");
+        setTimeout(function () { el.remove(); }, 700);
+      }, reduce ? 0 : 250);
+    }
+    requestAnimationFrame(frame);
+  })();
+</script>
+
+<style is:global>
+  #loader {
+    --p: 0;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #cfe3c8;
+    transition: opacity 0.6s ease, visibility 0.6s;
+  }
+  #loader.done {
+    opacity: 0;
+    visibility: hidden;
+  }
+  html:not(.js) #loader,
+  html.no-loader #loader {
+    display: none;
+  }
+  html.loading {
+    overflow: hidden;
+  }
+
+  /* blurred copy fills whatever the artwork's aspect ratio leaves uncovered */
+  .ld-bg {
+    position: absolute;
+    inset: -40px;
+    background-size: cover;
+    background-position: center;
+    filter: blur(28px) saturate(1.1);
+    transform: scale(1.1);
+  }
+
+  .ld-stage {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: min(100vw, 100dvh * 1600 / 621);
+    aspect-ratio: 1600 / 621;
+    container-type: inline-size;
+    box-shadow: 0 0 80px rgba(8, 38, 23, 0.25);
+  }
+  /* phones: zoom in so the logo and bar (the middle ~35% of the artwork) fill the width */
+  @media (orientation: portrait) {
+    .ld-stage {
+      width: min(100vw * 2.4, 100dvh * 1600 / 621);
+    }
+  }
+  .ld-stage > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* bar geometry measured from the 1600 x 621 artwork */
+  .ld-track {
+    position: absolute;
+    left: 33.5%;
+    top: 82.1%;
+    width: 34.1%;
+    height: 4.2%;
+    border-radius: 999px;
+    padding: 0.2cqw;
+    background: linear-gradient(#ffffff, #e4e2de 55%, #c9c6c2);
+    border: 0.12cqw solid #6f6b67;
+    box-shadow:
+      inset 0 0.25cqw 0.5cqw rgba(0, 0, 0, 0.18),
+      0 0 1.2cqw rgba(255, 255, 255, 0.7);
+  }
+  .ld-fill {
+    height: 100%;
+    width: calc(var(--p) * 100%);
+    min-width: 1.5cqw;
+    border-radius: inherit;
+    background:
+      linear-gradient(rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 45%, rgba(0, 0, 0, 0.12)),
+      linear-gradient(90deg, #075a2b, #0d8a3a 55%, #22d14a 92%, #c9ff8a);
+    box-shadow: 0 0 1cqw rgba(120, 255, 90, 0.55);
+  }
+  .ld-leaf {
+    position: absolute;
+    top: 50%;
+    left: calc(0.2cqw + var(--p) * (100% - 0.4cqw));
+    width: 2.6cqw;
+    height: auto;
+    transform: translate(-50%, -50%) rotate(-8deg);
+    filter: drop-shadow(0 0 0.6cqw rgba(190, 255, 120, 0.9));
+  }
+</style>

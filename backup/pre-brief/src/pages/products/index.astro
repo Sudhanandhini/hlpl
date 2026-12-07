@@ -1,0 +1,39 @@
+---
+import { url } from "../../lib/url";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import ProductBrowser from "../../components/ProductBrowser.tsx";
+import CtaBand from "../../components/CtaBand.astro";
+import { PRODUCTS } from "../../data/catalog";
+
+const itemList = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "HLPL products",
+  itemListElement: PRODUCTS.map((p, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    url: new URL(url(`/products/${p.id}/`), Astro.site).href,
+    name: p.name,
+  })),
+};
+---
+
+<BaseLayout
+  title="Products"
+  description="Explore HLPL's product portfolio: micronutrients, liquid fertilizers and biostimulants, poultry and large animal health products, and aquaculture feed supplements."
+  jsonLd={itemList}
+>
+  <PageHero
+    kicker="Product discovery"
+    title="Explore our product portfolio"
+    lede="Search by product or application, or filter by expertise area. Sericulture products are on our SERICARE website."
+    image="poultry_house"
+  />
+  <section class="prod" id="products">
+    <div class="wrap">
+      <ProductBrowser client:load />
+    </div>
+  </section>
+  <CtaBand />
+</BaseLayout>

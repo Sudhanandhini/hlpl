@@ -1,0 +1,225 @@
+---
+import { url } from "../lib/url";
+import "../styles/global.css";
+import "../styles/pages.css";
+import Header from "../components/Header.tsx";
+import SiteSearch from "../components/SiteSearch.tsx";
+import Loader from "../components/Loader.astro";
+import { SITE, SERICARE_URL } from "../data/site";
+import { EXPERTISE } from "../data/catalog";
+
+type Props = {
+  title: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+  jsonLd?: object | object[];
+};
+
+const { title, description = SITE.description, image = SITE.ogImage, noindex = false, jsonLd = [] } = Astro.props;
+
+const pageTitle = Astro.url.pathname === "/" ? title : `${title} | ${SITE.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(url(image), Astro.site);
+
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": new URL(url("/#organization"), Astro.site).href,
+  name: SITE.legalName,
+  alternateName: SITE.name,
+  url: new URL(url("/"), Astro.site).href,
+  logo: new URL(url("/images/header.png"), Astro.site).href,
+  foundingDate: String(SITE.foundingYear),
+  email: SITE.email,
+  telephone: SITE.phoneHref.replace("tel:", ""),
+  address: { "@type": "PostalAddress", addressLocality: SITE.locality, addressRegion: SITE.region, addressCountry: SITE.country },
+  sameAs: [SERICARE_URL],
+};
+const schemas = [organization, ...(Array.isArray(jsonLd) ? jsonLd : [jsonLd])];
+const isHome = Astro.url.pathname === url("/");
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script is:inline>
+      document.documentElement.classList.add("js");
+    </script>
+    {
+      // splash screen on every home page load; other pages only on the first view of a session
+      !isHome && (
+        <script is:inline>
+          try { if (sessionStorage.getItem("hlpl-loaded")) document.documentElement.classList.add("no-loader"); } catch (e) {}
+        </script>
+      )
+    }
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="theme-color" content="#0E3D24" />
+    <link rel="icon" href={url("/images/mark.webp")} />
+    <link rel="sitemap" href={url("/sitemap-index.xml")} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.legalName} />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <slot name="head" />
+    {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+  </head>
+  <body>
+    <Loader />
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"></path></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"></path></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"></path></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2"></path></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 005 5L15 12l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z" fill="none" stroke="currentColor" stroke-width="1.8"></path></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" fill="none" stroke="currentColor" stroke-width="1.8"></rect><path d="M3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.8"></path></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="1.8"></path><circle cx="12" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"></circle></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="none" stroke="currentColor" stroke-width="1.8"></path></symbol>
+      <symbol id="i-msg" viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z" fill="none" stroke="currentColor" stroke-width="1.8"></path></symbol>
+    </svg>
+
+    <a href="#main" class="sr">Skip to content</a>
+
+    <Header client:load current={Astro.url.pathname} />
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="f-grid">
+          <div>
+            <a href={url("/")} class="f-logo"><img src={url("/images/footer.png")} alt={`${SITE.legalName}, Sericare`} loading="lazy" width="843" height="199" /></a>
+            <p>{SITE.tagline}</p>
+          </div>
+          <div>
+            <h4>Expertise</h4>
+            <ul>
+              {EXPERTISE.map((e) =>
+                e.external ? (
+                  <li><a href={SERICARE_URL} target="_blank" rel="noopener">{e.name}</a></li>
+                ) : (
+                  <li><a href={url(`/expertise/${e.slug}/`)}>{e.name}</a></li>
+                ),
+              )}
+            </ul>
+          </div>
+          <div>
+            <h4>Explore</h4>
+            <ul>
+              <li><a href={url("/products/")}>Products</a></li>
+              <li><a href={url("/solutions/")}>Solutions</a></li>
+              <li><a href={url("/knowledge-centre/")}>Knowledge Centre</a></li>
+              <li><a href={url("/partner/")}>Partner with us</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Company</h4>
+            <ul>
+              <li><a href={url("/about/")}>About HLPL</a></li>
+              <li><a href={url("/about/#why")}>Quality &amp; R&amp;D</a></li>
+              <li><a href={url("/contact/")}>Contact</a></li>
+              <li><a href={url("/login/")}>Login</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Contact</h4>
+            <ul>
+              <li>{SITE.locality}, {SITE.region}</li>
+              <li><a href={SITE.phoneHref}>{SITE.phone}</a></li>
+              <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="f-bot">
+          <span>&copy; {new Date().getFullYear()} {SITE.legalName} ({SITE.name}). All rights reserved.</span>
+        </div>
+      </div>
+    </footer>
+
+    <SiteSearch client:idle />
+
+    <nav class="mbar" aria-label="Quick actions">
+      <button data-open-search><svg><use href="#i-search"></use></svg>Search</button>
+      <a href={url("/products/")}><svg><use href="#i-grid"></use></svg>Products</a>
+      <a href={SITE.phoneHref}><svg><use href="#i-phone"></use></svg>Call</a>
+      <a href={url("/contact/#enquiry")} class="cta"><svg><use href="#i-msg"></use></svg>Enquire</a>
+    </nav>
+
+    <script>
+      // fade-in on scroll + number counters
+      const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const reveal = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("in");
+            reveal.unobserve(entry.target);
+          }),
+        { threshold: 0.2, rootMargin: "0px 0px -8% 0px" },
+      );
+      document.querySelectorAll("[data-rv]").forEach((el) => {
+        if (reduceMotion) el.classList.add("in");
+        else reveal.observe(el);
+      });
+
+      function animateCounter(el: HTMLElement) {
+        const target = Number(el.dataset.count);
+        if (reduceMotion) {
+          el.textContent = target.toLocaleString("en-IN");
+          return;
+        }
+        const start = performance.now();
+        const frame = (now: number) => {
+          const t = Math.min((now - start) / 1800, 1);
+          const eased = 1 - Math.pow(1 - t, 3); // ease-out cubic
+          el.textContent = Math.round(target * eased).toLocaleString("en-IN");
+          if (t < 1) requestAnimationFrame(frame);
+        };
+        frame(start);
+      }
+      const counters = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            counters.unobserve(entry.target);
+            animateCounter(entry.target as HTMLElement);
+          }),
+        { threshold: 0.6 },
+      );
+      document.querySelectorAll("[data-count]").forEach((el) => counters.observe(el));
+
+      // login cards: spotlight follows the cursor
+      document.querySelectorAll<HTMLElement>(".gate a").forEach((card) =>
+        card.addEventListener("pointermove", (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mx", e.clientX - rect.left + "px");
+          card.style.setProperty("--my", e.clientY - rect.top + "px");
+        }),
+      );
+    </script>
+  </body>
+</html>

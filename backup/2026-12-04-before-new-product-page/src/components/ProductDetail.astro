@@ -1,0 +1,723 @@
+---
+import { url } from "../lib/url";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "./PageHero.astro";
+import ProductCard from "./ProductCard.astro";
+import CtaBand from "./CtaBand.astro";
+import {
+  ARTICLES,
+  PRODUCTS,
+  findProduct,
+  productApplications,
+  productImage,
+  productSpecies,
+  verticalOf,
+  verticalPage,
+  type Product,
+} from "../data/catalog";
+import { SITE, contactHref } from "../data/site";
+// Individual product detail page. Sections follow the approved product-page brief and are shown
+// only when the product's approved documentation has that information (see productDetails.ts).
+
+type Props = { product: Product };
+const { product: p } = Astro.props;
+const v = verticalOf(p);
+const soon = p.status === "upcoming";
+const img = productImage(p);
+const species = productSpecies(p);
+const applications = productApplications(p);
+const pair = p.pair ? findProduct(p.pair) : undefined;
+const related = PRODUCTS.filter((x) => x.vertical === p.vertical && x.id !== p.id && x.id !== p.pair)
+  .sort((a, b) => Number(b.category === p.category) - Number(a.category === p.category))
+  .slice(0, 4);
+const articles = ARTICLES.filter((a) => a.products?.includes(p.id));
+const ask = (type: string, what?: string) => contactHref({ product: what ? `${p.name} – ${what}` : p.name, area: v.name, type });
+const description = `${p.name}${p.form ? ` (${p.form.toLowerCase()})` : ""}: ${p.tagline ?? p.category} – ${v.name} product from Healthline Private Limited (HLPL). Composition, benefits, dosage, pack sizes and technical support.`;
+
+const comp = p.composition;
+const hasComp = !!(comp && (comp.rows?.length || comp.items?.length));
+const hasUse = !!(p.preparation?.length || p.dosage?.length || p.dosageTables?.length);
+const hasPack = !!(p.packs?.length || p.storage || p.shelfLife || p.properties?.length);
+const hasSafety = !!(p.precautions?.length || p.withdrawal);
+const hasBenefits = !!(p.benefits?.length || p.indications?.length);
+const hasOverview = !!(p.intro || p.features?.length || p.compare);
+
+// in-page navigation: only sections this product has
+const SECTIONS = [
+  { id: "overview", label: "Overview", show: hasOverview },
+  { id: "recommended", label: v.speciesLabel === "Crop" ? "Crops" : "Applications", show: !soon },
+  { id: "composition", label: "Composition", show: hasComp },
+  { id: "mode", label: "Mode of action", show: !!p.mode?.length },
+  { id: "benefits", label: "Benefits", show: hasBenefits },
+  { id: "dosage", label: "Dosage", show: hasUse },
+  { id: "packs", label: "Packs & storage", show: hasPack },
+  { id: "safety", label: "Precautions", show: hasSafety },
+  { id: "resources", label: "Documents", show: true },
+  { id: "support", label: "Support", show: true },
+].filter((s) => s.show);
+const num = (id: string) => String(SECTIONS.findIndex((s) => s.id === id) + 1).padStart(2, "0");
+
+const facts = [
+  { k: "Business vertical", v: v.name, href: verticalPage(v.id) },
+  { k: "Product category", v: p.category },
+  ...(p.form ? [{ k: "Formulation", v: p.form }] : []),
+  ...(p.packs?.length ? [{ k: "Pack sizes", v: p.packs.join(" · ") }] : []),
+];
+
+const productLd = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: p.name,
+  category: p.category,
+  description,
+  ...(p.img ? { image: new URL(url(p.img), Astro.site).href } : {}),
+  url: new URL(url(`/products/${p.id}/`), Astro.site).href,
+  brand: { "@type": "Brand", name: SITE.name },
+  manufacturer: { "@id": new URL(url("/#organization"), Astro.site).href },
+};
+---
+
+<BaseLayout bodyClass="page-content" title={`${p.name} | ${p.category}`} description={description} image={img} jsonLd={productLd}>
+  <PageHero
+    kicker={`${v.num}. ${v.name}`}
+    title={p.name}
+    lede={p.tagline ?? p.category}
+    image={v.image.img}
+    crumbs={[{ label: "Products", href: "/products/" }, { label: v.name, href: verticalPage(v.id) }]}
+  />
+
+  <!-- product header -->
+  <section class="pdx-top">
+    <div class="wrap pdx-top-grid">
+      <figure class="pdx-visual" data-rv>
+        <span class="pdx-ring" aria-hidden="true"></span>
+        <div class="pdx-pack">
+          {p.img ? (
+            <img src={url(p.img)} alt={`${p.name} – original product packaging`} width="900" height="900" fetchpriority="high" />
+          ) : (
+            <div class="pdx-noimg">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4z M4 8l8 4 8-4 M12 12v8" /></svg>
+              <span>Packaging image will be published at launch</span>
+            </div>
+          )}
+        </div>
+        <span class={`pdx-status${soon ? " is-soon" : ""}`}>{soon ? "Launching soon" : "Available now"}</span>
+        {p.form && <span class={`pdx-form f-${p.form.toLowerCase()}`}>{p.form}</span>}
+      </figure>
+
+      <div class="pdx-info">
+        <span class="pdx-kicker" data-rv>{v.name} · {p.category}</span>
+        <h2 data-rv style="--d:.05s">{p.name}</h2>
+        {p.tagline && <p class="pdx-tagline" data-rv style="--d:.1s">{p.tagline}</p>}
+
+        {
+          p.highlights?.length ? (
+            <ul class="pdx-hl" data-rv style="--d:.15s">
+              {p.highlights.map((h, i) => (
+                <li style={`--i:${i}`}>{h}</li>
+              ))}
+            </ul>
+          ) : null
+        }
+
+        {
+          pair && (
+            <div class="pdx-switch" data-rv style="--d:.18s">
+              <span class="pdx-switch-l">Formulation</span>
+              <div class="pdx-seg" role="list">
+                {[p, ...(pair ? [pair] : [])]
+                  .sort((a, b) => (a.form ?? "").localeCompare(b.form ?? "") * -1)
+                  .map((x) =>
+                    x.id === p.id ? (
+                      <span role="listitem" class="on" aria-current="page">{x.form}</span>
+                    ) : (
+                      <a role="listitem" href={url(`/products/${x.id}/`)}>
+                        {x.form}
+                        {x.status === "upcoming" && <em>Soon</em>}
+                      </a>
+                    ),
+                  )}
+              </div>
+            </div>
+          )
+        }
+
+        <dl class="pdx-facts" data-rv style="--d:.2s">
+          {
+            facts.map((f) => (
+              <div>
+                <dt>{f.k}</dt>
+                <dd>{f.href ? <a href={url(f.href)}>{f.v}</a> : f.v}</dd>
+              </div>
+            ))
+          }
+          <div class="pdx-facts-wide">
+            <dt>{v.speciesLabel}</dt>
+            <dd>{species.join(", ")}</dd>
+          </div>
+        </dl>
+
+        {
+          soon && (
+            <p class="pdx-soon" data-rv style="--d:.22s">
+              This product is launching soon. Detailed product information will be published after management approval. Register your
+              interest and our team will contact you once it is available.
+            </p>
+          )
+        }
+
+        <div class="pdx-act" data-rv style="--d:.25s">
+          <a href={ask("Product enquiry")} class="btn btn-solid">
+            {soon ? "Register interest" : "Product & commercial enquiry"}
+            <svg class="chev"><use href="#i-chev"></use></svg>
+          </a>
+          <button type="button" class="btn btn-ghost" data-ask-experts={v.id}>Technical support</button>
+          {
+            p.brochure && (
+              <a href={url(p.brochure)} class="pdx-dl-link" download>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" /></svg>
+                Download brochure
+              </a>
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- section tabs -->
+  {
+    !soon && (
+      <nav class="pdx-tabs" aria-label="Product information">
+        <div class="wrap">
+          <ul>
+            {SECTIONS.map((s) => (
+              <li>
+                <a href={`#${s.id}`}>{s.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </nav>
+    )
+  }
+
+  <section class="pdx-main">
+    <div class="wrap pdx-main-grid">
+      <div class="pdx-content">
+        {
+          hasOverview && (
+            <article class="pdx-sec" id="overview" data-rv>
+              <header class="pdx-h">
+                <span>{num("overview")}</span>
+                <h2>Product introduction</h2>
+              </header>
+              {p.intro && <p class="pdx-lead">{p.intro}</p>}
+              {p.compare && (
+                <div class="pdx-compare">
+                  <table>
+                    <thead>
+                      <tr>
+                        {p.compare.head?.map((h, i) => (
+                          <th class={i === p.compare!.head!.length - 1 ? "is-us" : ""}>{h}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {p.compare.rows.map((r) => (
+                        <tr>
+                          {r.map((c, i) => (
+                            <td class={i === r.length - 1 ? "is-us" : ""}>{c}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+              {p.features?.length ? (
+                <>
+                  <h3 class="pdx-sub">Key features</h3>
+                  <ul class="pdx-feat">
+                    {p.features.map((f, i) => (
+                      <li style={`--i:${i}`}>
+                        <span class="pdx-feat-n">{String(i + 1).padStart(2, "0")}</span>
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : null}
+            </article>
+          )
+        }
+
+        {
+          !soon && (
+            <article class="pdx-sec" id="recommended" data-rv>
+              <header class="pdx-h">
+                <span>{num("recommended")}</span>
+                <h2>Recommended {v.speciesLabel === "Crop" ? "crops" : "species"} and applications</h2>
+              </header>
+              <ul class="pdx-chips">
+                {species.map((s) => (
+                  <li>{s}</li>
+                ))}
+              </ul>
+              {p.uses?.length ? (
+                <>
+                  <h3 class="pdx-sub">Applications</h3>
+                  <ul class="pdx-ticks">
+                    {p.uses.map((u) => (
+                      <li>{u}</li>
+                    ))}
+                  </ul>
+                </>
+              ) : null}
+              {applications.length > 0 && (
+                <>
+                  <h3 class="pdx-sub">Solution areas</h3>
+                  <ul class="pdx-links">
+                    {applications.map((a) => (
+                      <li>
+                        <a href={url(`/solutions/?vertical=${v.id}&challenge=${v.solution.challenges.findIndex((c) => c.name === a)}#finder`)}>
+                          {a}
+                          <svg class="chev"><use href="#i-chev"></use></svg>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </article>
+          )
+        }
+
+        {
+          hasComp && (
+            <article class="pdx-sec" id="composition" data-rv>
+              <header class="pdx-h">
+                <span>{num("composition")}</span>
+                <h2>Composition and active ingredients</h2>
+              </header>
+              {comp!.basis && <p class="pdx-basis">{comp!.basis}</p>}
+              {comp!.rows?.length ? (
+                <div class="pdx-table">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th scope="col">Ingredient</th>
+                        <th scope="col">Quantity</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {comp!.rows.map(([k, q], i) => (
+                        <tr style={`--i:${i}`}>
+                          <th scope="row">{k}</th>
+                          <td>{q}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : null}
+              {comp!.items?.length ? (
+                <ul class="pdx-ingr">
+                  {comp!.items.map((c, i) => (
+                    <li style={`--i:${i}`}>{c}</li>
+                  ))}
+                </ul>
+              ) : null}
+              {comp!.note && <p class="pdx-note">{comp!.note}</p>}
+            </article>
+          )
+        }
+
+        {
+          p.mode?.length ? (
+            <article class="pdx-sec pdx-sec-tint" id="mode" data-rv>
+              <header class="pdx-h">
+                <span>{num("mode")}</span>
+                <h2>Scientific concept and mode of action</h2>
+              </header>
+              <ol class="pdx-mode">
+                {p.mode.map((m, i) => (
+                  <li style={`--i:${i}`}>{m}</li>
+                ))}
+              </ol>
+            </article>
+          ) : null
+        }
+
+        {
+          hasBenefits && (
+            <article class="pdx-sec" id="benefits" data-rv>
+              <header class="pdx-h">
+                <span>{num("benefits")}</span>
+                <h2>Benefits</h2>
+              </header>
+              {p.indications?.length ? (
+                <div class="pdx-ind">
+                  <h3 class="pdx-sub">Indications</h3>
+                  <ul>
+                    {p.indications.map((x) => (
+                      <li>{x}</li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+              {p.benefits?.length ? (
+                <ul class="pdx-ben">
+                  {p.benefits.map((b, i) => (
+                    <li style={`--i:${i}`}>
+                      <span class="pdx-ben-ic" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                          <path d="M5 12.5l4.5 4.5L19 7.5" />
+                        </svg>
+                      </span>
+                      {b}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </article>
+          )
+        }
+
+        {
+          hasUse && (
+            <article class="pdx-sec" id="dosage" data-rv>
+              <header class="pdx-h">
+                <span>{num("dosage")}</span>
+                <h2>Dosage and administration</h2>
+              </header>
+              {p.preparation?.length ? (
+                <>
+                  <h3 class="pdx-sub">{v.id === "large" && p.form === "Gel" ? "Administration" : "Method of preparation"}</h3>
+                  <ol class="pdx-steps">
+                    {p.preparation.map((s, i) => (
+                      <li style={`--i:${i}`}>
+                        <span>{i + 1}</span>
+                        <p>{s}</p>
+                      </li>
+                    ))}
+                  </ol>
+                </>
+              ) : null}
+              {p.dosage?.length ? (
+                <>
+                  <h3 class="pdx-sub">{p.preparation?.length ? "Dosage and usage" : "Recommended dosage"}</h3>
+                  <ul class="pdx-dose">
+                    {p.dosage.map((d) => (
+                      <li>{d}</li>
+                    ))}
+                  </ul>
+                </>
+              ) : null}
+              {p.dosageTables?.map((t) => (
+                <div class="pdx-table pdx-table-wide">
+                  {t.caption && <h3 class="pdx-sub">{t.caption}</h3>}
+                  <div class="pdx-scroll">
+                    <table>
+                      {t.head && (
+                        <thead>
+                          <tr>
+                            {t.head.map((h) => (
+                              <th scope="col">{h}</th>
+                            ))}
+                          </tr>
+                        </thead>
+                      )}
+                      <tbody>
+                        {t.rows.map((r, i) => (
+                          <tr style={`--i:${i}`} class={/^total/i.test(r[0]) ? "is-total" : ""}>
+                            {r.map((c, j) => (j === 0 ? <th scope="row">{c}</th> : <td>{c}</td>))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  {t.notes?.map((n) => (
+                    <p class="pdx-note">{n}</p>
+                  ))}
+                </div>
+              ))}
+            </article>
+          )
+        }
+
+        {
+          hasPack && (
+            <article class="pdx-sec" id="packs" data-rv>
+              <header class="pdx-h">
+                <span>{num("packs")}</span>
+                <h2>Pack sizes and storage</h2>
+              </header>
+              <div class="pdx-pack-grid">
+                {p.packs?.length ? (
+                  <div class="pdx-card">
+                    <h3>Available pack sizes</h3>
+                    <ul class="pdx-packs">
+                      {p.packs.map((k, i) => (
+                        <li style={`--i:${i}`}>
+                          <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M4 8l8-4 8 4v8l-8 4-8-4z M4 8l8 4 8-4 M12 12v8" />
+                          </svg>
+                          {k}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+                {(p.storage || p.shelfLife) && (
+                  <div class="pdx-card">
+                    <h3>Storage instructions</h3>
+                    {p.storage && <p>{p.storage}</p>}
+                    {p.shelfLife && (
+                      <p>
+                        <strong>Shelf life:</strong> {p.shelfLife}
+                      </p>
+                    )}
+                  </div>
+                )}
+                {p.properties?.length ? (
+                  <div class="pdx-card pdx-card-wide">
+                    <h3>Physical properties</h3>
+                    <dl class="pdx-props">
+                      {p.properties.map(([k, val]) => (
+                        <div>
+                          <dt>{k}</dt>
+                          <dd>{val}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                ) : null}
+              </div>
+            </article>
+          )
+        }
+
+        {
+          hasSafety && (
+            <article class="pdx-sec" id="safety" data-rv>
+              <header class="pdx-h">
+                <span>{num("safety")}</span>
+                <h2>Precautions{p.withdrawal ? " and withdrawal period" : ""}</h2>
+              </header>
+              <div class="pdx-warn">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3l9.5 17h-19z M12 10v4.5 M12 17.5v.01" />
+                </svg>
+                <div>
+                  {p.precautions?.length ? (
+                    <ul>
+                      {p.precautions.map((x) => (
+                        <li>{x}</li>
+                      ))}
+                    </ul>
+                  ) : null}
+                  {p.withdrawal && (
+                    <p class="pdx-withdraw">
+                      <strong>Withdrawal period:</strong> {p.withdrawal}
+                    </p>
+                  )}
+                </div>
+              </div>
+            </article>
+          )
+        }
+
+        <article class="pdx-sec" id="resources" data-rv>
+          <header class="pdx-h">
+            <span>{num("resources")}</span>
+            <h2>Brochure, data sheet and references</h2>
+          </header>
+          <ul class="pdx-docs">
+            <li>
+              <a href={p.brochure ? url(p.brochure) : ask("Technical support", "product brochure")} {...p.brochure ? { download: "" } : {}}>
+                <span class="pdx-doc-ic">PDF</span>
+                <span>
+                  <strong>Product brochure</strong>
+                  <small>{p.brochure ? "Download" : "Request from our team"}</small>
+                </span>
+                <svg class="chev"><use href="#i-chev"></use></svg>
+              </a>
+            </li>
+            <li>
+              <a href={p.tds ? url(p.tds) : ask("Technical support", "technical data sheet")} {...p.tds ? { download: "" } : {}}>
+                <span class="pdx-doc-ic">TDS</span>
+                <span>
+                  <strong>Technical data sheet</strong>
+                  <small>{p.tds ? "Download" : "Request from our team"}</small>
+                </span>
+                <svg class="chev"><use href="#i-chev"></use></svg>
+              </a>
+            </li>
+            <li>
+              <a href={ask("Technical support", "scientific references")}>
+                <span class="pdx-doc-ic">REF</span>
+                <span>
+                  <strong>Scientific references</strong>
+                  <small>{p.references?.length ? `${p.references.length} listed below` : "Request from our team"}</small>
+                </span>
+                <svg class="chev"><use href="#i-chev"></use></svg>
+              </a>
+            </li>
+          </ul>
+          {
+            p.references?.length ? (
+              <ol class="pdx-refs">
+                {p.references.map((r) => (
+                  <li>
+                    {r.href ? (
+                      <a href={r.href} target="_blank" rel="noopener">
+                        {r.title}
+                      </a>
+                    ) : (
+                      r.title
+                    )}
+                  </li>
+                ))}
+              </ol>
+            ) : null
+          }
+          {
+            articles.length > 0 && (
+              <>
+                <h3 class="pdx-sub">Related knowledge resources</h3>
+                <ul class="pdx-links">
+                  {articles.map((a) => (
+                    <li>
+                      <a href={url(a.href ?? `/knowledge-centre/?vertical=${a.vertical}#library`)}>
+                        {a.title}
+                        <svg class="chev"><use href="#i-chev"></use></svg>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )
+          }
+        </article>
+
+        <article class="pdx-sec" id="support" data-rv>
+          <header class="pdx-h">
+            <span>{num("support")}</span>
+            <h2>Technical support and enquiries</h2>
+          </header>
+          <div class="pdx-help">
+            <div class="pdx-help-card">
+              <span class="pdx-help-ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 13a8 8 0 0 1 16 0v4a2 2 0 0 1-2 2h-1v-6h3 M4 13v4a2 2 0 0 0 2 2h1v-6H4" /></svg>
+              </span>
+              <h3>Technical support</h3>
+              <p>
+                Our technical team can advise on suitability, application and dosage for your {species[0]?.toLowerCase() ?? "farm"} and
+                farm conditions.
+              </p>
+              <button type="button" class="btn btn-ghost" data-ask-experts={v.id}>Ask our experts</button>
+            </div>
+            <div class="pdx-help-card is-solid">
+              <span class="pdx-help-ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z M4 7l8 6 8-6" /></svg>
+              </span>
+              <h3>Product and commercial enquiry</h3>
+              <p>Pricing, availability, distribution and bulk supply of {p.name}.</p>
+              <a href={ask("Product enquiry")} class="btn btn-solid">{soon ? "Register interest" : "Send enquiry"}</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- sticky side summary -->
+      <aside class="pdx-aside" aria-label="Product summary">
+        <div class="pdx-aside-card">
+          <div class="pdx-aside-top">
+            {p.img ? <img src={url(p.img)} alt="" loading="lazy" /> : <span class="pdx-aside-ph" aria-hidden="true">{p.name.slice(0, 2)}</span>}
+            <div>
+              <strong>{p.name}</strong>
+              <small>{[p.form, p.category].filter(Boolean).join(" · ")}</small>
+            </div>
+          </div>
+          {
+            p.packs?.length ? (
+              <p class="pdx-aside-row">
+                <span>Packs</span>
+                {p.packs.join(", ")}
+              </p>
+            ) : null
+          }
+          <p class="pdx-aside-row">
+            <span>Status</span>
+            {soon ? "Launching soon" : "Available"}
+          </p>
+          <a href={ask("Product enquiry")} class="btn btn-solid">{soon ? "Register interest" : "Enquire now"}</a>
+          <button type="button" class="btn btn-ghost" data-ask-experts={v.id}>Technical support</button>
+          <a href={SITE.phoneHref} class="pdx-aside-call">
+            <svg aria-hidden="true"><use href="#i-phone"></use></svg>
+            {SITE.phone}
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  {
+    related.length > 0 && (
+      <section class="prod pdx-related">
+        <div class="wrap">
+          <div class="sec-head">
+            <div>
+              <span class="prod-kicker">Related</span>
+              <h2>More {v.name} products</h2>
+            </div>
+            <a href={url(verticalPage(v.id))} class="link">
+              All {v.name.toLowerCase()} products <svg class="chev"><use href="#i-chev" /></svg>
+            </a>
+          </div>
+          <div class="p-grid">
+            {related.map((x, i) => (
+              <ProductCard product={x} index={i} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <CtaBand
+    kicker=""
+    title="The Right Product. The Right Application. Better Performance."
+    text="Connect with our technical and commercial teams for product selection, application guidance and business enquiries."
+    actions={[
+      { label: "Send Product Enquiry", href: ask("Product enquiry") },
+      { label: "Speak to Our Experts", href: "/knowledge-centre/#ask", ask: v.id },
+    ]}
+  />
+</BaseLayout>
+
+<script>
+  // highlight the tab for the section in view, and keep the active tab scrolled into the tab bar
+  const tabs = [...document.querySelectorAll<HTMLAnchorElement>(".pdx-tabs a")];
+  if (tabs.length) {
+    const byId = new Map(tabs.map((a) => [a.hash.slice(1), a]));
+    const bar = document.querySelector<HTMLElement>(".pdx-tabs ul")!;
+    let current = "";
+    const setActive = (id: string) => {
+      if (id === current) return;
+      current = id;
+      tabs.forEach((a) => a.classList.toggle("on", a.hash === `#${id}`));
+      const a = byId.get(id);
+      if (a) bar.scrollTo({ left: a.offsetLeft - bar.clientWidth / 2 + a.clientWidth / 2, behavior: "smooth" });
+    };
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: "-35% 0px -60% 0px" },
+    );
+    byId.forEach((_, id) => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+  }
+</script>

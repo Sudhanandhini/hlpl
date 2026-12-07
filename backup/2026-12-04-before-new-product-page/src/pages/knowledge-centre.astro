@@ -1,0 +1,152 @@
+---
+import { url } from "../lib/url";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import KnowledgeExplorer from "../components/KnowledgeExplorer.astro";
+import KnowledgeGrid from "../components/KnowledgeGrid.tsx";
+import TechQuestionForm from "../components/TechQuestionForm.tsx";
+import CtaBand from "../components/CtaBand.astro";
+import { RESOURCE_FORMATS } from "../data/catalog";
+
+// one simple line icon per resource format, in RESOURCE_FORMATS order (decorative)
+const FORMAT_ICONS = [
+  "M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6", // technical articles
+  "M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3M7.5 15h9", // research publications
+  "M4 5l8-2 8 2v14l-8 2-8-2zM12 3v18", // product brochures
+  "M4 4h16v16H4zM4 10h16M4 15h16M10 4v16", // data sheets
+  "M4 20V10M10 20V4M16 20v-7M22 20H2", // infographics
+  "M3 6h13v12H3zM16 10l5-3v10l-5-3", // videos
+  "M12 21a9 9 0 100-18 9 9 0 000 18zM9.5 9a2.5 2.5 0 015 .5c0 2-2.5 2-2.5 4M12 17h.01", // FAQs
+  "M11 19a8 8 0 100-16 8 8 0 000 16zM21 21l-4.3-4.3M8 11l2 2 4-4", // field observations / case studies
+  "M3 4h18v12H3zM8 20h8M12 16v4M10 8l4 2-4 2z", // webinars
+  "M4 5h13v14H6a2 2 0 01-2-2zM17 9h3v8a2 2 0 01-2 2M8 9h5M8 13h5", // news
+  "M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-7 10 7z", // government schemes
+  "M12 3v12M7 10l5 5 5-5M4 19h16", // downloadable guides
+];
+
+---
+
+<BaseLayout
+  bodyClass="page-content"
+  title="Knowledge Centre | Technical Articles, Guides and Expert Advice"
+  description="HLPL Knowledge Centre: scientific knowledge, technical articles, brochures, data sheets, videos, FAQs and practical guidance for sericulture, agriculture and horticulture, poultry, large animals and aquaculture."
+>
+  <PageHero
+    kicker="Knowledge Centre"
+    title="Knowledge Today. Better Decisions Tomorrow."
+    lede="A dedicated platform for scientific knowledge, technical insights, practical farming guidance and industry developments."
+    crumb="Knowledge Centre"
+    image="poultry_check"
+  >
+  </PageHero>
+
+  <section class="x-intro">
+    <div class="wrap">
+      <p class="x-intro-lead" data-rv>At HLPL, we believe that knowledge is fundamental to progress and sustainable growth.</p>
+      <p class="lede" data-rv style="--d:.08s">
+        Our Knowledge Centre is designed to empower farmers, veterinarians, nutritionists, researchers, students, entrepreneurs and
+        industry professionals through reliable scientific information, practical technical resources and relevant industry insights.
+      </p>
+      <p class="lede" data-rv style="--d:.14s">The objective is to bridge the gap between scientific knowledge and practical field application.</p>
+    </div>
+  </section>
+
+  <KnowledgeExplorer />
+
+  <section class="rf" data-rf>
+    <span class="rf-glow" aria-hidden="true"></span>
+    <div class="wrap">
+      <div class="rf-head">
+        <div>
+          <span class="rf-kicker" data-rv>Knowledge Resource Formats</span>
+          <h2 data-rv style="--d:.08s">Learn the way that suits you</h2>
+        </div>
+        <p data-rv style="--d:.14s">From in-depth research to quick field guides, our resources come in the formats you need.</p>
+      </div>
+      <ul class="rf-grid">
+        {
+          RESOURCE_FORMATS.map((f, i) => (
+            <li class="rf-item" style={`--w:${(i % 4) + Math.floor(i / 4)}`}>
+              <a href="#library" data-library-format={f} class="rf-tile">
+                <span class="rf-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                <span class="rf-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d={FORMAT_ICONS[i]} />
+                  </svg>
+                </span>
+                <span class="rf-name">{f}</span>
+                <span class="rf-go" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <script>
+    // resource formats: tiles enter in a wave when the grid scrolls in; a soft light follows the cursor
+    const rf = document.querySelector<HTMLElement>("[data-rf]");
+    if (rf) {
+      const grid = rf.querySelector(".rf-grid")!;
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) grid.classList.add("in");
+      else
+        new IntersectionObserver(([e], o) => {
+          if (!e.isIntersecting) return;
+          grid.classList.add("in");
+          o.disconnect();
+        }, { threshold: 0.2 }).observe(grid);
+      rf.addEventListener("pointermove", (e) => {
+        const r = rf.getBoundingClientRect();
+        rf.style.setProperty("--gx", `${e.clientX - r.left}px`);
+        rf.style.setProperty("--gy", `${e.clientY - r.top}px`);
+        const tile = (e.target as Element).closest<HTMLElement>(".rf-tile");
+        if (!tile) return;
+        const t = tile.getBoundingClientRect();
+        tile.style.setProperty("--mx", `${e.clientX - t.left}px`);
+        tile.style.setProperty("--my", `${e.clientY - t.top}px`);
+      });
+    }
+  </script>
+
+  <section class="prod" id="library">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="prod-kicker" data-rv>Resource library</span>
+          <h2 data-rv style="--d:.08s">Articles, guides and downloads</h2>
+        </div>
+      </div>
+      <KnowledgeGrid client:visible />
+    </div>
+  </section>
+
+  <section class="ask" id="ask">
+    <div class="wrap ask-grid">
+      <div class="ask-copy">
+        <span class="sol-kicker" data-rv>Ask Our Experts</span>
+        <h2 data-rv style="--d:.08s">Have a Technical Question?</h2>
+        <p class="lede" data-rv style="--d:.14s">
+          Connect with our technical team for guidance on nutrition, product applications, health management and productivity-related
+          requirements.
+        </p>
+        <p class="lede" data-rv style="--d:.2s">Every question is routed to the appropriate HLPL technical or commercial team.</p>
+        <figure class="ask-photo" data-rv="wipe" style="--d:.25s"><img src={url("/images/field_advice.webp")} alt="An HLPL field advisor talking with farmers in a wheat field" loading="lazy" /></figure>
+      </div>
+      <TechQuestionForm client:visible />
+    </div>
+  </section>
+
+  <CtaBand
+    kicker=""
+    title="Sharing Knowledge. Empowering People. Building a Sustainable Future."
+    text="Explore solutions for your farm or business, or put your question to our technical team."
+    actions={[
+      { label: "Ask Our Experts", href: "#ask" },
+      { label: "Explore Solutions", href: "/solutions/" },
+      { label: "Explore Products", href: "/products/" },
+    ]}
+  />
+</BaseLayout>

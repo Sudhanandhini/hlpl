@@ -1,0 +1,22 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import AboutBlock from "../components/AboutBlock.astro";
+import WhyBlock from "../components/WhyBlock.astro";
+import CtaBand from "../components/CtaBand.astro";
+---
+
+<BaseLayout
+  title="About HLPL"
+  description="Since 1984, Healthline Private Limited (HLPL Group), Bengaluru, has served Indian farmers with agri-allied products and technical support across agriculture, horticulture, animal health, aquaculture and sericulture."
+>
+  <PageHero
+    kicker="About Healthline"
+    title="About HLPL"
+    lede="Four decades of agri-allied expertise from Bengaluru, built on practical solutions, informed support and lasting customer relationships."
+    image="campus"
+  />
+  <AboutBlock />
+  <WhyBlock />
+  <CtaBand title="Work with HLPL" text="Talk to us about products, technical support, dealership or distribution." />
+</BaseLayout>

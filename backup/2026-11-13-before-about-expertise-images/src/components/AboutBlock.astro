@@ -1,0 +1,65 @@
+---
+import { url } from "../lib/url";
+type Props = { more?: boolean };
+const { more = false } = Astro.props;
+---
+
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-media">
+        <span class="about-frame" data-rv="frame" style="--d:.5s" aria-hidden="true"></span>
+        <figure class="about-img" data-rv="wipe">
+          <img src={url("/images/campus.webp")} alt="Healthline Private Limited (HLPL) headquarters in Bengaluru" loading="lazy" />
+        </figure>
+        <div class="about-badge" data-rv="pop" style="--d:.9s"><small>Since</small><b>1984</b></div>
+      </div>
+      <div class="about-txt">
+        <span class="about-kicker" data-rv>Who we are</span>
+        <h2 data-rv style="--d:.08s">Healthline Private Limited (HLPL)</h2>
+        <p class="about-est" data-rv style="--d:.12s">Established in 1984 <span aria-hidden="true">|</span> Bengaluru, India</p>
+        <p class="lede" data-rv style="--d:.16s">
+          Healthline Private Limited (HLPL) is an established Indian company serving the agricultural and allied sectors through
+          specialised products, technical expertise and customer-focused solutions.
+        </p>
+        <p data-rv style="--d:.24s">
+          With a legacy dating back to 1984, HLPL has built its business on quality, reliability, practical industry knowledge and
+          long-standing relationships with farmers, industry professionals, distributors, and institutional customers.
+        </p>
+        <div class="approach" data-rv style="--d:.32s">
+          <span class="approach-kicker">Today, HLPL operates across</span>
+          <h3>Five strategic business divisions</h3>
+          <ol class="divisions">
+            <li><b>Sericare</b> Sericulture</li>
+            <li><b>AWD</b> Animal Welfare Division</li>
+            <li><b>AHP</b> Animal Health Products Division</li>
+            <li><b>Agriculture &amp; Horticulture</b></li>
+            <li><b>Aquaculture</b></li>
+          </ol>
+        </div>
+        <p class="about-after" data-rv style="--d:.36s">
+          By combining decades of experience with evolving technologies and changing market requirements, HLPL strives to deliver
+          solutions that support better health, productivity, operational efficiency, and sustainable business growth.
+        </p>
+        <p data-rv style="--d:.4s">
+          Our commitment is simple: understand customer needs, provide dependable solutions, and build lasting partnerships.
+        </p>
+        <div class="about-foot" data-rv style="--d:.44s">
+          <p class="about-motto">One Platform. Complete Health. Better Performance.</p>
+          {
+            more ? (
+              <a href={url("/about/")} class="link">More about HLPL <svg class="chev"><use href="#i-chev" /></svg></a>
+            ) : (
+              <a href="#why" class="link">Why choose HLPL <svg class="chev"><use href="#i-chev" /></svg></a>
+            )
+          }
+        </div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat" data-rv style="--d:0s"><strong>1984</strong><span>Established in Bengaluru, India</span></div>
+      <div class="stat" data-rv style="--d:.12s"><strong>Four decades</strong><span>Of agricultural and allied-sector experience</span></div>
+      <div class="stat" data-rv style="--d:.24s"><strong><span data-count="5">5</span></strong><span>Business divisions, one commitment</span></div>
+    </div>
+  </div>
+</section>

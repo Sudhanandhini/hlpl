@@ -1,0 +1,100 @@
+---
+import { url } from "../lib/url";
+import { VERTICALS, verticalPage, verticalProducts } from "../data/catalog";
+// Products page: the five business verticals as full-height cards that pin under the header and
+// stack on scroll (01 -> 05); each new card slides over the previous one, which eases back.
+// Content follows the approved Products brief only. Buttons only where the brief gives one (Sericulture, Agriculture).
+
+const LISTS: Record<string, { label: string; show: boolean; ids?: string[] }> = {
+  seri: { label: "Featured Product", show: true, ids: ["sanitech-super"] },
+  agri: { label: "", show: false }, // brief lists categories only
+  poultry: { label: "Proposed Product Portfolio", show: true },
+  large: { label: "Proposed Product Portfolio", show: true },
+  aqua: { label: "Featured Product", show: true },
+};
+const total = String(VERTICALS.length).padStart(2, "0");
+---
+
+<section class="ps" aria-label="Products by business vertical">
+  <div class="wrap">
+    <ol class="ps-stack">
+      {
+        VERTICALS.map((v, n) => {
+          const list = LISTS[v.id] ?? { label: "Product Portfolio", show: true };
+          const items = !list.show ? [] : list.ids ? verticalProducts(v.id).filter((p) => list.ids!.includes(p.id)) : verticalProducts(v.id).filter((p) => p.vertical === v.id);
+          const cats = v.products.categories;
+          const name = v.id === "seri" ? "Sericulture – SERICARE" : v.name;
+          return (
+            <li class="ps-card" id={v.id} style={`--n:${n}`} data-pv>
+              <div class="ps-in">
+                <div class="ps-media">
+                  <img src={url(`/images/${v.products.image.img}.webp`)} alt={v.products.image.alt} loading={n === 0 ? "eager" : "lazy"} />
+                  <span class="ps-num" aria-hidden="true">{v.num}</span>
+                  <span class="ps-count" aria-hidden="true">
+                    <b>{v.num}</b> / {total}
+                  </span>
+                  <span class="ps-media-name" aria-hidden="true">{name}</span>
+                </div>
+
+                <div class="ps-body">
+                  <span class="ps-kicker ps-a" style="--a:0">
+                    {v.num}. {name}
+                  </span>
+                  <h2 class="ps-a" style="--a:1">{v.products.title}</h2>
+
+                  <div class="ps-block ps-a" style="--a:2">
+                    <h3>{cats.length > 1 ? "Product Categories" : "Product Category"}</h3>
+                    <ul class={`ps-cats${cats.length > 5 ? " two" : ""}`}>
+                      {cats.map((c, i) => (
+                        <li style={`--i:${i}`}>{c}</li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {items.length > 0 && (
+                    <div class="ps-block ps-a" style="--a:3">
+                      <h3>{list.label}</h3>
+                      <ul class="ps-chips">
+                        {items.map((p, i) => (
+                          <li style={`--i:${i}`}>
+                            <a href={url(`/products/${p.id}/`)}>
+                              {p.name}
+                              {p.status === "upcoming" && <em class="tag-soon">Launching soon</em>}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {v.products.note && (
+                    <p class="ps-note ps-a" style="--a:4">
+                      {v.products.note}
+                    </p>
+                  )}
+
+                  <div class="ps-act ps-a" style="--a:5">
+                    <a href={url(verticalPage(v.id))} class="btn btn-solid">
+                      View more<span class="sr"> {v.name} products</span>
+                      <svg class="chev"><use href="#i-chev" /></svg>
+                    </a>
+                    {v.products.href && (
+                      <a href={v.products.href} class="btn btn-ghost" target="_blank" rel="noopener">
+                        {v.products.cta}
+                        <span class="sr"> (opens SERICARE website)</span>
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </li>
+          );
+        })
+      }
+    </ol>
+  </div>
+</section>
+
+<script>
+  import "../scripts/stack";
+</script>

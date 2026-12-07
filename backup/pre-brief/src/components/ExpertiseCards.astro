@@ -1,0 +1,60 @@
+---
+import { url } from "../lib/url";
+import { EXPERTISE } from "../data/catalog";
+import { SERICARE_URL } from "../data/site";
+
+type Props = { showHead?: boolean };
+const { showHead = true } = Astro.props;
+---
+
+<section class="biz" id="businesses">
+  <div class="wrap">
+    {
+      showHead && (
+        <div class="sec-head">
+          <div>
+            <span class="biz-kicker" data-rv>Our expertise</span>
+            <h2 data-rv style="--d:.08s">Five business divisions.<br />One Healthline commitment.</h2>
+          </div>
+          <p class="lede" data-rv style="--d:.16s">
+            Specialised expertise across five business divisions, serving the evolving requirements of agriculture and allied industries.
+          </p>
+        </div>
+      )
+    }
+    <div class="biz-row">
+      {
+        EXPERTISE.map((e, i) => (
+          <article class="biz-card" data-rv style={`--d:${(i * 0.1).toFixed(2)}s`}>
+            <img class="biz-bg" src={url(`/images/${e.hero}.webp`)} alt="" loading="lazy" />
+            <div class="biz-top">
+              <span class="biz-num">{e.num}</span>
+              <div class="biz-ico"><img src={url(`/images/${e.icon}.webp`)} alt="" loading="lazy" /></div>
+            </div>
+            <h3>{e.name}</h3>
+            <div class="biz-more"><div>
+              <p>{e.short}</p>
+              <div class="biz-sub">{e.tags.slice(0, 3).map((t) => <span>{t}</span>)}</div>
+              {e.external ? (
+                <a href={SERICARE_URL} class="link" target="_blank" rel="noopener">{e.cta} <svg class="chev"><use href="#i-chev" /></svg></a>
+              ) : (
+                <a href={url(`/expertise/${e.slug}/`)} class="link">{e.cta} <svg class="chev"><use href="#i-chev" /></svg></a>
+              )}
+            </div></div>
+          </article>
+        ))
+      }
+    </div>
+    <div class="biz-seri" data-rv style="--d:.2s">
+      <div>
+        <span class="biz-kicker">SERICARE – Sericulture</span>
+        <h3>Supporting Healthy Silkworm Rearing and Better Cocoon Production.</h3>
+        <p>SERICARE represents HLPL’s dedicated sericulture business. Visit the SERICARE website for silkworm rearing support, disinfectants, mulberry nutrition and uzi fly management.</p>
+      </div>
+      <div class="biz-seri-act">
+        <a href={SERICARE_URL} class="btn btn-light" target="_blank" rel="noopener">Explore SERICARE</a>
+        <a href={url("/contact/?product=SERICARE&area=Sericulture&type=Product%20enquiry#enquiry")} class="btn btn-solid">Make an enquiry</a>
+      </div>
+    </div>
+  </div>
+</section>

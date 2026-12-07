@@ -1,0 +1,74 @@
+---
+import { url } from "../lib/url";
+import { VERTICALS, verticalPage } from "../data/catalog";
+// Products page: the five business verticals as a 3 + 2 card grid (image on top, title and button below).
+// Shares the ps-* card styles with ExpertiseStack; the .ps-grid modifier turns the stack into a grid.
+// Content side shows only the title and one button: Sericulture goes to the SERICARE website,
+// every other vertical goes to its own product range page (/products/<vertical>/).
+
+const total = String(VERTICALS.length).padStart(2, "0");
+---
+
+<section class="ps ps-grid" id="product-range" aria-label="Products by business vertical">
+  <div class="wrap">
+    <ol class="ps-stack">
+      {
+        VERTICALS.map((v, n) => {
+          const isSeri = v.id === "seri";
+          const name = isSeri ? "Sericulture – SERICARE" : v.name;
+          return (
+            <li class="ps-card" id={v.id} style={`--n:${n}`} data-pv>
+              <div class="ps-in">
+                <div class="ps-media">
+                  <img src={url(`/images/${v.products.image.img}.webp`)} alt={v.products.image.alt} loading={n === 0 ? "eager" : "lazy"} />
+                  <span class="ps-num" aria-hidden="true">{v.num}</span>
+                  <span class="ps-count" aria-hidden="true">
+                    <b>{v.num}</b> / {total}
+                  </span>
+                  <span class="ps-media-name" aria-hidden="true">{name}</span>
+                </div>
+
+                <div class="ps-body">
+                  <h2 class="ps-a" style="--a:0">{v.products.title}</h2>
+
+                  <div class="ps-act ps-a" style="--a:1">
+                    {isSeri ? (
+                      <a href={v.products.href} class="btn btn-solid" target="_blank" rel="noopener">
+                        View more<span class="sr"> {v.name} products (opens SERICARE website)</span>
+                        <svg class="chev"><use href="#i-chev" /></svg>
+                      </a>
+                    ) : (
+                      <a href={url(verticalPage(v.id))} class="btn btn-solid">
+                        View more<span class="sr"> {v.name} products</span>
+                        <svg class="chev"><use href="#i-chev" /></svg>
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </li>
+          );
+        })
+      }
+    </ol>
+  </div>
+</section>
+
+<script>
+  // reveal each card's content when it scrolls in (no pinning or stacking in the grid layout)
+  const cards = document.querySelectorAll<HTMLElement>(".ps-grid [data-pv]");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+    cards.forEach((c) => c.classList.add("in"));
+  } else {
+    const seen = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          e.target.classList.add("in");
+          seen.unobserve(e.target);
+        }),
+      { threshold: 0.2 },
+    );
+    cards.forEach((c) => seen.observe(c));
+  }
+</script>

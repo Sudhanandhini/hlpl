@@ -1,0 +1,128 @@
+---
+import { url } from "../../lib/url";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import ArticleShell from "../../components/ArticleShell.astro";
+import { ARTICLES } from "../../data/catalog";
+import { SITE } from "../../data/site";
+
+// SAMPLE article: demonstrates every field of the HLPL scientific content standard.
+// Replace the text with technically reviewed content (or load it from the CMS) before launch.
+const article = ARTICLES.find((a) => a.href === "/knowledge-centre/rearing-house-hygiene/")!;
+
+const steps = [
+  { when: "After the crop", what: "Remove bed refuse and waste" },
+  { when: "Clean", what: "Sweep, scrape and wash the house and appliances" },
+  { when: "Disinfect", what: "Disinfect the house, walls, floor and appliances" },
+  { when: "Dry and seal", what: "Dry fully, then keep the house closed" },
+  { when: "Before brushing", what: "Repeat disinfection before the next crop" },
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: article.title,
+  description: article.text,
+  datePublished: article.published,
+  dateModified: article.updated,
+  author: { "@type": "Organization", name: article.author },
+  publisher: { "@type": "Organization", name: SITE.legalName },
+  image: new URL(url(`/images/${article.img}.webp`), Astro.site).href,
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+};
+---
+
+<BaseLayout
+  bodyClass="page-content"
+  title={`${article.title} | Knowledge Centre`}
+  description={article.text}
+  image={`/images/${article.img}.webp`}
+  noindex={article.sample}
+  jsonLd={jsonLd}
+>
+  <PageHero
+    kicker={article.format}
+    title={article.title}
+    lede={article.text}
+    crumb="Rearing house hygiene"
+    crumbs={[{ label: "Knowledge Centre", href: "/knowledge-centre/" }]}
+    image="seri_tray"
+  />
+
+  <ArticleShell article={article} readMins={5}>
+    <p class="art-lead" data-rv>
+      Silkworms are highly sensitive to their surroundings. A rearing house that is cleaned and disinfected on a regular routine gives every
+      crop a healthier start and helps reduce the risk of disease spreading from one crop to the next.
+    </p>
+
+    <figure class="art-fig" data-rv="wipe">
+      <img src={url("/images/seri_tray.webp")} alt="Silkworms feeding on mulberry leaves in a rearing tray" loading="lazy" />
+      <figcaption>Silkworms feeding on fresh mulberry leaves. Clean trays and beds are part of everyday rearing hygiene.</figcaption>
+    </figure>
+
+    <h2 data-rv>Why rearing house hygiene matters</h2>
+    <p data-rv>
+      Disease-causing organisms can survive in dust, bed refuse, cracks in walls and floors, and on rearing appliances. If they are not
+      removed, they can carry over into the next crop. Good hygiene keeps this load low, so young worms are not exposed when they are most
+      vulnerable.
+    </p>
+    <p data-rv>Hygiene works best as a routine for the whole crop cycle, rather than a single cleaning before rearing starts.</p>
+
+    <h2 data-rv>The hygiene cycle at a glance</h2>
+    <figure class="art-fig art-diagram" data-rv>
+      <ol class="art-steps">
+        {
+          steps.map((s, i) => (
+            <li style={`--i:${i}`}>
+              <span class="art-step-n">{String(i + 1).padStart(2, "0")}</span>
+              <strong>{s.when}</strong>
+              <span>{s.what}</span>
+            </li>
+          ))
+        }
+      </ol>
+      <figcaption>Illustration: a typical rearing house hygiene cycle between two crops.</figcaption>
+    </figure>
+
+    <h2 data-rv>Before the crop</h2>
+    <ul class="art-list" data-rv>
+      <li>Remove all old bed refuse, leaves and waste from the house and its surroundings.</li>
+      <li>Sweep and wash floors, walls and ceilings, paying attention to corners and cracks.</li>
+      <li>Wash rearing trays, stands, nets and other appliances, and dry them in sunlight where possible.</li>
+      <li>Disinfect the rearing house and appliances, following the instructions on the product label.</li>
+      <li>Keep the disinfected house closed and allow it to dry fully before brushing the next crop.</li>
+    </ul>
+
+    <h2 data-rv>During the crop</h2>
+    <ul class="art-list" data-rv>
+      <li>Keep a foot-wash or footwear change at the entrance and limit entry to people who need to be there.</li>
+      <li>Wash hands before handling worms or leaves.</li>
+      <li>Clean beds regularly and remove weak or diseased worms promptly, disposing of them away from the house.</li>
+      <li>Store mulberry leaves in a clean area, away from the rearing beds.</li>
+    </ul>
+
+    <blockquote class="art-note" data-rv>
+      Always follow the dosage and safety instructions on the label of any disinfectant, and consult a technical expert for advice specific
+      to your farm.
+    </blockquote>
+
+    <h2 data-rv>After the crop</h2>
+    <p data-rv>
+      Once cocoons are harvested, remove all waste and bed refuse straight away and begin cleaning and disinfection again. This prepares the
+      house for the next crop and stops any infection from carrying over.
+    </p>
+
+    <figure class="art-fig" data-rv="wipe">
+      <img src={url("/images/seri_worm.webp")} alt="A silkworm on a mulberry leaf" loading="lazy" />
+      <figcaption>Healthy worms start with a clean rearing environment.</figcaption>
+    </figure>
+
+    <h2 data-rv>Key takeaways</h2>
+    <ul class="art-list art-ticks" data-rv>
+      <li>Treat hygiene as a routine across the whole crop cycle.</li>
+      <li>Clean first, then disinfect: disinfectants work best on clean surfaces.</li>
+      <li>Restrict entry and keep leaves and waste away from the rearing beds.</li>
+      <li>Follow label instructions and seek expert advice for your conditions.</li>
+    </ul>
+  </ArticleShell>
+</BaseLayout>

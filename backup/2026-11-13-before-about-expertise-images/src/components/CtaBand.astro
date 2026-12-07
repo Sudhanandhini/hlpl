@@ -1,0 +1,45 @@
+---
+import { url } from "../lib/url";
+import { SITE } from "../data/site";
+type Action = { label: string; href: string };
+// actions replaces the default enquiry + call buttons; the first one is the main button
+type Props = { kicker?: string; title?: string; text?: string; href?: string; label?: string; actions?: Action[] };
+const {
+  kicker = "Talk to HLPL",
+  title = "Not sure which product you need?",
+  text = "Tell us your crop, animal or pond and the problem you're facing. The right HLPL team will get back to you.",
+  href = "/contact/#enquiry",
+  label = "Send an enquiry",
+  actions,
+} = Astro.props;
+---
+
+<section class="cta-band">
+  <div class="wrap">
+    <div class="cta-card" data-rv>
+      <span class="cta-deco cta-deco-a" aria-hidden="true"></span>
+      <span class="cta-deco cta-deco-b" aria-hidden="true"></span>
+      <div class="cta-copy">
+        <span class="cta-kicker">{kicker}</span>
+        <h2>{title}</h2>
+        <p>{text}</p>
+      </div>
+      <div class="cta-band-act">
+        {
+          actions ? (
+            actions.map((a, i) => (
+              <a href={url(a.href)} class={`btn ${i === 0 ? "btn-white" : "btn-light"}`}>
+                {a.label} {i === 0 && <svg class="chev"><use href="#i-chev" /></svg>}
+              </a>
+            ))
+          ) : (
+            <>
+              <a href={url(href)} class="btn btn-white">{label} <svg class="chev"><use href="#i-chev" /></svg></a>
+              <a href={SITE.phoneHref} class="btn btn-light"><svg class="cta-ico"><use href="#i-phone" /></svg>Call {SITE.phone}</a>
+            </>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>

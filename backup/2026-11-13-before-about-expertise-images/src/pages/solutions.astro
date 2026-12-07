@@ -1,0 +1,57 @@
+---
+import { url } from "../lib/url";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import SolutionFinder from "../components/SolutionFinder.tsx";
+import CtaBand from "../components/CtaBand.astro";
+import { AREAS, findProduct } from "../data/catalog";
+---
+
+<BaseLayout
+  title="Solution Finder"
+  description="Find the right HLPL solution without knowing a product name. Pick your area (crops, poultry, large animal or aquaculture) and the problem you need to solve."
+>
+  <PageHero
+    kicker="Solution finder"
+    title="Start with your problem"
+    lede="You don't need to know a product name. Pick your area and what you need to solve, and we'll show you the HLPL solution."
+    image="hero_agri"
+  />
+
+  <section id="solutions">
+    <div class="wrap">
+      <SolutionFinder client:load />
+    </div>
+  </section>
+
+  <!-- crawlable index of every problem -> solution -> product -->
+  <section class="x-list">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="sol-kicker">All solutions</span><h2>Problems we solve</h2></div>
+      </div>
+      {
+        AREAS.filter((a) => a.needs.length).map((area) => (
+          <div class="x-area">
+            <h3 class="x-area-title">{area.name}</h3>
+            <ul class="x-needs">
+              {area.needs.map((need) => {
+                const product = findProduct(need.product)!;
+                return (
+                  <li>
+                    <span class="x-need-p">{need.problem}</span>
+                    <strong>{need.solution}</strong>
+                    <a href={url(`/products/${product.id}/`)} class="link">
+                      {product.name} <svg class="chev"><use href="#i-chev" /></svg>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+  <CtaBand />
+</BaseLayout>

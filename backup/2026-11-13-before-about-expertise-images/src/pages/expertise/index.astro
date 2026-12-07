@@ -1,0 +1,109 @@
+---
+import { url } from "../../lib/url";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { EXPERTISE } from "../../data/catalog";
+import { SERICARE_URL, SITE } from "../../data/site";
+
+const COMMITMENTS = [
+  "Delivering dependable, quality-focused solutions.",
+  "Understanding customer and industry requirements.",
+  "Providing practical technical knowledge.",
+  "Encouraging responsible and sustainable practices.",
+  "Building lasting business relationships.",
+];
+const sericareHost = new URL(SERICARE_URL).host;
+---
+
+<BaseLayout
+  title="Our Expertise"
+  description="Five business divisions of Healthline Private Limited (HLPL): SERICARE sericulture, Animal Welfare (AWD), Animal Health Products (AHP), Agriculture & Horticulture, and Aquaculture."
+>
+  <PageHero
+    kicker="Our Expertise"
+    title="Specialised Expertise. Integrated Solutions."
+    sub="One Company. Five Business Divisions. Endless Possibilities."
+    lede="Connecting decades of industry experience with practical solutions for agriculture, animal health, sericulture, and aquaculture."
+    crumb="Our Expertise"
+    image="hero_group"
+  >
+    <nav class="x-jump" aria-label="Business divisions">
+      {EXPERTISE.map((e) => <a href={`#${e.slug}`}>{e.num}. {e.code ?? e.name}</a>)}
+    </nav>
+  </PageHero>
+
+  <section class="x-intro">
+    <div class="wrap">
+      <p class="x-intro-lead" data-rv>
+        At Healthline Private Limited, we bring together specialised expertise across five business divisions to serve the evolving
+        requirements of agriculture and allied industries.
+      </p>
+      <p class="lede" data-rv style="--d:.08s">
+        Our approach combines industry understanding, dependable products, practical technical guidance, and customer-focused service
+        to create long-term value.
+      </p>
+    </div>
+  </section>
+
+  <section class="x-list x-divisions">
+    <div class="wrap">
+      {
+        EXPERTISE.map((e) => (
+          <article class="x-row" id={e.slug} data-rv>
+            <img src={url(`/images/${e.hero}.webp`)} alt={e.alt} loading="lazy" />
+            <div>
+              <span class="page-kicker">{e.num}. {e.code ?? e.name}</span>
+              <h2>{e.title}</h2>
+              <p class="x-tagline">{e.tagline}</p>
+              {e.body.map((para) => <p class="x-body">{para}</p>)}
+              <div class="x-focus">
+                {e.focus.map((f) => (
+                  <div>
+                    <h3>{f.label ? `${f.label} focus areas` : "Key focus areas"}</h3>
+                    <ul class="x-tags">{f.items.map((t) => <li>{t}</li>)}</ul>
+                  </div>
+                ))}
+              </div>
+              {e.external ? (
+                <div class="x-act">
+                  <a href={SERICARE_URL} class="btn btn-solid" target="_blank" rel="noopener">{e.cta}</a>
+                  <span class="x-site">Website: <a href={SERICARE_URL} target="_blank" rel="noopener">{sericareHost}</a></span>
+                </div>
+              ) : (
+                <div class="x-act">
+                  <a href={url(`/expertise/${e.slug}/`)} class="btn btn-solid">{e.cta}</a>
+                </div>
+              )}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="x-shared">
+    <div class="wrap x-shared-in">
+      <div>
+        <span class="page-kicker" data-rv>Our shared commitment</span>
+        <h2 data-rv style="--d:.08s">Across every division, HLPL remains committed to:</h2>
+      </div>
+      <div>
+        <ul class="x-commit">
+          {COMMITMENTS.map((c, i) => <li data-rv style={`--d:${(i * 0.06).toFixed(2)}s`}>{c}</li>)}
+        </ul>
+        <p class="x-motto" data-rv>{SITE.tagline}</p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Discover the Right Solutions for Your Business."
+    text="Explore our products, connect with our specialists, or enquire about distribution and business partnership opportunities."
+    actions={[
+      { label: "Contact HLPL", href: "/contact/" },
+      { label: "Explore Products", href: "/products/" },
+      { label: "Partner With Us", href: "/partner/" },
+    ]}
+  />
+</BaseLayout>

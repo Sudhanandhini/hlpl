@@ -1,0 +1,35 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProductDetail from "../../components/ProductDetail.astro";
+import VerticalRange from "../../components/VerticalRange.astro";
+import { PRODUCTS, VERTICALS, VERTICAL_SLUG, verticalProducts, type Product, type Vertical } from "../../data/catalog";
+// /products/<product-id>/      individual product detail page
+// /products/<vertical-slug>/   product range for one business vertical (e.g. /products/sericulture/)
+
+export function getStaticPaths() {
+  return [
+    ...PRODUCTS.map((p) => ({ params: { slug: p.id }, props: { product: p } })),
+    ...VERTICALS.map((v) => ({ params: { slug: VERTICAL_SLUG[v.id] }, props: { vertical: v } })),
+  ];
+}
+
+const { product, vertical } = Astro.props as { product?: Product; vertical?: Vertical };
+const count = vertical ? verticalProducts(vertical.id).length : 0;
+---
+
+{
+  product ? (
+    <ProductDetail product={product} />
+  ) : (
+    vertical && (
+      <BaseLayout
+        bodyClass="page-content"
+        title={`${vertical.name} Products | ${vertical.products.title}`}
+        description={`${count} ${vertical.name.toLowerCase()} products from Healthline Private Limited (HLPL): ${vertical.products.categories.join(", ").toLowerCase()}.`}
+        image={`/images/${vertical.products.image.img}.webp`}
+      >
+        <VerticalRange v={vertical} />
+      </BaseLayout>
+    )
+  )
+}

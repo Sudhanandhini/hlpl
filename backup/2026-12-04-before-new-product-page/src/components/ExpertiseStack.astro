@@ -1,0 +1,95 @@
+---
+import { url } from "../lib/url";
+import { EXPERTISE } from "../data/catalog";
+import { SERICARE_URL } from "../data/site";
+// Our Expertise page: the five business divisions as full-height cards that pin under the header and
+// stack on scroll (01 -> 05), same design and motion as the Products page (ProductStack, ps-* styles).
+
+const total = String(EXPERTISE.length).padStart(2, "0");
+const sericareHost = new URL(SERICARE_URL).host;
+---
+
+<section class="ps xs" aria-label="Business divisions">
+  <div class="wrap">
+    <ol class="ps-stack">
+      {
+        EXPERTISE.map((e, n) => {
+          const many = e.focus.reduce((t, f) => t + f.items.length, 0) > 8;
+          return (
+            <li class="ps-card" id={e.slug} style={`--n:${n}`} data-pv>
+              <div class="ps-in">
+                <div class="ps-media">
+                  <img
+                    src={url(`/images/${e.photo.img}.webp`)}
+                    srcset={e.photo.w > 800 ? `${url(`/images/${e.photo.img}-800.webp`)} 800w, ${url(`/images/${e.photo.img}.webp`)} ${e.photo.w}w` : undefined}
+                    sizes="(max-width: 900px) 100vw, 45vw"
+                    alt={e.photo.alt}
+                    loading={n === 0 ? "eager" : "lazy"}
+                  />
+                  <span class="ps-num" aria-hidden="true">{e.num}</span>
+                  <span class="ps-count" aria-hidden="true">
+                    <b>{e.num}</b> / {total}
+                  </span>
+                  <span class="ps-media-name" aria-hidden="true">{e.code ?? e.name}</span>
+                </div>
+
+                <div class="ps-body">
+                  <span class="ps-kicker ps-a" style="--a:0">
+                    {e.num}. {e.code ?? e.name}
+                  </span>
+                  <h2 class="ps-a" style="--a:1">{e.title}</h2>
+                  <p class="xs-tagline ps-a" style="--a:2">{e.tagline}</p>
+                  <div class="xs-text ps-a" style="--a:3">
+                    {e.body.map((para) => (
+                      <p>{para}</p>
+                    ))}
+                  </div>
+
+                  <div class={`xs-focus ps-a${e.focus.length > 1 ? " is-multi" : ""}`} style="--a:4">
+                    {e.focus.map((f) => (
+                      <div class="ps-block">
+                        <h3>{f.label ? `${f.label} Focus Areas` : "Key Focus Areas"}</h3>
+                        <ul class={`ps-cats${!many && f.items.length > 3 ? " two" : ""}`}>
+                          {f.items.map((t, i) => (
+                            <li style={`--i:${i}`}>{t}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div class="ps-act xs-act ps-a" style="--a:5">
+                    {e.external ? (
+                      <>
+                        <a href={SERICARE_URL} class="btn btn-solid" target="_blank" rel="noopener">
+                          {e.cta}
+                          <span class="sr"> (opens SERICARE website)</span>
+                          <svg class="chev"><use href="#i-chev" /></svg>
+                        </a>
+                        <span class="xs-site">
+                          Website:{" "}
+                          <a href={SERICARE_URL} target="_blank" rel="noopener">
+                            {sericareHost}
+                          </a>
+                        </span>
+                      </>
+                    ) : (
+                      <a href={url(`/expertise/${e.slug}/`)} class="btn btn-solid">
+                        {e.cta}
+                        <svg class="chev"><use href="#i-chev" /></svg>
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </li>
+          );
+        })
+      }
+    </ol>
+  </div>
+</section>
+
+<script>
+  import "../scripts/stack";
+</script>

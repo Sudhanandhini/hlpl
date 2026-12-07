@@ -1,0 +1,316 @@
+/* Styles for the inner pages added in the Astro version.
+   Everything from the original single-page design lives in global.css. */
+
+/* ===== Inner page banner ===== */
+.page-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--night);
+  color: #fff;
+  padding: calc(76px + env(safe-area-inset-top, 0px) + clamp(3rem, 7vw, 5.5rem)) 0 clamp(3rem, 6vw, 4.5rem);
+}
+.page-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.38;
+}
+.page-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(8, 38, 23, 0.92) 0%, rgba(8, 38, 23, 0.55) 60%, rgba(8, 38, 23, 0.25) 100%);
+}
+.page-hero .wrap {
+  position: relative;
+  z-index: 1;
+}
+.page-hero h1 {
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  max-width: 18ch;
+  margin-bottom: 1rem;
+}
+.page-hero .lede {
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 56ch;
+}
+.page-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mulberry);
+  margin-bottom: 1rem;
+}
+.page-kicker::before {
+  content: "";
+  width: 36px;
+  height: 2px;
+  background: var(--sericare);
+}
+.page-hero-act {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+/* Breadcrumbs */
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 1.75rem;
+}
+.crumbs li + li::before {
+  content: "/";
+  margin-right: 0.4rem;
+  opacity: 0.5;
+}
+.crumbs a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+.crumbs [aria-current] {
+  color: #fff;
+}
+
+/* ===== Product grid (products page, expertise pages, related products) ===== */
+.p-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+/* the product name link covers the whole card; the enquiry link sits above it */
+.p-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.p-foot .link {
+  position: relative;
+  z-index: 2;
+}
+.prod > .wrap > .prod-count {
+  margin-top: 2rem;
+}
+
+/* ===== Expertise pages ===== */
+.x-list .x-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 2rem 3.5rem;
+  align-items: center;
+  padding: 2.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.x-list .x-row:first-child {
+  padding-top: 0;
+}
+.x-row img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.x-row h2 {
+  margin-bottom: 0.75rem;
+}
+.x-row .page-kicker {
+  color: var(--leaf);
+}
+.x-row .lede {
+  margin-bottom: 1.25rem;
+}
+.x-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin-bottom: 1.5rem;
+}
+.x-tags li,
+.x-tags a {
+  display: inline-block;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.88rem;
+}
+.x-tags li:has(a) {
+  padding: 0;
+  border: 0;
+}
+.x-tags a:hover {
+  border-color: var(--leaf);
+  color: var(--leaf);
+}
+.x-area {
+  margin-bottom: 3rem;
+}
+.x-area-title {
+  margin-bottom: 1rem;
+}
+.x-needs {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.x-needs li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  padding: 1.5rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--leaf);
+  border-radius: 6px;
+}
+.x-need-p {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.x-needs strong {
+  font: 600 1.35rem/1.15 var(--serif);
+  margin-bottom: 0.5rem;
+}
+.x-others {
+  padding: 3rem 0;
+  border-top: 1px solid var(--line);
+}
+.x-others h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1.25rem;
+}
+
+/* ===== Product detail ===== */
+.pd-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 2.5rem 4rem;
+  align-items: start;
+}
+.pd-img {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 2.5rem;
+  display: grid;
+  place-items: center;
+}
+.pd-img img {
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+.pd-body h2 {
+  margin-bottom: 1.5rem;
+}
+.pd-body h3 {
+  font-size: 1.4rem;
+  margin: 1.75rem 0 0.75rem;
+}
+.pd-body > p {
+  color: var(--muted);
+  margin-top: 1.5rem;
+}
+.pd-facts {
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+.pd-facts div {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.pd-facts dt {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.pd-facts dd {
+  font-weight: 600;
+}
+.pd-facts a {
+  border-bottom: 1px solid currentColor;
+}
+.pd-solves {
+  list-style: none;
+  display: grid;
+  gap: 0.4rem;
+}
+.pd-solves a {
+  font-weight: 600;
+  color: var(--leaf);
+  border-bottom: 1px solid currentColor;
+}
+.pd-solves small {
+  color: var(--muted);
+}
+.pd-act {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+/* ===== Call-to-action band ===== */
+.cta-band {
+  background: var(--forest);
+  color: #fff;
+  padding: clamp(3rem, 6vw, 4.5rem) 0;
+}
+.cta-band-in {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem 3rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.cta-band h2 {
+  font-size: clamp(2rem, 3.6vw, 2.8rem);
+  margin-bottom: 0.5rem;
+}
+.cta-band p {
+  color: rgba(255, 255, 255, 0.78);
+  max-width: 56ch;
+}
+.cta-band-act {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Login card titles are h2 on the login page (h1 is in the banner) */
+.gate .g-title {
+  font-size: clamp(2rem, 3vw, 2.6rem);
+  line-height: 1.05;
+  margin-bottom: 0.6rem;
+}
+
+@media (max-width: 860px) {
+  .x-list .x-row,
+  .pd-grid {
+    grid-template-columns: 1fr;
+  }
+  .pd-facts div {
+    grid-template-columns: 7rem 1fr;
+  }
+}

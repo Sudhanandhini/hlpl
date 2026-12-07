@@ -1,0 +1,25 @@
+---
+import { url } from "../lib/url";
+// Static product card (same markup as the React ProductBrowser cards)
+import { bizLabel, type Product } from "../data/catalog";
+import { contactHref } from "../data/site";
+
+type Props = { product: Product; index: number };
+const { product: p, index } = Astro.props;
+---
+
+<article class="p-card">
+  <div class="p-img">
+    <span class="p-num">{String(index + 1).padStart(2, "0")}</span>
+    <img src={url(p.img)} alt={p.name} loading="lazy" />
+  </div>
+  <div class="p-body">
+    <span class="p-biz">{bizLabel(p)}</span>
+    <h3><a href={url(`/products/${p.id}/`)} class="p-link">{p.name}</a></h3>
+    <p>{p.category}</p>
+    <div class="p-foot">
+      <a href={contactHref({ product: p.name, area: bizLabel(p), type: "Product enquiry" })} class="link">Enquire now</a>
+      <span class="p-go" aria-hidden="true"><svg class="chev"><use href="#i-chev"></use></svg></span>
+    </div>
+  </div>
+</article>

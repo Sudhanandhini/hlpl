@@ -1,0 +1,15 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import ContactBlock from "../components/ContactBlock.astro";
+import { SITE } from "../data/site";
+---
+
+<BaseLayout
+  bodyClass="page-content"
+  title="Contact"
+  description={`Contact Healthline Private Limited (HLPL) in Bengaluru for product enquiries, quotations, technical support, dealership and distribution. Call ${SITE.phone} or email ${SITE.email}.`}
+>
+  <PageHero kicker="Contact HLPL" title="How can we help?" lede="Send an enquiry and the right business team will get back to you." image="hero_agri" />
+  <ContactBlock showHead={false} />
+</BaseLayout>

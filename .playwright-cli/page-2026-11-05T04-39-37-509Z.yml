@@ -1,0 +1,363 @@
+- generic [active] [ref=e1]:
+  - progressbar "Loading Healthline Pvt Ltd" [ref=e2]
+  - link "Skip to content" [ref=e10] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=e12]:
+    - generic [ref=e13]:
+      - link "HLPL home" [ref=e14] [cursor=pointer]:
+        - /url: /hlpl/
+      - generic [ref=e15]:
+        - button "Search products and solutions" [ref=e16] [cursor=pointer]
+        - button "Open menu" [ref=e19] [cursor=pointer]:
+          - generic [aria-hidden] [ref=e20]:
+            - generic [ref=e21]: Menu
+            - generic [ref=e22]: Close
+  - main [ref=e27]:
+    - generic [ref=e29]:
+      - navigation "Breadcrumb" [ref=e30]:
+        - list [ref=e31]:
+          - listitem [ref=e32]:
+            - link "Home" [ref=e33] [cursor=pointer]:
+              - /url: /hlpl/
+          - listitem [ref=e34]:
+            - text: /
+            - link "Our Expertise" [ref=e35] [cursor=pointer]:
+              - /url: /hlpl/expertise/
+          - listitem [ref=e36]: /Animal Health Products
+      - generic [ref=e37]: 03 / AHP
+      - heading "AHP – Animal Health Products Division" [level=1] [ref=e38]
+      - paragraph [ref=e39]: Better Nutrition. Better Health. Better Performance.
+      - paragraph [ref=e40]: Specialised nutritional and health-support products for the Poultry and Large Animal sectors.
+      - generic [ref=e41]:
+        - link "View products" [ref=e42] [cursor=pointer]:
+          - /url: "#x-products"
+        - link "Make an enquiry" [ref=e43] [cursor=pointer]:
+          - /url: /hlpl/contact/?product=AHP+%E2%80%93+Animal+Health+Products+Division&area=Animal+Health+Products&type=Product+enquiry#enquiry
+    - generic [ref=e44]:
+      - generic [ref=e45]:
+        - generic [ref=e46]:
+          - generic [ref=e47]: About the division
+          - paragraph [ref=e48]: HLPL’s Animal Health Products Division serves the Poultry and Large Animal sectors through specialised nutritional and health-support products.
+          - paragraph [ref=e49]: Our portfolio addresses important requirements including nutritional supplementation, gut health, feed efficiency, stress management, and overall animal performance.
+          - paragraph [ref=e50]: By combining product knowledge with practical field understanding, we aim to help poultry farmers, dairy farmers, veterinarians, and industry partners make informed decisions.
+        - generic [ref=e51]:
+          - generic [ref=e52]:
+            - heading "Poultry focus areas" [level=3] [ref=e53]
+            - list [ref=e54]:
+              - listitem [ref=e55]: Nutritional Supplementation
+              - listitem [ref=e56]: Gut Health
+              - listitem [ref=e57]: Organic Acidifiers
+              - listitem [ref=e58]: Stress Management
+              - listitem [ref=e59]: Feed Support
+          - generic [ref=e60]:
+            - heading "Large Animal focus areas" [level=3] [ref=e61]
+            - list [ref=e62]:
+              - listitem [ref=e63]: Nutritional Supplementation
+              - listitem [ref=e64]: Ruminant Nutrition
+              - listitem [ref=e65]: Dairy Support
+              - listitem [ref=e66]: Feed Efficiency
+      - generic [ref=e67]:
+        - figure [ref=e68]:
+          - img "Healthy broiler chickens beside automatic feeders" [ref=e69]
+        - figure [ref=e70]:
+          - img "Feeder lines in a well-ventilated commercial poultry house" [ref=e71]
+        - figure [ref=e72]:
+          - img "Fresh eggs being sorted into trays" [ref=e73]
+    - generic [ref=e75]:
+      - generic [ref=e76]:
+        - generic [ref=e77]:
+          - generic [ref=e78]: Common problems
+          - heading "What we help you solve" [level=2] [ref=e79]
+        - paragraph [ref=e80]: Each problem maps to an HLPL solution and product. Open the solution finder to compare them side by side.
+      - generic [ref=e81]:
+        - heading "Poultry" [level=3] [ref=e82]
+        - list [ref=e83]:
+          - listitem [ref=e84]:
+            - generic [ref=e85]: Gut health
+            - strong [ref=e86]: Gut and performance support
+            - link "SUPER G" [ref=e87] [cursor=pointer]:
+              - /url: /hlpl/products/super-g/
+          - listitem [ref=e90]:
+            - generic [ref=e91]: Biosecurity
+            - strong [ref=e92]: Farm biosecurity
+            - link "SANITECH SUPER" [ref=e93] [cursor=pointer]:
+              - /url: /hlpl/products/sanitech-super/
+          - listitem [ref=e96]:
+            - generic [ref=e97]: Liver support
+            - strong [ref=e98]: Liver support
+            - link "VITALIV" [ref=e99] [cursor=pointer]:
+              - /url: /hlpl/products/vitaliv/
+          - listitem [ref=e102]:
+            - generic [ref=e103]: Acidifier
+            - strong [ref=e104]: Acidifier programme
+            - link "VITALACID LIQUID" [ref=e105] [cursor=pointer]:
+              - /url: /hlpl/products/vitalacid-liquid/
+          - listitem [ref=e108]:
+            - generic [ref=e109]: Nutritional support
+            - strong [ref=e110]: Poultry nutritional support
+            - link "VITALYTES" [ref=e111] [cursor=pointer]:
+              - /url: /hlpl/products/vitalytes/
+          - listitem [ref=e114]:
+            - generic [ref=e115]: Nutrition and performance
+            - strong [ref=e116]: Poultry nutrition
+            - link "Poultry range" [ref=e117] [cursor=pointer]:
+              - /url: /hlpl/products/poultry-range/
+        - link "Open in the solution finder" [ref=e120] [cursor=pointer]:
+          - /url: /hlpl/solutions/?area=poultry
+      - generic [ref=e123]:
+        - heading "Large Animal" [level=3] [ref=e124]
+        - list [ref=e125]:
+          - listitem [ref=e126]:
+            - generic [ref=e127]: Dairy support
+            - strong [ref=e128]: Large animal and dairy support
+            - link "VETMIN POWDER-MY™" [ref=e129] [cursor=pointer]:
+              - /url: /hlpl/products/vetmin-powder-my/
+          - listitem [ref=e132]:
+            - generic [ref=e133]: Liver support
+            - strong [ref=e134]: Liver support
+            - link "VITALIV" [ref=e135] [cursor=pointer]:
+              - /url: /hlpl/products/vitaliv/
+          - listitem [ref=e138]:
+            - generic [ref=e139]: Nutrition and productivity
+            - strong [ref=e140]: Cattle and dairy nutrition
+            - link "Cattle range" [ref=e141] [cursor=pointer]:
+              - /url: /hlpl/products/cattle-range/
+          - listitem [ref=e144]:
+            - generic [ref=e145]: Animal health
+            - strong [ref=e146]: Animal healthcare
+            - link "Triquinol 12.5%" [ref=e147] [cursor=pointer]:
+              - /url: /hlpl/products/triquinol/
+        - link "Open in the solution finder" [ref=e150] [cursor=pointer]:
+          - /url: /hlpl/solutions/?area=large
+    - generic [ref=e154]:
+      - generic [ref=e155]:
+        - generic [ref=e156]:
+          - generic [ref=e157]: Products
+          - heading "Animal Health Products products" [level=2] [ref=e158]
+        - link "All products in this range" [ref=e159] [cursor=pointer]:
+          - /url: /hlpl/products/?filter=ahp
+      - generic [ref=e162]:
+        - article [ref=e163]:
+          - generic [ref=e164]:
+            - generic [ref=e165]: "01"
+            - img "SANITECH SUPER" [ref=e166]
+          - generic [ref=e167]:
+            - generic [ref=e168]: AHP · Poultry
+            - heading [level=3] [ref=e169]:
+              - link "SANITECH SUPER" [ref=e170] [cursor=pointer]:
+                - /url: /hlpl/products/sanitech-super/
+            - paragraph [ref=e171]: Biosecurity
+            - link "Enquire now" [ref=e173] [cursor=pointer]:
+              - /url: /hlpl/contact/?product=SANITECH+SUPER&area=AHP+%C2%B7+Poultry&type=Product+enquiry#enquiry
+        - article [ref=e177]:
+          - generic [ref=e178]:
+            - generic [ref=e179]: "02"
+            - img "SANITECH SUPER with Activator" [ref=e180]
+          - generic [ref=e181]:
+            - generic [ref=e182]: AHP · Poultry
+            - heading [level=3] [ref=e183]:
+              - link "SANITECH SUPER with Activator" [ref=e184] [cursor=pointer]:
+                - /url: /hlpl/products/sanitech-super-activator/
+            - paragraph [ref=e185]: Biosecurity
+            - link "Enquire now" [ref=e187] [cursor=pointer]:
+              - /url: /hlpl/contact/?product=SANITECH+SUPER+with+Activator&area=AHP+%C2%B7+Poultry&type=Product+enquiry#enquiry
+        - article [ref=e191]:
+          - generic [ref=e192]:
+            - generic [ref=e193]: "03"
+            - img "SUPER G" [ref=e194]
+          - generic [ref=e195]:
+            - generic [ref=e196]: AHP · Poultry
+            - heading [level=3] [ref=e197]:
+              - link "SUPER G" [ref=e198] [cursor=pointer]:
+                - /url: /hlpl/products/super-g/
+            - paragraph [ref=e199]: Gut / performance support
+            - link "Enquire now" [ref=e201] [cursor=pointer]:
+              - /url: /hlpl/contact/?product=SUPER+G&area=AHP+%C2%B7+Poultry&type=Product+enquiry#enquiry
+        - article [ref=e205]:
+          - generic [ref=e206]:
+            - generic [ref=e207]: "04"
+            - img "VITALIV" [ref=e208]
+          - generic [ref=e209]:
+            - generic [ref=e210]: AHP · Poultry & Large Animal
+            - heading [level=3] [ref=e211]:
+              - link "VITALIV" [ref=e212] [cursor=pointer]:
+                - /url: /hlpl/products/vitaliv/
+            - paragraph [ref=e213]: Liver support
+            - link "Enquire now" [ref=e215] [cursor=pointer]:
+              - /url: /hlpl/contact/?product=VITALIV&area=AHP+%C2%B7+Poultry+%26+Large+Animal&type=Product+enquiry#enquiry
+        - article [ref=e219]:
+          - generic [ref=e220]:
+            - generic [ref=e221]: "05"
+            - img "VITALACID DRY" [ref=e222]
+          - generic [ref=e223]:
+            - generic [ref=e224]: AHP · Poultry
+            - heading [level=3] [ref=e225]:
+              - link "VITALACID DRY" [ref=e226] [cursor=pointer]:
+                - /url: /hlpl/products/vitalacid-dry/
+            - paragraph [ref=e227]: Acidifier
+            - link "Enquire now" [ref=e229] [cursor=pointer]:
+              - /url: /hlpl/contact/?product=VITALACID+DRY&area=AHP+%C2%B7+Poultry&type=Product+enquiry#enquiry
+        - article [ref=e233]:
+          - generic [ref=e234]:
+            - generic [ref=e235]: "06"
+            - img "VITALACID LIQUID" [ref=e236]
+          - generic [ref=e237]:
+            - generic [ref=e238]: AHP · Poultry
+            - heading [level=3] [ref=e239]:
+              - link "VITALACID LIQUID" [ref=e240] [cursor=pointer]:
+                - /url: /hlpl/products/vitalacid-liquid/
+            - paragraph [ref=e241]: Acidifier
+            - link "Enquire now" [ref=e243] [cursor=pointer]:
+              - /url: /hlpl/contact/?product=VITALACID+LIQUID&area=AHP+%C2%B7+Poultry&type=Product+enquiry#enquiry
+        - article [ref=e247]:
+          - generic [ref=e248]:
+            - generic [ref=e249]: "07"
+            - img "VITALYTES" [ref=e250]
+          - generic [ref=e251]:
+            - generic [ref=e252]: AHP · Poultry
+            - heading [level=3] [ref=e253]:
+              - link "VITALYTES" [ref=e254] [cursor=pointer]:
+                - /url: /hlpl/products/vitalytes/
+            - paragraph [ref=e255]: Nutritional support
+            - link "Enquire now" [ref=e257] [cursor=pointer]:
+              - /url: /hlpl/contact/?product=VITALYTES&area=AHP+%C2%B7+Poultry&type=Product+enquiry#enquiry
+        - article [ref=e261]:
+          - generic [ref=e262]:
+            - generic [ref=e263]: "08"
+            - img "VETMIN POWDER-MY™" [ref=e264]
+          - generic [ref=e265]:
+            - generic [ref=e266]: AHP · Large Animal
+            - heading [level=3] [ref=e267]:
+              - link "VETMIN POWDER-MY™" [ref=e268] [cursor=pointer]:
+                - /url: /hlpl/products/vetmin-powder-my/
+            - paragraph [ref=e269]: Large animal support, dairy
+            - link "Enquire now" [ref=e271] [cursor=pointer]:
+              - /url: /hlpl/contact/?product=VETMIN+POWDER-MY%E2%84%A2&area=AHP+%C2%B7+Large+Animal&type=Product+enquiry#enquiry
+        - article [ref=e275]:
+          - generic [ref=e276]:
+            - generic [ref=e277]: "09"
+            - img "Poultry range" [ref=e278]
+          - generic [ref=e279]:
+            - generic [ref=e280]: AHP · Poultry
+            - heading [level=3] [ref=e281]:
+              - link "Poultry range" [ref=e282] [cursor=pointer]:
+                - /url: /hlpl/products/poultry-range/
+            - paragraph [ref=e283]: Poultry feeds and supplements
+            - link "Enquire now" [ref=e285] [cursor=pointer]:
+              - /url: /hlpl/contact/?product=Poultry+range&area=AHP+%C2%B7+Poultry&type=Product+enquiry#enquiry
+        - article [ref=e289]:
+          - generic [ref=e290]:
+            - generic [ref=e291]: "10"
+            - img "Cattle range" [ref=e292]
+          - generic [ref=e293]:
+            - generic [ref=e294]: AHP · Large Animal
+            - heading [level=3] [ref=e295]:
+              - link "Cattle range" [ref=e296] [cursor=pointer]:
+                - /url: /hlpl/products/cattle-range/
+            - paragraph [ref=e297]: Cattle feeds and supplements
+            - link "Enquire now" [ref=e299] [cursor=pointer]:
+              - /url: /hlpl/contact/?product=Cattle+range&area=AHP+%C2%B7+Large+Animal&type=Product+enquiry#enquiry
+        - article [ref=e303]:
+          - generic [ref=e304]:
+            - generic [ref=e305]: "11"
+            - img "Triquinol 12.5%" [ref=e306]
+          - generic [ref=e307]:
+            - generic [ref=e308]: AHP · Large Animal
+            - heading [level=3] [ref=e309]:
+              - link "Triquinol 12.5%" [ref=e310] [cursor=pointer]:
+                - /url: /hlpl/products/triquinol/
+            - paragraph [ref=e311]: Animal healthcare
+            - link "Enquire now" [ref=e313] [cursor=pointer]:
+              - /url: /hlpl/contact/?product=Triquinol+12.5%25&area=AHP+%C2%B7+Large+Animal&type=Product+enquiry#enquiry
+    - generic [ref=e318]:
+      - heading "Other business divisions" [level=2] [ref=e319]
+      - list [ref=e320]:
+        - listitem [ref=e321]:
+          - link "SERICARE – Sericulture" [ref=e322] [cursor=pointer]:
+            - /url: https://www.sericare.com/
+        - listitem [ref=e323]:
+          - link "AWD – Animal Welfare Division" [ref=e324] [cursor=pointer]:
+            - /url: /hlpl/expertise/animal-welfare/
+        - listitem [ref=e325]:
+          - link "Agriculture & Horticulture Division" [ref=e326] [cursor=pointer]:
+            - /url: /hlpl/expertise/agriculture-horticulture/
+        - listitem [ref=e327]:
+          - link "Aquaculture Division" [ref=e328] [cursor=pointer]:
+            - /url: /hlpl/expertise/aquaculture/
+    - generic [ref=e331]:
+      - generic [ref=e332]:
+        - generic [ref=e333]: Talk to HLPL
+        - heading "Not sure which product you need?" [level=2] [ref=e334]
+        - paragraph [ref=e335]: Tell us your crop, animal or pond and the problem you're facing. The right HLPL team will get back to you.
+      - generic [ref=e336]:
+        - link "Send an enquiry" [ref=e337] [cursor=pointer]:
+          - /url: /hlpl/contact/#enquiry
+        - link "Call +91 94485 43333" [ref=e340] [cursor=pointer]:
+          - /url: tel:+919448543333
+  - contentinfo [ref=e343]:
+    - generic [ref=e344]:
+      - generic [ref=e345]:
+        - generic [ref=e346]:
+          - link [ref=e347] [cursor=pointer]:
+            - /url: /hlpl/
+            - img "Healthline Private Limited, Sericare" [ref=e348]
+          - paragraph [ref=e349]: One Platform. Complete Health. Better Performance.
+        - generic [ref=e350]:
+          - heading "Expertise" [level=4] [ref=e351]
+          - list [ref=e352]:
+            - listitem [ref=e353]:
+              - link "Sericulture" [ref=e354] [cursor=pointer]:
+                - /url: https://www.sericare.com/
+            - listitem [ref=e355]:
+              - link "Animal Welfare" [ref=e356] [cursor=pointer]:
+                - /url: /hlpl/expertise/animal-welfare/
+            - listitem [ref=e357]:
+              - link "Animal Health Products" [ref=e358] [cursor=pointer]:
+                - /url: /hlpl/expertise/animal-health/
+            - listitem [ref=e359]:
+              - link "Agriculture & Horticulture" [ref=e360] [cursor=pointer]:
+                - /url: /hlpl/expertise/agriculture-horticulture/
+            - listitem [ref=e361]:
+              - link "Aquaculture" [ref=e362] [cursor=pointer]:
+                - /url: /hlpl/expertise/aquaculture/
+        - generic [ref=e363]:
+          - heading "Explore" [level=4] [ref=e364]
+          - list [ref=e365]:
+            - listitem [ref=e366]:
+              - link "Products" [ref=e367] [cursor=pointer]:
+                - /url: /hlpl/products/
+            - listitem [ref=e368]:
+              - link "Solutions" [ref=e369] [cursor=pointer]:
+                - /url: /hlpl/solutions/
+            - listitem [ref=e370]:
+              - link "Knowledge Centre" [ref=e371] [cursor=pointer]:
+                - /url: /hlpl/knowledge-centre/
+            - listitem [ref=e372]:
+              - link "Partner with us" [ref=e373] [cursor=pointer]:
+                - /url: /hlpl/partner/
+        - generic [ref=e374]:
+          - heading "Company" [level=4] [ref=e375]
+          - list [ref=e376]:
+            - listitem [ref=e377]:
+              - link "About HLPL" [ref=e378] [cursor=pointer]:
+                - /url: /hlpl/about/
+            - listitem [ref=e379]:
+              - link "Quality & R&D" [ref=e380] [cursor=pointer]:
+                - /url: /hlpl/about/#why
+            - listitem [ref=e381]:
+              - link "Contact" [ref=e382] [cursor=pointer]:
+                - /url: /hlpl/contact/
+            - listitem [ref=e383]:
+              - link "Login" [ref=e384] [cursor=pointer]:
+                - /url: /hlpl/login/
+        - generic [ref=e385]:
+          - heading "Contact" [level=4] [ref=e386]
+          - list [ref=e387]:
+            - listitem [ref=e388]: Bengaluru, Karnataka
+            - listitem [ref=e389]:
+              - link "+91 94485 43333" [ref=e390] [cursor=pointer]:
+                - /url: tel:+919448543333
+            - listitem [ref=e391]:
+              - link "cmo@hlplgroup.com" [ref=e392] [cursor=pointer]:
+                - /url: mailto:cmo@hlplgroup.com
+      - generic [ref=e393]: © 2026 Healthline Private Limited (HLPL). All rights reserved.

@@ -1,0 +1,60 @@
+---
+import { url } from "../lib/url";
+// One business-vertical section (Solutions, Products and Knowledge Centre pages).
+// Uses the Our Expertise division-row design. Extra content (e.g. a product portfolio) goes in the default slot.
+type Props = {
+  id: string;
+  num: string;
+  name: string;
+  title: string;
+  body?: string[];
+  listTitle: string;
+  items: string[];
+  image: { img: string; w?: number; alt: string };
+  cta: { label: string; href: string; external?: boolean; data?: Record<string, string> };
+  note?: string;
+};
+const { id, num, name, title, body = [], listTitle, items, image, cta, note } = Astro.props;
+const hasSmall = image.img.startsWith("div_") && (image.w ?? 0) > 800;
+const dataAttrs = Object.fromEntries(Object.entries(cta.data || {}).map(([k, v]) => [`data-${k}`, v]));
+---
+
+<article class="x-row" id={id}>
+  <div class="x-media" data-rv="xwipe">
+    <span class="x-media-frame" aria-hidden="true"></span>
+    <figure class="x-media-img">
+      <img
+        src={url(`/images/${image.img}.webp`)}
+        srcset={hasSmall ? `${url(`/images/${image.img}-800.webp`)} 800w, ${url(`/images/${image.img}.webp`)} ${image.w}w` : undefined}
+        sizes="(max-width: 900px) 100vw, 45vw"
+        alt={image.alt}
+        loading="lazy"
+      />
+    </figure>
+    <span class="x-media-num" aria-hidden="true">{num}</span>
+  </div>
+  <div class="x-copy">
+    <span class="x-ghost" aria-hidden="true">{num}</span>
+    <span class="page-kicker" data-rv>{num}. {name}</span>
+    <h2 data-rv style="--d:.08s">{title}</h2>
+    {body.map((para, i) => <p class="x-body" data-rv style={`--d:${(0.14 + i * 0.06).toFixed(2)}s`}>{para}</p>)}
+    <div class="v-block" data-rv style="--d:.1s">
+      <h3 class="v-block-title">{listTitle}</h3>
+      <ul class="v-checks">{items.map((t, i) => <li style={`--i:${i}`}>{t}</li>)}</ul>
+    </div>
+    <slot />
+    {note && <p class="v-note" data-rv>{note}</p>}
+    <div class="x-act" data-rv style="--d:.15s">
+      <a
+        href={url(cta.href)}
+        class="btn btn-solid x-btn"
+        {...(cta.external ? { target: "_blank", rel: "noopener" } : {})}
+        {...dataAttrs}
+      >
+        {cta.label}
+        {cta.external ? <span class="sr"> (opens SERICARE website)</span> : null}
+        <svg class="chev"><use href="#i-chev" /></svg>
+      </a>
+    </div>
+  </div>
+</article>

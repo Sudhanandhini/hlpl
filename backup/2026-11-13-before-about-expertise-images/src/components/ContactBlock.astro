@@ -1,0 +1,35 @@
+---
+import EnquiryForm from "./EnquiryForm.tsx";
+import { SITE } from "../data/site";
+
+type Props = { showHead?: boolean };
+const { showHead = true } = Astro.props;
+---
+
+<section class="enq" id="contact">
+  <div class="wrap enq-grid">
+    <div>
+      {
+        showHead && (
+          <>
+            <span class="enq-kicker" data-rv>Contact HLPL</span>
+            <h2 data-rv style="--d:.08s">How can we help?</h2>
+          </>
+        )
+      }
+      <p class="lede" data-rv style="--d:.16s">Tell us about your business area and requirement. Here is what happens next:</p>
+      <ol class="flow" data-rv style="--d:.2s">
+        <li>You send your enquiry</li>
+        <li>The right business team reviews it</li>
+        <li>We call or email you back</li>
+        <li>A technical expert follows up if needed</li>
+      </ol>
+      <div class="contact-lines" data-rv style="--d:.3s">
+        <span><i><svg><use href="#i-pin"></use></svg></i><div><small>Visit</small>{SITE.locality}, {SITE.region}, India</div></span>
+        <a href={SITE.phoneHref}><i><svg><use href="#i-phone"></use></svg></i><div><small>Call</small>{SITE.phone}</div></a>
+        <a href={`mailto:${SITE.email}`}><i><svg><use href="#i-mail"></use></svg></i><div><small>Email</small>{SITE.email}</div></a>
+      </div>
+    </div>
+    <EnquiryForm client:visible />
+  </div>
+</section>

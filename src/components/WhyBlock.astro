@@ -1,0 +1,46 @@
+---
+import { url } from "../lib/url";
+// page: the About page version, using the brief's heading and the customer-relationships photo
+type Props = { page?: boolean };
+const { page = false } = Astro.props;
+---
+
+<section class="why" id="why">
+  <div class="wrap why-grid">
+    {page ? (
+    <div class="why-intro">
+      <h2 class="why-title" data-rv>Why Choose HLPL?</h2>
+      <div class="why-media-wrap">
+      <span class="why-frame" data-rv="frame" style="--d:.5s" aria-hidden="true"></span>
+      <figure class="why-media why-media-plain" data-rv="wipe" style="--d:.15s">
+        <img
+          src={url("/images/about_customers.webp")}
+          srcset={`${url("/images/about_customers-800.webp")} 800w, ${url("/images/about_customers.webp")} 1290w`}
+          sizes="(max-width: 900px) 100vw, 40vw"
+          alt="An HLPL technical advisor discussing crop care with a farming couple in a wheat field"
+          loading="lazy"
+        />
+      </figure>
+      </div>
+    </div>
+    ) : (
+    <div class="why-intro">
+      <span class="why-kicker">Why choose HLPL?</span>
+      <h2>Why HLPL</h2>
+      <p class="lede">A legacy dating back to 1984, five specialised divisions and a commitment to dependable products, practical guidance and long-term partnerships.</p>
+      <figure class="why-media">
+        <img src={url("/images/field_advice.webp")} alt="A field advisor talking with a farming couple in a wheat field" loading="lazy" />
+        <div class="why-facts"><div><strong>1984</strong><span>Established in Bengaluru</span></div><div><strong>5</strong><span>Business divisions</span></div></div>
+      </figure>
+    </div>
+    )}
+    <ul class="why-list">
+      <li data-rv="rise" style="--d:0.00s"><span class="why-ico"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="20" cy="20" r="15"></circle><path d="M20 10v10l7 5"></path></svg></span><div><h3>Established Industry Experience</h3><p>A business legacy dating back to 1984, supported by practical industry understanding.</p></div></li>
+      <li data-rv="rise" style="--d:0.09s"><span class="why-ico"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h13v13H4zM23 4h13v13H23zM4 23h13v13H4zM23 23h13v13H23z"></path></svg></span><div><h3>Diversified Business Expertise</h3><p>Five specialised divisions serving important agricultural and allied industries.</p></div></li>
+      <li data-rv="rise" style="--d:0.18s"><span class="why-ico"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="20,3 33,9 36,24 27,36 13,36 4,24 7,9"></polygon><path d="M13 20l5 5 9-10"></path></svg></span><div><h3>Quality-Focused Approach</h3><p>A strong emphasis on dependable products, responsible processes, and consistent standards.</p></div></li>
+      <li data-rv="rise" style="--d:0.27s"><span class="why-ico"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="17" cy="17" r="10"></circle><path d="M24 24l11 11M13 17h8M17 13v8"></path></svg></span><div><h3>Technical Understanding</h3><p>Application-focused product knowledge and practical guidance to support customer decisions.</p></div></li>
+      <li data-rv="rise" style="--d:0.36s"><span class="why-ico"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 22v-4a14 14 0 0128 0v4"></path><rect x="4" y="22" width="7" height="10"></rect><rect x="29" y="22" width="7" height="10"></rect><path d="M33 32c0 3-4 4-9 4"></path></svg></span><div><h3>Customer-Centric Relationships</h3><p>A commitment to responsive service, continued engagement and long-term partnerships.</p></div></li>
+      <li data-rv="rise" style="--d:0.45s"><span class="why-ico"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 36V16"></path><path d="M20 22c0-7 5-12 13-12 0 8-5 12-13 12zM20 28c0-6-4-10-11-10 0 7 4 10 11 10z"></path></svg></span><div><h3>Future-Ready Outlook</h3><p>Continuous focus on innovation, digital accessibility, market development, and sustainable expansion.</p></div></li>
+    </ul>
+  </div>
+</section>

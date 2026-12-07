@@ -1,0 +1,174 @@
+---
+import { url } from "../lib/url";
+import { VERTICALS } from "../data/catalog";
+// Knowledge Centre: the five verticals' knowledge topics as a tabbed explorer.
+// Tabs auto-advance while the section is on screen (paused on hover/focus, stopped once a tab is chosen).
+// Every panel is in the HTML; without JS they all show, one after another.
+---
+
+<section class="kx" aria-label="Knowledge by business vertical" data-kx>
+  <div class="wrap">
+    <div class="kx-tabs" role="tablist" aria-label="Business vertical" data-rv>
+      {
+        VERTICALS.map((v, n) => (
+          <button
+            class={`kx-tab${n === 0 ? " on" : ""}`}
+            role="tab"
+            id={`kx-tab-${v.id}`}
+            aria-selected={n === 0 ? "true" : "false"}
+            aria-controls={`k-${v.id}`}
+            tabindex={n === 0 ? 0 : -1}
+            data-v={v.id}
+          >
+            <span class="kx-tab-num">{v.num}</span>
+            <span class="kx-tab-name">{v.name}</span>
+            <span class="kx-tab-bar" aria-hidden="true"><i /></span>
+          </button>
+        ))
+      }
+    </div>
+
+    {
+      VERTICALS.map((v, n) => {
+        const k = v.knowledge;
+        const cta = k.href
+          ? { href: k.href, attrs: { target: "_blank", rel: "noopener" } }
+          : { href: "#library", attrs: { "data-library-vertical": v.id } };
+        return (
+          <div class={`kx-panel${n === 0 ? " on" : ""}`} id={`k-${v.id}`} role="tabpanel" aria-labelledby={`kx-tab-${v.id}`}>
+            <figure class="kx-media">
+              <img src={url(`/images/${k.image.img}.webp`)} alt={k.image.alt} loading={n === 0 ? "eager" : "lazy"} />
+              <span class="kx-media-num" aria-hidden="true">{v.num}</span>
+              <span class="kx-media-ring" aria-hidden="true" />
+            </figure>
+
+            <div class="kx-copy">
+              <span class="kx-ghost" aria-hidden="true">{v.num}</span>
+              <span class="kx-kicker kx-a" style="--a:0">
+                {v.num}. {v.name}
+              </span>
+              <h2 class="kx-a" style="--a:1">{v.name} Knowledge</h2>
+              <h3 class="kx-a" style="--a:2">Knowledge Topics</h3>
+              <ol class="kx-topics">
+                {k.topics.map((t, i) => (
+                  <li style={`--i:${i}`}>
+                    <span class="kx-topic-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                    <span>{t}</span>
+                  </li>
+                ))}
+              </ol>
+              {k.note && (
+                <p class="kx-note kx-a" style="--a:4">
+                  {k.note}
+                </p>
+              )}
+              <div class="kx-act kx-a" style="--a:5">
+                <a href={cta.href} class="btn btn-solid" {...cta.attrs}>
+                  {k.cta}
+                  {k.href && <span class="sr"> (opens SERICARE website)</span>}
+                  <svg class="chev"><use href="#i-chev" /></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        );
+      })
+    }
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-kx]");
+  if (root) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>(".kx-tab")];
+    const panels = [...root.querySelectorAll<HTMLElement>(".kx-panel")];
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const DWELL = 7000; // ms per vertical while auto-advancing
+    let idx = 0;
+    let auto = !reduce; // turned off for good once the visitor picks a tab
+    let paused = false;
+    let inView = false;
+    let start = 0;
+    let elapsed = 0;
+
+    function show(i: number, focus = false) {
+      idx = (i + tabs.length) % tabs.length;
+      tabs.forEach((t, n) => {
+        const on = n === idx;
+        t.classList.toggle("on", on);
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        t.style.setProperty("--fill", "0");
+      });
+      panels.forEach((p, n) => p.classList.toggle("on", n === idx));
+      if (focus) tabs[idx].focus();
+      // keep the active tab visible when the tab row scrolls on phones
+      tabs[idx].scrollIntoView({ block: "nearest", inline: "nearest", behavior: reduce ? "auto" : "smooth" });
+      elapsed = 0;
+      start = performance.now();
+    }
+
+    function stopAuto() {
+      auto = false;
+      root!.classList.add("kx-manual");
+    }
+
+    tabs.forEach((t, n) => {
+      t.addEventListener("click", () => {
+        stopAuto();
+        show(n);
+      });
+      t.addEventListener("keydown", (e) => {
+        const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 1, ArrowUp: -1 }[e.key];
+        if (e.key === "Home" || e.key === "End" || step) {
+          e.preventDefault();
+          stopAuto();
+          show(e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : idx + step!, true);
+        }
+      });
+    });
+
+    // pause while the visitor is reading (hover or keyboard focus inside)
+    const pause = () => {
+      if (!paused) elapsed += performance.now() - start;
+      paused = true;
+    };
+    const resume = () => {
+      if (paused) start = performance.now();
+      paused = false;
+    };
+    root.addEventListener("mouseenter", pause);
+    root.addEventListener("mouseleave", resume);
+    root.addEventListener("focusin", pause);
+    root.addEventListener("focusout", (e) => !root.contains(e.relatedTarget as Node) && resume());
+
+    new IntersectionObserver(([e]) => {
+      inView = e.isIntersecting;
+      if (inView) start = performance.now();
+    }, { threshold: 0.35 }).observe(root);
+
+    function tick(now: number) {
+      if (auto && inView && !paused) {
+        const t = elapsed + (now - start);
+        tabs[idx].style.setProperty("--fill", Math.min(t / DWELL, 1).toFixed(4));
+        if (t >= DWELL) show(idx + 1);
+      } else if (inView && !paused) {
+        start = now; // don't bank time while off screen
+      }
+      if (auto) requestAnimationFrame(tick);
+    }
+    if (auto) requestAnimationFrame(tick);
+
+    // deep links: #k-poultry or ?vertical=poultry, and "Explore … Knowledge" buttons elsewhere on the page
+    const fromUrl = () => {
+      const id = location.hash.startsWith("#k-") ? location.hash.slice(3) : new URLSearchParams(location.search).get("vertical");
+      const n = tabs.findIndex((t) => t.dataset.v === id);
+      if (n >= 0) {
+        stopAuto();
+        show(n);
+      }
+    };
+    addEventListener("hashchange", fromUrl);
+    fromUrl();
+  }
+</script>

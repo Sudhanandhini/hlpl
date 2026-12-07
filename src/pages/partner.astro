@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import PartnerBlock from "../components/PartnerBlock.astro";
+import EnquiryCta from "../components/EnquiryCta.astro";
+---
+
+<BaseLayout
+  title="Partner with us"
+  description="Become an HLPL dealer or distributor, or connect with Healthline for institutional and business requirements across India."
+>
+  <PageHero
+    kicker="Partner with HLPL"
+    title="Grow through meaningful partnerships"
+    lede="Connect with Healthline for product enquiries, distribution discussions, institutional requirements and other business opportunities."
+    image="farm_sheds"
+  />
+  <PartnerBlock showHead={false} />
+  <EnquiryCta text="Interested in dealership, distribution or a business partnership? Tell us about your requirement." label="Send a partnership enquiry" type="Partnership enquiry" />
+</BaseLayout>

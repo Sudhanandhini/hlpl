@@ -1,0 +1,67 @@
+---
+import { url } from "../lib/url";
+// Home page: same sections and order as the original single-page design
+import BaseLayout from "../layouts/BaseLayout.astro";
+import HeroSlider from "../components/HeroSlider.tsx";
+import AboutBlock from "../components/AboutBlock.astro";
+import ExpertiseCards from "../components/ExpertiseCards.astro";
+import ProductBrowser from "../components/ProductBrowser.tsx";
+import WhyBlock from "../components/WhyBlock.astro";
+import PurposeBlock from "../components/PurposeBlock.astro";
+import CommitmentBlock from "../components/CommitmentBlock.astro";
+import KnowledgePaths from "../components/KnowledgePaths.astro";
+import KnowledgeGrid from "../components/KnowledgeGrid.tsx";
+import PartnerBlock from "../components/PartnerBlock.astro";
+import EnquiryCta from "../components/EnquiryCta.astro";
+import { SITE } from "../data/site";
+
+const website = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SITE.legalName,
+  alternateName: SITE.name,
+  url: new URL(url("/"), Astro.site).href,
+  publisher: { "@id": new URL(url("/#organization"), Astro.site).href },
+};
+---
+
+<BaseLayout title="Healthline Private Limited (HLPL) | Established in 1984" jsonLd={website}>
+  <h1 class="sr">Healthline Pvt Ltd: Four Decades of Trust. A Future of Possibilities.</h1>
+  <HeroSlider client:load />
+  <AboutBlock />
+  <PurposeBlock />
+  <ExpertiseCards />
+
+  <section class="prod" id="products">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="prod-kicker" data-rv>Advanced Product Search</span>
+          <h2 data-rv style="--d:.08s">Find the right product</h2>
+        </div>
+        <p class="lede" data-rv style="--d:.14s">
+          Filter by business vertical, species or crop, product category, application and powder or liquid formulation, or search by
+          product name.
+        </p>
+      </div>
+      <div data-rv style="--d:.2s"><ProductBrowser client:visible /></div>
+    </div>
+  </section>
+
+  <WhyBlock />
+  <CommitmentBlock />
+
+  <section id="knowledge">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="k-kicker" data-rv>Knowledge Centre</span><h2 data-rv style="--d:.08s">Knowledge that supports decisions.</h2></div>
+        <p class="lede" data-rv style="--d:.16s">A structured destination for verified technical resources, product information and practical field knowledge.</p>
+      </div>
+      <KnowledgePaths />
+      <KnowledgeGrid client:visible />
+    </div>
+  </section>
+
+  <PartnerBlock />
+  <EnquiryCta />
+</BaseLayout>

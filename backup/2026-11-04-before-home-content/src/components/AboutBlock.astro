@@ -1,0 +1,57 @@
+---
+import { url } from "../lib/url";
+type Props = { more?: boolean };
+const { more = false } = Astro.props;
+---
+
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-media">
+        <span class="about-frame" data-rv="frame" style="--d:.5s" aria-hidden="true"></span>
+        <figure class="about-img" data-rv="wipe">
+          <img src={url("/images/campus.webp")} alt="HLPL Group headquarters in Bengaluru" loading="lazy" />
+        </figure>
+        <div class="about-badge" data-rv="pop" style="--d:.9s"><small>Since</small><b>1984</b></div>
+      </div>
+      <div class="about-txt">
+        <span class="about-kicker" data-rv>About Healthline</span>
+        <h2 data-rv style="--d:.08s">Experience. Knowledge. Commitment.</h2>
+        <p class="lede" data-rv style="--d:.16s">
+          Healthline Pvt Ltd brings together multiple agri-allied business divisions with a commitment to practical solutions,
+          informed support and lasting customer relationships.
+        </p>
+        <p data-rv style="--d:.24s">
+          The HLPL digital platform is designed to make it easier for customers, farmers, veterinarians, dealers, distributors
+          and partners to discover relevant information and connect with HLPL.
+        </p>
+        <div class="approach" data-rv style="--d:.32s">
+          <span class="approach-kicker">Our approach</span>
+          <h3>Solutions for real-world requirements.</h3>
+          <ol>
+            <li>Understand the customer and application</li>
+            <li>Identify the appropriate HLPL expertise area</li>
+            <li>Share approved product and technical information</li>
+            <li>Provide a clear enquiry and follow-up route</li>
+          </ol>
+        </div>
+        <ul class="about-tags" data-rv style="--d:.4s">
+          <li>Sericulture</li><li>Agriculture</li><li>Horticulture</li><li>Animal Health</li><li>Aquaculture</li>
+        </ul>
+        {
+          more ? (
+            <a href={url("/about/")} class="link" data-rv style="--d:.48s">More about HLPL <svg class="chev"><use href="#i-chev" /></svg></a>
+          ) : (
+            <a href="#why" class="link" data-rv style="--d:.48s">Why farmers choose HLPL <svg class="chev"><use href="#i-chev" /></svg></a>
+          )
+        }
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat" data-rv style="--d:0s"><strong><span data-count="43">43</span>+</strong><span>Years of experience</span></div>
+      <div class="stat" data-rv style="--d:.12s"><strong><span data-count="1000">1,000</span>+</strong><span>Customers across India</span></div>
+      <div class="stat" data-rv style="--d:.24s"><strong><span data-count="500">500</span>+</strong><span>People in our team</span></div>
+      <div class="stat" data-rv style="--d:.36s"><strong><span data-count="5">5</span></strong><span>Areas of expertise, one commitment</span></div>
+    </div>
+  </div>
+</section>

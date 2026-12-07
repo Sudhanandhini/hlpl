@@ -1,0 +1,85 @@
+---
+import { url } from "../../lib/url";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { AREAS, BUSINESSES, EXPERTISE, PRODUCTS, bizLabel, type Product } from "../../data/catalog";
+import { SITE, contactHref } from "../../data/site";
+
+export function getStaticPaths() {
+  return PRODUCTS.map((p) => ({ params: { slug: p.id }, props: { product: p } }));
+}
+
+const { product } = Astro.props as { product: Product };
+const label = bizLabel(product);
+const expertise = EXPERTISE.find((e) => e.biz === product.biz)!;
+const solves = AREAS.flatMap((a) => a.needs.filter((n) => n.product === product.id).map((n) => ({ area: a, need: n })));
+const related = PRODUCTS.filter((p) => p.biz === product.biz && p.id !== product.id).slice(0, 4);
+const description = `${product.name}: ${product.category} from HLPL Group (${BUSINESSES[product.biz]}). Ask our team for composition, dosage, pack sizes and technical support.`;
+
+const productLd = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: product.name,
+  category: product.category,
+  description,
+  image: new URL(url(product.img), Astro.site).href,
+  url: new URL(url(`/products/${product.id}/`), Astro.site).href,
+  brand: { "@type": "Brand", name: SITE.name },
+  manufacturer: { "@id": new URL(url("/#organization"), Astro.site).href },
+};
+---
+
+<BaseLayout title={`${product.name} | ${product.category}`} description={description} image={product.img} jsonLd={productLd}>
+  <PageHero kicker={label} title={product.name} lede={product.category} image={expertise.hero} crumbs={[{ label: "Products", href: "/products/" }]} />
+
+  <section class="pd">
+    <div class="wrap pd-grid">
+      <figure class="pd-img"><img src={url(product.img)} alt={product.name} /></figure>
+      <div class="pd-body">
+        <span class="prod-kicker">{label}</span>
+        <h2>{product.name}</h2>
+        <dl class="pd-facts">
+          <div><dt>Division</dt><dd><a href={url(`/expertise/${expertise.slug}/`)}>{BUSINESSES[product.biz]}</a></dd></div>
+          <div><dt>Category</dt><dd>{product.category}</dd></div>
+          {product.segment && <div><dt>Segment</dt><dd>{product.segment}</dd></div>}
+        </dl>
+        {
+          solves.length > 0 && (
+            <>
+              <h3>Recommended for</h3>
+              <ul class="pd-solves">
+                {solves.map(({ area, need }) => (
+                  <li>
+                    <a href={url(`/solutions/?area=${area.id}&need=${area.needs.indexOf(need)}`)}>{need.problem}</a> <small>({area.name})</small>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )
+        }
+        <p>Composition, dosage, pack sizes and product literature are available from our technical team.</p>
+        <div class="pd-act">
+          <a href={contactHref({ product: product.name, area: label, type: "Product enquiry" })} class="btn btn-solid">Enquire about {product.name}</a>
+          <a href={contactHref({ product: product.name, area: label, type: "Technical support" })} class="btn btn-ghost">Get technical support</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {
+    related.length > 0 && (
+      <section class="prod">
+        <div class="wrap">
+          <div class="sec-head">
+            <div><span class="prod-kicker">Related</span><h2>More from {BUSINESSES[product.biz]}</h2></div>
+            <a href={url(`/products/?filter=${product.biz}`)} class="link">All products <svg class="chev"><use href="#i-chev" /></svg></a>
+          </div>
+          <div class="p-grid">{related.map((p, i) => <ProductCard product={p} index={i} />)}</div>
+        </div>
+      </section>
+    )
+  }
+  <CtaBand />
+</BaseLayout>

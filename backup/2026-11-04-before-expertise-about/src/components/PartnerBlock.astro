@@ -1,0 +1,35 @@
+---
+import { url } from "../lib/url";
+type Props = { showHead?: boolean };
+const { showHead = true } = Astro.props;
+const href = (type: string) => url(`/contact/?type=${encodeURIComponent(type)}#enquiry`);
+---
+
+<section class="partner" id="partner">
+  <img class="partner-bg" src={url("/images/hero_group.webp")} alt="" loading="lazy" />
+  <div class="wrap">
+    {
+      showHead && (
+        <div class="partner-head">
+          <div>
+            <span class="pt-kicker" data-rv>Partner with HLPL</span>
+            <h2 data-rv style="--d:.08s">Grow through meaningful partnerships.</h2>
+          </div>
+          <p class="lede" data-rv style="--d:.16s">
+            Connect with Healthline for product enquiries, distribution discussions, institutional requirements and other business opportunities.
+          </p>
+        </div>
+      )
+    }
+    <div class="partner-box">
+      <div class="pt-card" data-rv style="--d:0s"><div class="pt-top"><span class="pt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l1.5-5h15L21 9M3 9h18M3 9v11h18V9M9 20v-6h6v6"></path></svg></span><span class="pt-num">01</span></div><h3>Dealer</h3><p>Stock HLPL products for farmers in your area, with training and marketing support.</p><a href={href("Dealership")} class="link">Apply as a dealer <svg class="chev"><use href="#i-chev"></use></svg></a></div>
+      <div class="pt-card" data-rv style="--d:.12s"><div class="pt-top"><span class="pt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 6h12v10H2zM14 9h4l4 4v3h-8"></path><circle cx="6" cy="18" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg></span><span class="pt-num">02</span></div><h3>Distributor</h3><p>Cover a district or state and grow with one of India's established farm-input brands.</p><a href={href("Distributorship")} class="link">Apply as a distributor <svg class="chev"><use href="#i-chev"></use></svg></a></div>
+      <div class="pt-card" data-rv style="--d:.24s"><div class="pt-top"><span class="pt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V10M19 21V10M9 21v-7M15 21v-7M2 10l10-6 10 6z"></path></svg></span><span class="pt-num">03</span></div><h3>Institutional</h3><p>Government bodies, research institutes and large farms buying in bulk.</p><a href={href("Institutional / Business")} class="link">Send a business enquiry <svg class="chev"><use href="#i-chev"></use></svg></a></div>
+    </div>
+    <div class="pt-who" data-rv style="--d:.3s">
+      <h3>Who can connect?</h3>
+      <ul><li>Dealers and distributors</li><li>Farmers, farms and veterinarians</li><li>Feed mills and allied businesses</li><li>Institutions and prospective partners</li><li>Domestic and international enquiries</li></ul>
+      <a href={href("Partnership enquiry")} class="btn btn-solid">Start a partnership enquiry</a>
+    </div>
+  </div>
+</section>

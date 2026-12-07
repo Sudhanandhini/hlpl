@@ -1,0 +1,27 @@
+---
+import { url } from "../lib/url";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import KnowledgePaths from "../components/KnowledgePaths.astro";
+import KnowledgeGrid from "../components/KnowledgeGrid.tsx";
+import CtaBand from "../components/CtaBand.astro";
+---
+
+<BaseLayout
+  title="Knowledge Centre"
+  description="Technical articles, product brochures, videos, FAQs and field insights from HLPL for farmers, veterinarians, dealers and partners."
+>
+  <PageHero
+    kicker="Knowledge Centre"
+    title="Knowledge that supports decisions"
+    lede="A structured destination for verified technical resources, product information and practical field knowledge."
+    image="poultry_check"
+  />
+  <section id="knowledge">
+    <div class="wrap">
+      <KnowledgePaths />
+      <KnowledgeGrid client:load />
+    </div>
+  </section>
+  <CtaBand title="Need technical guidance?" text="Our field and technical teams can help with application, dosage and on-farm questions." href={url("/contact/?type=Technical%20support#enquiry")} label="Contact technical support" />
+</BaseLayout>

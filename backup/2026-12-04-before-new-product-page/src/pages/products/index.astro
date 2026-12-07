@@ -1,0 +1,80 @@
+---
+import { url } from "../../lib/url";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import ProductStack from "../../components/ProductStack.astro";
+import ProductBrowser from "../../components/ProductBrowser.tsx";
+import CtaBand from "../../components/CtaBand.astro";
+import { PRODUCTS } from "../../data/catalog";
+
+const itemList = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "HLPL products",
+  itemListElement: PRODUCTS.map((p, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    url: new URL(url(`/products/${p.id}/`), Astro.site).href,
+    name: p.name,
+  })),
+};
+---
+
+<BaseLayout
+  bodyClass="page-content"
+  title="Products | Sericulture, Crop Nutrition, Poultry, Livestock and Aquaculture"
+  description="HLPL's product portfolio: SERICARE sericulture products, micronutrient and liquid fertilizers and biostimulants, poultry health and nutrition products, livestock mineral and rumen supplements, and aquaculture mineral supplements."
+  jsonLd={itemList}
+>
+  <PageHero
+    kicker="Products"
+    title="Scientific Innovation. Quality Products. Trusted Performance."
+    lede="Discover our diversified portfolio of specialised products designed to support health, nutrition, productivity and sustainable growth."
+    crumb="Products"
+    image="poultry_house"
+  >
+  </PageHero>
+
+  <section class="x-intro">
+    <div class="wrap">
+      <p class="x-intro-lead" data-rv>
+        At HLPL, our product philosophy is built on scientific understanding, quality raw materials, responsible formulations and practical
+        application.
+      </p>
+      <p class="lede" data-rv style="--d:.08s">
+        Our diversified product portfolio addresses the evolving requirements of farmers, veterinarians, nutritionists, feed manufacturers,
+        commercial producers, distributors and institutional customers.
+      </p>
+    </div>
+  </section>
+
+  <ProductStack />
+
+  <section class="prod" id="browse">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="prod-kicker" data-rv>Advanced Product Search</span>
+          <h2 data-rv style="--d:.08s">Find the right product</h2>
+        </div>
+        <p class="lede" data-rv style="--d:.14s">
+          Filter by business vertical, species or crop, product category, application and powder or liquid formulation, or search by
+          product name. Powder and liquid formulations are listed separately.
+        </p>
+      </div>
+      <ProductBrowser client:visible />
+    </div>
+  </section>
+
+  <CtaBand
+    kicker=""
+    title="The Right Product. The Right Application. Better Performance."
+    text="Connect with our technical and commercial teams for product selection, application guidance and business enquiries."
+    actions={[
+      { label: "Explore Products", href: "#browse" },
+      { label: "Download Product Literature", href: "/knowledge-centre/?format=Product%20brochures#library" },
+      { label: "Contact Technical Team", href: "/contact/?type=Technical%20support#enquiry" },
+      { label: "Send Product Enquiry", href: "/contact/?type=Product%20enquiry#enquiry" },
+    ]}
+  />
+</BaseLayout>

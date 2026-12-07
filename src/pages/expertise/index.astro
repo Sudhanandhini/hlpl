@@ -1,0 +1,93 @@
+---
+import { url } from "../../lib/url";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import ExpertiseStack from "../../components/ExpertiseStack.astro";
+import { EXPERTISE } from "../../data/catalog";
+import { SITE } from "../../data/site";
+
+const COMMITMENTS = [
+  "Delivering dependable, quality-focused solutions.",
+  "Understanding customer and industry requirements.",
+  "Providing practical technical knowledge.",
+  "Encouraging responsible and sustainable practices.",
+  "Building lasting business relationships.",
+];
+---
+
+<BaseLayout
+  title="Our Expertise"
+  description="Five business divisions of Healthline Private Limited (HLPL): SERICARE sericulture, Agriculture & Horticulture, Animal Welfare (AWD), Animal Health Products (AHP), and Aquaculture."
+  image="/images/expertise_banner.webp"
+>
+  <PageHero
+    kicker="Our Expertise"
+    title="Specialised Expertise. Integrated Solutions."
+    sub="One Company. Five Business Divisions. Endless Possibilities."
+    lede="Connecting decades of industry experience with practical solutions for sericulture, agriculture, animal health, and aquaculture."
+    crumb="Our Expertise"
+    image="expertise_banner"
+    imageSmall="expertise_banner-1000"
+    vivid
+  >
+    <nav class="x-jump" aria-label="Business divisions">
+      {EXPERTISE.map((e) => <a href={`#${e.slug}`}>{e.num}. {e.code ?? e.name}</a>)}
+    </nav>
+  </PageHero>
+
+  <section class="x-intro">
+    <div class="wrap">
+      <p class="x-intro-lead" data-rv>
+        At Healthline Private Limited, we bring together specialised expertise across five business divisions to serve the evolving
+        requirements of agriculture and allied industries.
+      </p>
+      <p class="lede" data-rv style="--d:.08s">
+        Our approach combines industry understanding, dependable products, practical technical guidance, and customer-focused service
+        to create long-term value.
+      </p>
+    </div>
+  </section>
+
+  <ExpertiseStack />
+
+  <section class="x-shared">
+    <div class="wrap x-shared-in">
+      <div class="x-shared-head">
+        <h2 class="x-shared-title" data-rv>Our Shared Commitment</h2>
+        <p class="x-shared-lead" data-rv style="--d:.08s">Across every division, HLPL remains committed to:</p>
+        <ul class="x-shared-divs" aria-hidden="true">
+          {EXPERTISE.map((e, i) => (
+            <li data-rv="pop" style={`--d:${(0.2 + i * 0.1).toFixed(2)}s`}>
+              <img src={url(`/images/${e.photo.img}-800.webp`)} alt="" loading="lazy" />
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <ol class="x-commit">
+          {COMMITMENTS.map((c, i) => (
+            <li data-rv="right" style={`--d:${(i * 0.09).toFixed(2)}s`}>
+              <span class="x-commit-tick" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+              </span>
+              <span class="x-commit-text">{c}</span>
+            </li>
+          ))}
+        </ol>
+        <p class="x-motto" data-rv>{SITE.tagline}</p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    kicker=""
+    title="Discover the Right Solutions for Your Business."
+    text="Explore our products, connect with our specialists, or enquire about distribution and business partnership opportunities."
+    actions={[
+      { label: "Explore Products", href: "/products/" },
+      { label: "Contact HLPL", href: "/contact/" },
+      { label: "Partner With Us", href: "/partner/" },
+    ]}
+  />
+</BaseLayout>
