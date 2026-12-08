@@ -12,7 +12,6 @@ const soon = p.status === "upcoming";
 
 <article class={`p-card${soon ? " is-soon" : ""}`} data-form={p.form ?? ""} data-cat={p.category}>
   <div class="p-img">
-    <span class="p-num">{String(index + 1).padStart(2, "0")}</span>
     {soon && <span class="tag-soon p-soon">Launching soon</span>}
     <img src={url(productImage(p))} alt={p.img ? p.name : ""} loading="lazy" />
   </div>

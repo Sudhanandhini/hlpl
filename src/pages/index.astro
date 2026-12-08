@@ -44,23 +44,14 @@ const website = {
           product name.
         </p>
       </div>
-      <div data-rv style="--d:.2s"><ProductBrowser client:visible /></div>
+      <ProductBrowser client:visible pageSize={8} />
     </div>
   </section>
 
   <WhyBlock />
   <CommitmentBlock />
 
-  <section id="knowledge">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><span class="k-kicker" data-rv>Knowledge Centre</span><h2 data-rv style="--d:.08s">Knowledge that supports decisions.</h2></div>
-        <p class="lede" data-rv style="--d:.16s">A structured destination for verified technical resources, product information and practical field knowledge.</p>
-      </div>
-      <KnowledgePaths />
-      <KnowledgeGrid client:visible />
-    </div>
-  </section>
+ 
 
   <PartnerBlock />
   <EnquiryCta />

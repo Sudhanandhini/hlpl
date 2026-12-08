@@ -17,13 +17,17 @@ type V = VerticalKey | "all";
 const LEGACY: Record<string, VerticalKey> = { ahp: "poultry", agri: "agri", aqua: "aqua" };
 const uniq = (xs: string[]) => [...new Set(xs)];
 
-export default function ProductBrowser() {
+// pageSize: show this many products at first, and this many more on each "View more" click (no limit if omitted)
+export default function ProductBrowser({ pageSize }: { pageSize?: number }) {
   const [vertical, setVertical] = useState<V>("all");
   const [species, setSpecies] = useState("");
   const [category, setCategory] = useState("");
   const [application, setApplication] = useState("");
   const [form, setForm] = useState("");
   const [query, setQuery] = useState("");
+  const [shown, setShown] = useState(pageSize ?? Infinity);
+  // any filter change starts again from the first page
+  useEffect(() => setShown(pageSize ?? Infinity), [vertical, species, category, application, form, query]);
 
   function pickVertical(key: V) {
     setVertical(key);
@@ -123,8 +127,8 @@ export default function ProductBrowser() {
 
       {list.length ? (
         <div className="p-grid anim-grid" key={[vertical, species, category, application, form, q].join("|")}>
-          {list.map((p, i) => (
-            <Card key={p.id} p={p} i={i} />
+          {list.slice(0, shown).map((p, i) => (
+            <Card key={p.id} p={p} i={i % (pageSize ?? list.length)} />
           ))}
         </div>
       ) : (
@@ -133,7 +137,15 @@ export default function ProductBrowser() {
           <a className="link" href={url("/contact/?type=Technical%20support#enquiry")}>ask our technical team</a>.
         </div>
       )}
+      {list.length > shown && (
+        <div className="prod-more">
+          <button className="btn btn-solid" onClick={() => setShown((n) => n + (pageSize ?? list.length))}>
+            View more products
+          </button>
+        </div>
+      )}
       <p className="prod-count" aria-live="polite">
+        {list.length > shown && <>Showing <b>{String(shown).padStart(2, "0")}</b> of </>}
         <b>{String(list.length).padStart(2, "0")}</b> / {String(PRODUCTS.length).padStart(2, "0")} products
       </p>
     </>
@@ -145,7 +157,6 @@ function Card({ p, i }: { p: Product; i: number }) {
   return (
     <article className={`p-card${p.status === "upcoming" ? " is-soon" : ""}`} style={{ "--i": i } as CSSProperties}>
       <div className="p-img">
-        <span className="p-num">{String(i + 1).padStart(2, "0")}</span>
         {p.status === "upcoming" && <span className="tag-soon p-soon">Launching soon</span>}
         <img src={url(productImage(p))} alt={p.img ? p.name : ""} loading="lazy" />
       </div>

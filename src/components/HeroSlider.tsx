@@ -46,7 +46,7 @@ const SLIDES: Slide[] = [
     secondary: { label: "Make an enquiry", href: contactHref({ product: "SERICARE", area: "Sericulture", type: "Product enquiry" }) },
   },
   {
-    label: "Agri & Horti",
+    label: "Agriculture & Horticulture",
     kicker: "03 / Agriculture & Horticulture",
     title: "Nurturing crops. Supporting farmers.",
     text: "Crop nutrition and practical solutions for field crops, vegetables, fruits, orchards and plantation crops.",
@@ -79,12 +79,12 @@ const SLIDES: Slide[] = [
     label: "Animal Health",
     kicker: "05 / AHP – Animal Health Products",
     title: "Better Nutrition. Better Health. Better Performance.",
-    text: "Specialised nutritional and health-support products for the Poultry and Large Animal sectors.",
+    text: "Specialised nutritional and health-support products for the Poultry and Large Animals sectors.",
     img: "/images/hero_poultry.webp",
     alt: "Healthy broiler chickens on a commercial poultry farm",
     ranges: [
       { label: "Poultry", href: "/solutions/?area=poultry" },
-      { label: "Large Animal", href: "/solutions/?area=large" },
+      { label: "Large Animals", href: "/solutions/?area=large" },
       { label: "Gut health", href: "/products/super-g/" },
     ],
     primary: { label: "Explore Animal Health Products", href: "/expertise/animal-health/" },

@@ -13,7 +13,7 @@ type Props = { v: Vertical };
 const { v } = Astro.props;
 
 const all = verticalProducts(v.id);
-const name = v.id === "seri" ? "Sericulture – SERICARE" : v.name;
+const name = v.id === "seri" ? "Sericulture" : v.name;
 const FORMS: Form[] = ["Powder", "Liquid", "Gel"];
 const formsHere = FORMS.filter((f) => all.some((p) => p.form === f));
 const available = all.filter((p) => p.status === "available").length;

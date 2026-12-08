@@ -2284,6 +2284,15 @@ section {
   color: var(--ink);
   font-weight: 600;
 }
+.prod-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+.prod-more + .prod-count {
+  text-align: center;
+  margin-top: 14px;
+}
 .c-play {
   width: 42px;
   height: 42px;

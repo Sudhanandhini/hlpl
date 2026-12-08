@@ -15,7 +15,7 @@ const total = String(VERTICALS.length).padStart(2, "0");
       {
         VERTICALS.map((v, n) => {
           const isSeri = v.id === "seri";
-          const name = isSeri ? "Sericulture – SERICARE" : v.name;
+          const name = isSeri ? "Sericulture" : v.name;
           return (
             <li class="ps-card" id={v.id} style={`--n:${n}`} data-pv>
               <div class="ps-in">

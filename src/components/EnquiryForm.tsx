@@ -8,7 +8,7 @@ const BUSINESS_OPTIONS = [
   "Agriculture & Horticulture",
   "AWD – Animal Welfare",
   "AHP – Poultry",
-  "AHP – Large Animal",
+  "AHP – Large Animals",
   "Aquaculture",
 ];
 const REQUIREMENT_OPTIONS = [
@@ -43,7 +43,7 @@ function businessOption(label: string) {
   if (/welfare|AWD/i.test(label)) return "AWD – Animal Welfare";
   if (/agri|horti|crop/i.test(label)) return "Agriculture & Horticulture";
   if (/poultry/i.test(label)) return "AHP – Poultry";
-  if (/large|cattle|dairy|AHP|animal/i.test(label)) return "AHP – Large Animal";
+  if (/large|cattle|dairy|AHP|animal/i.test(label)) return "AHP – Large Animals";
   if (/aqua/i.test(label)) return "Aquaculture";
   return "";
 }

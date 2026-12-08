@@ -128,7 +128,7 @@ export const VERTICALS: Vertical[] = [
     id: "agri",
     num: "02",
     name: "Agriculture & Horticulture",
-    short: "Agri & Horti",
+    short: "Agriculture & Horticulture",
     speciesLabel: "Crop",
     species: ["Field crops", "Vegetables", "Fruits and orchards", "Plantation crops"],
     image: { img: "div_agri", w: 720, alt: "Rows of healthy vegetable crops in a cultivated field at sunrise" },
@@ -278,7 +278,7 @@ export const VERTICALS: Vertical[] = [
         { name: "Calf nutrition and development" },
         { name: "Heat stress management" },
       ],
-      cta: "Explore Large Animal Solutions",
+      cta: "Explore Large Animals Solutions",
     },
     products: {
       title: "Advanced Nutrition and Health Support for Livestock",
@@ -292,7 +292,7 @@ export const VERTICALS: Vertical[] = [
         "Specialised livestock nutrition products",
       ],
       note: "Additional products will be added following internal technical and commercial approval.",
-      cta: "Explore Large Animal Products",
+      cta: "Explore Large Animals Products",
       image: { img: "cattle", alt: "A cow nuzzling her calf in an open pasture" },
     },
     knowledge: {
@@ -310,7 +310,7 @@ export const VERTICALS: Vertical[] = [
         "Heat stress and metabolic health",
         "Sustainable dairy farming practices",
       ],
-      cta: "Explore Large Animal Knowledge",
+      cta: "Explore Large Animals Knowledge",
       image: { img: "farm_sheds", alt: "Open, tree-lined livestock sheds on a farm" },
     },
   },
@@ -554,7 +554,7 @@ export const verticalProducts = (id: VerticalKey) => PRODUCTS.filter((p) => p.ve
 
 // HLPL's five official business divisions, in display order (matches the vertical order: Sericulture,
 // Agriculture & Horticulture, then the animal divisions, Aquaculture). Sericulture links out to the SERICARE website.
-// Poultry and Large Animal sit under AHP; Agriculture & Horticulture is one division.
+// Poultry and Large Animals sit under AHP; Agriculture & Horticulture is one division.
 export type FocusList = { label?: string; items: string[] };
 export type Expertise = {
   slug: string;
@@ -656,15 +656,15 @@ export const EXPERTISE: Expertise[] = [
     name: "Animal Health Products",
     title: "AHP – Animal Health Products Division",
     tagline: "Better Nutrition. Better Health. Better Performance.",
-    short: "Specialised nutritional and health-support products for the Poultry and Large Animal sectors.",
+    short: "Specialised nutritional and health-support products for the Poultry and Large Animals sectors.",
     body: [
-      "HLPL’s Animal Health Products Division serves the Poultry and Large Animal sectors through specialised nutritional and health-support products.",
+      "HLPL’s Animal Health Products Division serves the Poultry and Large Animals sectors through specialised nutritional and health-support products.",
       "Our portfolio addresses important requirements including nutritional supplementation, gut health, feed efficiency, stress management, and overall animal performance.",
       "By combining product knowledge with practical field understanding, we aim to help poultry farmers, dairy farmers, veterinarians, and industry partners make informed decisions.",
     ],
     focus: [
       { label: "Poultry", items: ["Nutritional Supplementation", "Gut Health", "Organic Acidifiers", "Stress Management", "Feed Support"] },
-      { label: "Large Animal", items: ["Nutritional Supplementation", "Ruminant Nutrition", "Dairy Support", "Feed Efficiency"] },
+      { label: "Large Animals", items: ["Nutritional Supplementation", "Ruminant Nutrition", "Dairy Support", "Feed Efficiency"] },
     ],
     cta: "Explore Animal Health Products",
     hero: "hero_poultry",
@@ -676,7 +676,7 @@ export const EXPERTISE: Expertise[] = [
       { img: "poultry_feeders", alt: "Feeder lines in a well-ventilated commercial poultry house" },
       { img: "eggs", alt: "Fresh eggs being sorted into trays" },
     ],
-    tags: ["Poultry", "Large Animal", "Dairy support"],
+    tags: ["Poultry", "Large Animals", "Dairy support"],
     areaIds: ["poultry", "large"],
   },
   {
