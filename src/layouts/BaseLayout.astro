@@ -177,14 +177,19 @@ const isHome = Astro.url.pathname === url("/");
       // fade-in on scroll + number counters
       const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+      // An element counts as seen when 20% of it is visible, or, for elements taller than the
+      // screen (e.g. stacked solution panels on phones), when it fills a quarter of the viewport.
+      // Without the second check a very tall element can never reach 20% and stays invisible.
       const reveal = new IntersectionObserver(
         (entries) =>
           entries.forEach((entry) => {
             if (!entry.isIntersecting) return;
+            const viewH = entry.rootBounds?.height ?? innerHeight;
+            if (entry.intersectionRatio < 0.2 && entry.intersectionRect.height < viewH * 0.25) return;
             entry.target.classList.add("in");
             reveal.unobserve(entry.target);
           }),
-        { threshold: 0.2, rootMargin: "0px 0px -8% 0px" },
+        { threshold: [0, 0.02, 0.05, 0.1, 0.15, 0.2], rootMargin: "0px 0px -8% 0px" },
       );
       document.querySelectorAll("[data-rv]").forEach((el) => {
         if (reduceMotion) el.classList.add("in");

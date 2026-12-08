@@ -203,15 +203,17 @@
   margin-bottom: 1.75rem;
 }
 .finder5 .f-result {
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   margin-bottom: 1.75rem;
 }
 .f-products {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  /* min(): on narrow phones a card may shrink below 230px instead of overflowing the box */
+  grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr));
   gap: 0.75rem;
   margin: 1rem 0 1.25rem;
+  padding: 0;
 }
 .f-products a {
   display: flex;
@@ -268,8 +270,185 @@
 }
 @media (max-width: 900px) {
   .finder.finder5 {
-    grid-template-columns: 1fr;
+    /* minmax(0, …): the column may not grow wider than the screen to fit its content */
+    grid-template-columns: minmax(0, 1fr);
   }
+}
+@media (max-width: 480px) {
+  .finder5 .finder-main {
+    padding: 1.75rem 1.1rem;
+  }
+  .finder5 .f-result {
+    padding: 1.1rem;
+  }
+  .f-products a {
+    padding: 0.6rem;
+    gap: 0.7rem;
+  }
+  .f-products img {
+    width: 48px;
+    height: 48px;
+  }
+  .f-products strong {
+    overflow-wrap: anywhere;
+  }
+  .finder5 .path span {
+    overflow-wrap: anywhere;
+  }
+  .f-resources {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+}
+
+/* finder dropdowns (FinderSelect.tsx): steps 02 and 03 are dropdowns on every screen size;
+   step 01 is a dropdown on phones/tablets and the dark side list on desktop */
+.finder5 .needs {
+  display: none;
+}
+.finder5 .f-select {
+  max-width: 560px;
+  margin: 0 0 2rem;
+}
+.finder5 .f-select-dark {
+  display: none;
+  max-width: none;
+  margin-bottom: 0.25rem;
+}
+@media (max-width: 900px) {
+  .finder5 .list {
+    display: none;
+  }
+  .finder5 .f-select {
+    max-width: none;
+    margin-bottom: 1.75rem;
+  }
+  .finder5 .f-select-dark {
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+}
+
+.f-dd {
+  position: relative;
+}
+.f-dd-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 52px;
+  padding: 0.7rem 1rem 0.7rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card, #fff);
+  color: var(--ink);
+  font: 500 1rem/1.35 var(--body);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.f-dd-val {
+  min-width: 0;
+  overflow-wrap: anywhere; /* long options wrap onto a second line instead of being cut off */
+}
+.f-dd-arrow {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--leaf);
+  stroke-width: 2.5;
+  transition: transform 0.25s;
+}
+.f-dd-btn:hover,
+.f-dd.open .f-dd-btn {
+  border-color: var(--leaf);
+}
+.f-dd.open .f-dd-btn {
+  box-shadow: 0 0 0 3px rgba(20, 101, 52, 0.12);
+}
+.f-dd.open .f-dd-arrow {
+  transform: rotate(180deg);
+}
+.f-dd-btn:focus-visible {
+  outline: 2px solid var(--leaf);
+  outline-offset: 2px;
+}
+.f-dd-list {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0; /* exactly the field's width */
+  max-height: min(320px, 55vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: 0.35rem;
+  list-style: none;
+  background: var(--card, #fff);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 22px 45px -20px rgba(14, 61, 36, 0.4);
+}
+.f-dd-list[hidden] {
+  display: none;
+}
+.f-dd-opt {
+  position: relative;
+  padding: 0.65rem 0.85rem 0.65rem 2rem;
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.f-dd-opt.active {
+  background: rgba(20, 101, 52, 0.08);
+}
+.f-dd-opt.on {
+  color: var(--leaf);
+  font-weight: 600;
+}
+.f-dd-opt.on::before {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  top: 0.95rem;
+  width: 0.7rem;
+  height: 0.38rem;
+  border-left: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+}
+
+/* step 01: on the dark photo column. The column clips overflow, so the list opens in place
+   (pushing the column taller) instead of floating over it. */
+.f-dd-dark .f-dd-btn {
+  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(8, 28, 16, 0.55);
+  color: #fff;
+  font-weight: 600;
+}
+.f-dd-dark .f-dd-arrow {
+  stroke: #fff;
+}
+.f-dd-dark .f-dd-btn:hover,
+.f-dd-dark.open .f-dd-btn {
+  border-color: #fff;
+}
+.f-dd-dark.open .f-dd-btn {
+  box-shadow: none;
+}
+.f-dd-dark .f-dd-btn:focus-visible {
+  outline-color: #fff;
+}
+.f-dd-dark .f-dd-list {
+  position: static;
+  margin-top: 6px;
+  max-height: none;
 }
 
 /* product filters */

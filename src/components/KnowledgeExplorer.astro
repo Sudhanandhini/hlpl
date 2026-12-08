@@ -102,8 +102,6 @@ import { VERTICALS } from "../data/catalog";
       });
       panels.forEach((p, n) => p.classList.toggle("on", n === idx));
       if (focus) tabs[idx].focus();
-      // keep the active tab visible when the tab row scrolls on phones
-      tabs[idx].scrollIntoView({ block: "nearest", inline: "nearest", behavior: reduce ? "auto" : "smooth" });
       elapsed = 0;
       start = performance.now();
     }

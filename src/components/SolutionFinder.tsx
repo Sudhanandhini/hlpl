@@ -2,6 +2,7 @@ import { useEffect, useState, type CSSProperties } from "react";
 import { VERTICALS, productImage, productsFor, verticalPage, type VerticalKey } from "../data/catalog";
 import { SERICARE_URL } from "../data/site";
 import { url } from "../lib/url";
+import FinderSelect from "./FinderSelect";
 
 // Five-step solution finder:
 // 01 business vertical -> 02 species or crop -> 03 challenge -> 04 products and resources -> 05 connect.
@@ -62,6 +63,16 @@ export default function SolutionFinder() {
         <p className="step-title">
           <b>Step 01</b>Select business vertical
         </p>
+        {/* phones: dropdown instead of the list */}
+        <div className="f-select f-select-dark">
+          <FinderSelect
+            dark
+            label="Business vertical"
+            value={v.id}
+            onChange={(id) => selectVertical(id)}
+            options={VERTICALS.map((x) => ({ value: x.id, label: `${x.num}. ${x.name}` }))}
+          />
+        </div>
         <div className="list" role="tablist" aria-label="Business vertical">
           {VERTICALS.map((x) => (
             <button key={x.id} className={`opt${x.id === v.id ? " on" : ""}`} role="tab" aria-selected={x.id === v.id} onClick={() => selectVertical(x.id)}>
@@ -77,6 +88,9 @@ export default function SolutionFinder() {
         <p className="step-title">
           <b>Step 02</b>Select {v.speciesLabel.toLowerCase()}
         </p>
+        <div className="f-select">
+          <FinderSelect label={v.speciesLabel} value={species} onChange={setSpecies} options={v.species.map((s) => ({ value: s, label: s }))} />
+        </div>
         <div className="needs anim-chips" role="group" aria-label={v.speciesLabel} key={"s" + v.id}>
           {v.species.map((s) => (
             <button key={s} style={{ "--i": v.species.indexOf(s) } as CSSProperties} className={`need${s === species ? " on" : ""}`} aria-pressed={s === species} onClick={() => setSpecies(s)}>
@@ -88,6 +102,17 @@ export default function SolutionFinder() {
         <p className="step-title">
           <b>Step 03</b>Select challenge or requirement
         </p>
+        <div className="f-select">
+          <FinderSelect
+            label="Challenge or requirement"
+            value={String(cIdx)}
+            onChange={(i) => {
+              setCIdx(Number(i));
+              setSwapKey((k) => k + 1);
+            }}
+            options={v.solution.challenges.map((c, i) => ({ value: String(i), label: c.name }))}
+          />
+        </div>
         <div className="needs anim-chips" role="group" aria-label="Challenge or requirement" key={"c" + v.id}>
           {v.solution.challenges.map((c, i) => (
             <button

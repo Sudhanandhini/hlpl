@@ -1176,6 +1176,12 @@ body.page-content {
     flex-direction: column;
     height: auto;
   }
+  /* size each card to its content: with the desktop `flex: 1 1 0` + overflow:hidden,
+     stacked cards collapse to 0px height and the whole section looks empty */
+  .sp-panel,
+  .sp-panel.on {
+    flex: 0 0 auto;
+  }
   .sp-tab {
     display: none;
   }
@@ -1548,21 +1554,36 @@ body.page-content {
   animation: kxUp 0.5s cubic-bezier(0.3, 1.3, 0.5, 1) calc(0.35s + var(--i) * 0.04s) both;
 }
 
-/* tablets */
+/* tablets and phones: all five verticals visible in a grid (no sideways scrolling) */
 @media (max-width: 900px) {
   .kx-tabs {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    padding-bottom: 0.25rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .kx-tabs::-webkit-scrollbar {
-    display: none;
+}
+@media (max-width: 560px) {
+  .kx-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  /* odd one out (05) spans the full row */
+  .kx-tab:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
   .kx-tab {
-    flex: 0 0 auto;
-    scroll-snap-align: start;
+    gap: 0.55rem;
+    padding: 0.8rem 0.75rem 1rem;
+  }
+  .kx-tab:hover {
+    transform: none;
+  }
+  .kx-tab-num {
+    width: 1.9rem;
+    height: 1.9rem;
+    font-size: 0.75rem;
+  }
+  .kx-tab-name {
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
   }
 }
 @media (max-width: 900px) {
@@ -3414,6 +3435,41 @@ a.ct-card:hover .ct-card-go {
 }
 .pdx-tabs a.on::after {
   transform: none;
+}
+/* phones: every section heading visible as wrapped pills (no sideways scrolling).
+   Not sticky here, so several rows of tabs don't cover the screen while reading. */
+@media (max-width: 760px) {
+  .pdx-tabs {
+    position: static;
+    padding: 0.85rem 0;
+  }
+  .pdx-tabs ul {
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    overflow: visible;
+  }
+  .pdx-tabs a {
+    padding: 0.45rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+    font-size: 0.84rem;
+    transition:
+      color 0.25s,
+      background 0.25s,
+      border-color 0.25s;
+  }
+  .pdx-tabs a::after {
+    display: none;
+  }
+  .pdx-tabs a:hover {
+    border-color: var(--leaf);
+  }
+  .pdx-tabs a.on {
+    color: #fff;
+    background: var(--leaf);
+    border-color: var(--leaf);
+  }
 }
 
 /* body: content + sticky summary */
