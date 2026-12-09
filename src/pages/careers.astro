@@ -1,0 +1,243 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import CareerForm from "../components/CareerForm.tsx";
+import { SITE } from "../data/site";
+// Careers: why join HLPL, the areas we recruit for, and an application form (linked from the footer only).
+// The application form reuses the contact page layout (.ct-grid) and enquiry form styles.
+
+const WHY = [
+  {
+    title: "A legacy since 1984",
+    text: "Join an established Bengaluru company with four decades of experience serving agriculture and allied industries.",
+    icon: '<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"></path><path d="M9 12l2 2 4-4"></path>',
+  },
+  {
+    title: "Work that matters",
+    text: "Help farmers, rearers and producers improve health, productivity and sustainability across five business divisions.",
+    icon: '<path d="M12 21c-4-3-8-6.5-8-11a5 5 0 019-3 5 5 0 019 3c0 4.5-4 8-8 11z"></path>',
+  },
+  {
+    title: "Learn in the field",
+    text: "Build practical, science-led expertise alongside experienced technical, sales and research teams.",
+    icon: '<path d="M2 9l10-5 10 5-10 5z"></path><path d="M6 11v5c3 2 9 2 12 0v-5"></path>',
+  },
+  {
+    title: "Grow with us",
+    text: "Take on responsibility early and grow your career as HLPL expands into new markets and technologies.",
+    icon: '<path d="M3 17l6-6 4 4 8-8"></path><path d="M15 7h6v6"></path>',
+  },
+];
+
+const AREAS = [
+  { title: "Sales & Marketing", text: "Build relationships with dealers, distributors, farmers and institutions across regions." },
+  { title: "Technical & Field Support", text: "Guide customers on product selection, application and farm best practices." },
+  { title: "Research & Development", text: "Develop and improve formulations for crops, silkworms, poultry, livestock and aquaculture." },
+  { title: "Quality Control", text: "Make sure every product meets HLPL's standards for quality and consistency." },
+  { title: "Production & Operations", text: "Manufacturing, packaging, warehousing and dispatch of our product range." },
+  { title: "Finance, HR & Administration", text: "Support the teams and systems that keep the business running smoothly." },
+];
+
+const STEPS = [
+  "Fill in the application form",
+  "Attach your CV in the email that opens, then send it",
+  "Our HR team reviews your profile",
+  "Shortlisted candidates are contacted for an interview",
+];
+---
+
+<BaseLayout
+  bodyClass="page-content"
+  title="Careers"
+  description="Build your career with Healthline Private Limited (HLPL), Bengaluru. Explore opportunities in sales, technical support, R&D, quality, production and administration, and apply online."
+>
+  <PageHero
+    kicker="Careers at HLPL"
+    title="Grow your career with us"
+    lede="Be part of a team that has supported agriculture and allied industries since 1984."
+    image="field_advice"
+    crumb="Careers"
+  />
+
+  <section class="cr-why">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="ct-kicker" data-rv>Why join HLPL</span>
+          <h2 data-rv style="--d:.08s">Meaningful work. Real growth.</h2>
+        </div>
+        <p class="lede" data-rv style="--d:.14s">
+          We look for curious, committed people who want to make a practical difference for the farmers and businesses we serve.
+        </p>
+      </div>
+      <ul class="cr-why-grid">
+        {
+          WHY.map((w, i) => (
+            <li class="cr-card" data-rv style={`--d:${(i * 0.08).toFixed(2)}s`}>
+              <span class="cr-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={w.icon} />
+              </span>
+              <h3>{w.title}</h3>
+              <p>{w.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="cr-areas">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="ct-kicker" data-rv>Areas we recruit for</span>
+          <h2 data-rv style="--d:.08s">Find where you fit</h2>
+        </div>
+        <p class="lede" data-rv style="--d:.14s">
+          There are no specific openings listed right now, but we welcome applications in these areas. We'll get in touch when a suitable
+          role opens.
+        </p>
+      </div>
+      <ul class="cr-area-grid">
+        {
+          AREAS.map((a, i) => (
+            <li class="cr-area" data-rv style={`--d:${(i * 0.06).toFixed(2)}s`}>
+              <span class="cr-area-n">{String(i + 1).padStart(2, "0")}</span>
+              <div>
+                <h3>{a.title}</h3>
+                <p>{a.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="ct cr-apply" id="apply-now">
+    <div class="wrap">
+      <div class="ct-grid">
+        <div class="ct-side">
+          <span class="ct-kicker" data-rv>Apply</span>
+          <h2 data-rv style="--d:.08s">Send us your application</h2>
+          <p class="ct-lede" data-rv style="--d:.1s">Here is how it works:</p>
+          <ol class="ct-steps" data-rv style="--d:.15s">
+            {
+              STEPS.map((s, i) => (
+                <li style={`--i:${i}`}>
+                  <span class="ct-step-n">{String(i + 1).padStart(2, "0")}</span>
+                  <span class="ct-step-t">{s}</span>
+                </li>
+              ))
+            }
+          </ol>
+          <p class="cr-mail" data-rv style="--d:.2s">
+            Prefer email? Send your CV to <a href={`mailto:${SITE.email}?subject=${encodeURIComponent("Job application")}`}>{SITE.email}</a>.
+          </p>
+        </div>
+        <div class="ct-form" data-rv style="--d:.1s">
+          <CareerForm client:visible />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .cr-why,
+  .cr-areas {
+    padding: clamp(3.5rem, 8vw, 6rem) 0 0;
+  }
+  .cr-why-grid,
+  .cr-area-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+  .cr-why-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .cr-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 1.75rem 1.5rem;
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+  .cr-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px -24px rgba(14, 61, 36, 0.35);
+  }
+  .cr-ico {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: rgba(20, 101, 52, 0.08);
+    color: var(--leaf);
+    margin-bottom: 1.1rem;
+  }
+  .cr-ico svg {
+    width: 26px;
+    height: 26px;
+  }
+  .cr-card h3,
+  .cr-area h3 {
+    font-size: 1.12rem;
+    margin: 0 0 0.45rem;
+  }
+  .cr-card p,
+  .cr-area p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  .cr-area-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .cr-area {
+    display: flex;
+    gap: 1rem;
+    padding: 1.4rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .cr-area-n {
+    font: 600 0.95rem var(--heading);
+    color: var(--leaf);
+    min-width: 1.8em;
+    padding-top: 0.1rem;
+  }
+  .cr-apply {
+    padding-top: clamp(1rem, 3vw, 2rem);
+  }
+  .cr-mail {
+    margin-top: 1.5rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .cr-mail a {
+    color: var(--leaf);
+    font-weight: 600;
+    word-break: break-word;
+  }
+  @media (max-width: 1024px) {
+    .cr-why-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .cr-area-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 600px) {
+    .cr-why-grid,
+    .cr-area-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

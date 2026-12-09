@@ -13,7 +13,7 @@ import { DETAILS, type ProductDetail } from "./productDetails";
 export const SERICARE_AGRI_URL = SERICARE_URL;
 
 // ---------------------------------------------------------------------------------------------
-// Verticals (approved order: Sericulture, Agriculture & Horticulture, Poultry, Large Animals, Aquaculture)
+// Verticals (approved order and names: Sericulture, Agriculture & Horticulture, Poultry, Large Animals, Aquaculture)
 // ---------------------------------------------------------------------------------------------
 
 export type VerticalKey = "seri" | "agri" | "poultry" | "large" | "aqua";
@@ -554,12 +554,12 @@ export const verticalProducts = (id: VerticalKey) => PRODUCTS.filter((p) => p.ve
 
 // HLPL's five official business divisions, in display order (matches the vertical order: Sericulture,
 // Agriculture & Horticulture, then the animal divisions, Aquaculture). Sericulture links out to the SERICARE website.
-// Poultry and Large Animals sit under AHP; Agriculture & Horticulture is one division.
+// Same order and names as the verticals: Sericulture, Agriculture & Horticulture, Poultry, Large Animals, Aquaculture.
 export type FocusList = { label?: string; items: string[] };
 export type Expertise = {
   slug: string;
   num: string;
-  code?: string; // division short name, e.g. "AWD"
+  code?: string; // optional division short name shown before the title
   name: string; // short name for cards, menus and links
   title: string; // full division title
   tagline: string;
@@ -625,48 +625,19 @@ export const EXPERTISE: Expertise[] = [
     areaIds: ["agri"],
   },
   {
-    slug: "animal-welfare",
+    slug: "poultry",
     num: "03",
-    code: "AWD",
-    name: "Animal Welfare",
-    title: "AWD – Animal Welfare Division",
-    tagline: "Promoting Animal Well-Being Through Responsible Solutions.",
-    short: "Supporting animal well-being through practical, responsible, and welfare-oriented approaches.",
-    body: [
-      "HLPL’s Animal Welfare Division focuses on supporting animal well-being through practical, responsible, and welfare-oriented approaches.",
-      "The division aims to address emerging animal welfare requirements by encouraging better care, appropriate management practices and solutions aligned with animal health and welfare priorities.",
-    ],
-    focus: [{ items: ["Animal Well-Being", "Responsible Animal Care", "Welfare-Oriented Solutions", "Knowledge & Awareness"] }],
-    cta: "Explore Animal Welfare",
-    hero: "cattle",
-    alt: "A cow nuzzling her calf in an open pasture",
-    photo: { img: "div_welfare", w: 1000, alt: "A healthy cow and her calf in a clean, open farm environment" },
-    icon: "p_cattle",
-    gallery: [
-      { img: "farm_sheds", alt: "Open, tree-lined livestock sheds on a farm" },
-      { img: "poultry_house", alt: "Broiler chickens with room to move in a spacious, well-lit poultry house" },
-      { img: "poultry_check", alt: "A farmer noting flock condition in a poultry shed" },
-    ],
-    tags: ["Animal well-being", "Responsible care", "Awareness"],
-  },
-  {
-    slug: "animal-health",
-    num: "04",
-    code: "AHP",
-    name: "Animal Health Products",
-    title: "AHP – Animal Health Products Division",
+    name: "Poultry",
+    title: "Poultry Division",
     tagline: "Better Nutrition. Better Health. Better Performance.",
-    short: "Specialised nutritional and health-support products for the Poultry and Large Animals sectors.",
+    short: "Specialised nutritional and health-support products for poultry.",
     body: [
-      "HLPL’s Animal Health Products Division serves the Poultry and Large Animals sectors through specialised nutritional and health-support products.",
+      "HLPL’s Poultry Division serves the poultry sector through specialised nutritional and health-support products.",
       "Our portfolio addresses important requirements including nutritional supplementation, gut health, feed efficiency, stress management, and overall animal performance.",
-      "By combining product knowledge with practical field understanding, we aim to help poultry farmers, dairy farmers, veterinarians, and industry partners make informed decisions.",
+      "By combining product knowledge with practical field understanding, we aim to help poultry farmers, hatcheries, feed mills, veterinarians, and industry partners make informed decisions.",
     ],
-    focus: [
-      { label: "Poultry", items: ["Nutritional Supplementation", "Gut Health", "Organic Acidifiers", "Stress Management", "Feed Support"] },
-      { label: "Large Animals", items: ["Nutritional Supplementation", "Ruminant Nutrition", "Dairy Support", "Feed Efficiency"] },
-    ],
-    cta: "Explore Animal Health Products",
+    focus: [{ items: ["Nutritional Supplementation", "Gut Health", "Organic Acidifiers", "Stress Management", "Feed Support"] }],
+    cta: "Explore Poultry",
     hero: "hero_poultry",
     alt: "Healthy broiler chickens on a commercial poultry farm",
     photo: { img: "div_health", w: 1147, alt: "Healthy broiler chickens in a well-ventilated commercial poultry house" },
@@ -676,8 +647,36 @@ export const EXPERTISE: Expertise[] = [
       { img: "poultry_feeders", alt: "Feeder lines in a well-ventilated commercial poultry house" },
       { img: "eggs", alt: "Fresh eggs being sorted into trays" },
     ],
-    tags: ["Poultry", "Large Animals", "Dairy support"],
-    areaIds: ["poultry", "large"],
+    tags: ["Broilers", "Layers", "Gut health"],
+    areaIds: ["poultry"],
+  },
+  {
+    slug: "large-animals",
+    num: "04",
+    name: "Large Animals",
+    title: "Large Animals Division",
+    tagline: "Better Nutrition. Healthier Herds. Sustainable Dairy Productivity.",
+    short: "Supporting the well-being, nutrition and productivity of large animals through responsible solutions.",
+    body: [
+      "HLPL’s Large Animals Division supports the health, well-being and productivity of dairy cattle, buffaloes and other livestock through practical, responsible approaches.",
+      "The division also addresses emerging animal welfare requirements by encouraging better care, appropriate management practices and solutions aligned with animal health and welfare priorities.",
+      "Its specialised nutritional products support rumen health, milk production, mineral balance and feed efficiency.",
+    ],
+    focus: [
+      { label: "Animal welfare", items: ["Animal Well-Being", "Responsible Animal Care", "Welfare-Oriented Solutions", "Knowledge & Awareness"] },
+      { label: "Large animal nutrition", items: ["Ruminant Nutrition", "Dairy Support", "Mineral Supplementation", "Feed Efficiency"] },
+    ],
+    cta: "Explore Large Animals",
+    hero: "cattle",
+    alt: "A cow nuzzling her calf in an open pasture",
+    photo: { img: "div_welfare", w: 1000, alt: "A healthy cow and her calf in a clean, open farm environment" },
+    icon: "p_cattle",
+    gallery: [
+      { img: "farm_sheds", alt: "Open, tree-lined livestock sheds on a farm" },
+      { img: "cattle", alt: "A cow nuzzling her calf in an open pasture" },
+    ],
+    tags: ["Animal well-being", "Dairy cattle", "Responsible care"],
+    areaIds: ["large"],
   },
   {
     slug: "aquaculture",

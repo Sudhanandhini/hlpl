@@ -2,13 +2,12 @@ import { useEffect, useState, type SyntheticEvent } from "react";
 import { SITE } from "../data/site";
 import { rules, cleanName, cleanMobile, type Rule } from "../lib/validate";
 
-// the five business divisions; AHP is split so enquiries reach the right team
+// the five business divisions, in the site-wide order
 const BUSINESS_OPTIONS = [
   "SERICARE – Sericulture",
   "Agriculture & Horticulture",
-  "AWD – Animal Welfare",
-  "AHP – Poultry",
-  "AHP – Large Animals",
+  "Poultry",
+  "Large Animals",
   "Aquaculture",
 ];
 const REQUIREMENT_OPTIONS = [
@@ -40,10 +39,9 @@ const VALIDATORS: Record<keyof Values, Rule> = {
 // map a product/area label onto one of the form's "business" options
 function businessOption(label: string) {
   if (/seri/i.test(label)) return "SERICARE – Sericulture";
-  if (/welfare|AWD/i.test(label)) return "AWD – Animal Welfare";
   if (/agri|horti|crop/i.test(label)) return "Agriculture & Horticulture";
-  if (/poultry/i.test(label)) return "AHP – Poultry";
-  if (/large|cattle|dairy|AHP|animal/i.test(label)) return "AHP – Large Animals";
+  if (/large|cattle|dairy|buffalo|livestock|welfare|AWD/i.test(label)) return "Large Animals";
+  if (/poultry|broiler|layer|AHP|health|animal/i.test(label)) return "Poultry";
   if (/aqua/i.test(label)) return "Aquaculture";
   return "";
 }

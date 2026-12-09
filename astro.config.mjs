@@ -26,6 +26,11 @@ export default defineConfig({
     "/products/poultry-range": `${BASE_PATH}/products/`,
     "/products/cattle-range": `${BASE_PATH}/products/`,
     "/products/triquinol": `${BASE_PATH}/products/`,
+    // division pages now named after the verticals
+    "/products/animal-health": `${BASE_PATH}/products/poultry/`,
+    "/products/animal-welfare": `${BASE_PATH}/products/large-animals/`,
+    "/expertise/animal-health": `${BASE_PATH}/expertise/poultry/`,
+    "/expertise/animal-welfare": `${BASE_PATH}/expertise/large-animals/`,
   },
   integrations: [
     react(),

@@ -15,7 +15,8 @@ import { url } from "../lib/url";
 // Advanced product search: business vertical, species or crop, category, application, formulation and name.
 type V = VerticalKey | "all";
 const LEGACY: Record<string, VerticalKey> = { ahp: "poultry", agri: "agri", aqua: "aqua" };
-const uniq = (xs: string[]) => [...new Set(xs)];
+// unique values, A–Z, for the filter dropdowns
+const uniq = (xs: string[]) => [...new Set(xs)].sort((a, b) => a.localeCompare(b));
 
 // pageSize: show this many products at first, and this many more on each "View more" click (no limit if omitted)
 export default function ProductBrowser({ pageSize }: { pageSize?: number }) {
