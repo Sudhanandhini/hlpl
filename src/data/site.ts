@@ -20,16 +20,21 @@ export const SITE = {
 // Sericulture is served by the separate SERICARE website, so this site has no page for it.
 export const SERICARE_URL = "https://www.sericare.com/";
 
-export const NAV = [
+// Header menu, in the approved order. Sericulture and Agriculture & Horticulture open the SERICARE website;
+// Poultry, Large Animals and Aquaculture open their product range pages.
+export type NavItem = { href: string; label: string; external?: boolean };
+export const NAV: NavItem[] = [
   { href: "/about/", label: "About HLPL" },
-  { href: "/expertise/", label: "Our Expertise" },
-  { href: "/solutions/", label: "Solutions" },
-  { href: "/products/", label: "Products" },
+  { href: SERICARE_URL, label: "Sericulture", external: true },
+  { href: SERICARE_URL, label: "Agriculture & Horticulture", external: true },
+  { href: "/products/poultry/", label: "Poultry" },
+  { href: "/products/large-animals/", label: "Large Animals" },
+  { href: "/products/aquaculture/", label: "Aquaculture" },
   { href: "/partner/", label: "Partner with us" },
- 
   { href: "/contact/", label: "Contact" },
-   { href: "/login/", label: "Login" },
+  { href: "/login/", label: "Login" },
 ];
+
 
 type ContactPrefill = { product?: string; area?: string; type?: string };
 

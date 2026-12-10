@@ -2,11 +2,66 @@
 import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
+import { spawn } from "node:child_process";
+import http from "node:http";
+import { fileURLToPath } from "node:url";
 
 // Where the site is hosted. When it moves to its own domain, change these two
 // (e.g. site: "https://www.hlplgroup.com", base: "/") and rebuild.
 const SITE_URL = "https://sunsysweb.co.in";
 const BASE_PATH = "/hlpl";
+
+// `astro dev` can't run PHP, so in dev we start PHP's built-in server for public/ and forward
+// /hlpl/api/* to it: the forms (public/api/send-mail.php) then really send email on localhost too.
+// Uses `php` from PATH; set PHP_BIN (e.g. C:\xampp\php\php.exe) if it lives elsewhere.
+const PHP_PORT = 8099;
+/** @type {{ __hlplPhp?: import("node:child_process").ChildProcess }} */
+const g = /** @type {any} */ (globalThis);
+function phpDevServer() {
+  const stop = () => {
+    g.__hlplPhp?.kill();
+    g.__hlplPhp = undefined;
+  };
+  return {
+    name: "php-dev-server",
+    hooks: {
+      "astro:server:setup": ({ server, logger }) => {
+        // forward /hlpl/api/* to PHP (registered before Vite serves public/ as plain files)
+        server.middlewares.use((req, res, next) => {
+          // Astro has already stripped the /hlpl base here, but accept both forms
+          const path = req.url?.startsWith(`${BASE_PATH}/api/`) ? req.url.slice(BASE_PATH.length) : req.url;
+          if (!path?.startsWith("/api/")) return next();
+          // same rule as public/api/.htaccess on the server: only the PHP script is reachable
+          if (!/^\/api\/[\w-]+\.php(\?|$)/.test(path)) {
+            res.writeHead(404);
+            return res.end();
+          }
+          const upstream = http.request(
+            { host: "127.0.0.1", port: PHP_PORT, method: req.method, path, headers: req.headers },
+            (r) => {
+              res.writeHead(r.statusCode || 502, r.headers);
+              r.pipe(res);
+            },
+          );
+          upstream.on("error", () => {
+            res.writeHead(502, { "Content-Type": "application/json" });
+            res.end(JSON.stringify({ ok: false, error: "PHP is not running in dev (set PHP_BIN to php.exe)." }));
+          });
+          req.pipe(upstream);
+        });
+        if (g.__hlplPhp && g.__hlplPhp.exitCode === null && !g.__hlplPhp.killed) return; // already running
+        const docRoot = fileURLToPath(new URL("./public", import.meta.url));
+        const proc = (g.__hlplPhp = spawn(process.env.PHP_BIN || "php", ["-S", `127.0.0.1:${PHP_PORT}`, "-t", docRoot], { stdio: "ignore" }));
+        proc.on("exit", () => {
+          if (g.__hlplPhp === proc) g.__hlplPhp = undefined;
+        });
+        proc.on("error", (e) => logger.warn(`PHP not started (${e.message}): forms can't send in dev. Set PHP_BIN to php.exe.`));
+        process.once("exit", stop);
+      },
+      "astro:server:done": stop,
+    },
+  };
+}
 
 export default defineConfig({
   site: SITE_URL,
@@ -26,13 +81,17 @@ export default defineConfig({
     "/products/poultry-range": `${BASE_PATH}/products/`,
     "/products/cattle-range": `${BASE_PATH}/products/`,
     "/products/triquinol": `${BASE_PATH}/products/`,
+    "/products/superquinol-60": `${BASE_PATH}/products/superquinol-os/`,
     // division pages now named after the verticals
     "/products/animal-health": `${BASE_PATH}/products/poultry/`,
     "/products/animal-welfare": `${BASE_PATH}/products/large-animals/`,
     "/expertise/animal-health": `${BASE_PATH}/expertise/poultry/`,
     "/expertise/animal-welfare": `${BASE_PATH}/expertise/large-animals/`,
   },
+  // hide Astro's floating developer toolbar in `astro dev` (it never appears on the live site)
+  devToolbar: { enabled: false },
   integrations: [
+    phpDevServer(),
     react(),
     sitemap({ filter: (page) => !page.includes("/login/") }),
   ],

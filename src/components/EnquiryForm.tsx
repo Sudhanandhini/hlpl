@@ -1,6 +1,7 @@
 import { useEffect, useState, type SyntheticEvent } from "react";
 import { SITE } from "../data/site";
 import { rules, cleanName, cleanMobile, type Rule } from "../lib/validate";
+import { sendForm } from "../lib/sendForm";
 
 // the five business divisions, in the site-wide order
 const BUSINESS_OPTIONS = [
@@ -50,6 +51,9 @@ export default function EnquiryForm() {
   const [values, setValues] = useState<Values>(EMPTY);
   const [errors, setErrors] = useState<Partial<Record<keyof Values, string>>>({});
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState("");
+  const [trap, setTrap] = useState(""); // honeypot: real visitors never see or fill this
 
   // pre-fill from links like /contact/?product=VITALIV&area=Poultry&type=Product%20enquiry
   useEffect(() => {
@@ -96,7 +100,7 @@ export default function EnquiryForm() {
     </span>
   );
 
-  function onSubmit(e: SyntheticEvent) {
+  async function onSubmit(e: SyntheticEvent) {
     e.preventDefault();
     const keys = Object.keys(VALIDATORS) as (keyof Values)[];
     const results = keys.map((k) => validate(k, values[k]));
@@ -106,24 +110,16 @@ export default function EnquiryForm() {
       return;
     }
 
-    // no backend yet - open the visitor's email app with the enquiry filled in
-    const d = values;
-    const subject = `Website enquiry: ${d.requirement}, ${d.business} (${d.name})`;
-    const body = [
-      `Name: ${d.name}`,
-      `Organisation: ${d.organisation.trim()}`,
-      `Mobile: +91 ${d.mobile}`,
-      `Email: ${d.email.trim()}`,
-      `Location: ${d.location}`,
-      `Business area: ${d.business}`,
-      `Enquiry type: ${d.requirement}`,
-      "",
-      "Requirement:",
-      d.message.trim(),
-    ].join("\n");
-
-    location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    // emailed to HLPL by public/api/send-mail.php
+    if (sending) return;
+    setSending(true);
+    setFailed("");
+    setSent(false);
+    const result = await sendForm("enquiry", { ...values, website: trap });
+    setSending(false);
+    if (!result.ok) return setFailed(result.error);
     setSent(true);
+    setValues(EMPTY);
   }
 
   return (
@@ -184,11 +180,20 @@ export default function EnquiryForm() {
         <textarea {...field("message")} placeholder="Tell us the product, crop or animal, and what you need" />
         {err("message")}
       </div>
-      <div className={`ok${sent ? " show" : ""}`} role="status">
+      <div className="hp" aria-hidden="true">
+        <label htmlFor="f-website">Website</label>
+        <input id="f-website" tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} />
+      </div>
+      <div className={`ok${sent || failed ? " show" : ""}${failed ? " fail" : ""}`} role="status" aria-live="polite">
         {sent && (
           <>
-            Your email app should now open with your enquiry filled in. Press <strong>Send</strong> there to reach our{" "}
-            {values.business} team. If nothing opened, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or call{" "}
+            <strong>Thank you, your enquiry has been sent.</strong> Our team will get back to you shortly. For anything urgent,
+            call <a href={SITE.phoneHref}>{SITE.phone}</a>.
+          </>
+        )}
+        {failed && (
+          <>
+            {failed} You can also email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or call{" "}
             <a href={SITE.phoneHref}>{SITE.phone}</a>.
           </>
         )}
@@ -201,8 +206,8 @@ export default function EnquiryForm() {
           </svg>
           We use these details only to respond to your enquiry.
         </small>
-        <button type="submit" className="btn btn-solid">
-          Send enquiry{" "}
+        <button type="submit" className="btn btn-solid" disabled={sending} aria-busy={sending}>
+          {sending ? "Sending…" : "Send enquiry"}{" "}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M5 12h14M13 6l6 6-6 6" />
           </svg>

@@ -199,7 +199,7 @@ export const VERTICALS: Vertical[] = [
         "Our approach focuses on supporting bird health, nutritional efficiency, productivity and responsible poultry management.",
       ],
       challenges: [
-        { name: "Gut health and intestinal integrity", products: ["super-g-powder", "super-g-liquid", "synlac-prime", "vitalacid-liquid", "superquinol-60"] },
+        { name: "Gut health and intestinal integrity", products: ["super-g-powder", "super-g-liquid", "synlac-prime", "vitalacid-liquid", "superquinol-os"] },
         { name: "Immunity and stress management", products: ["hl-stress-guard", "vitalytes", "super-g-powder"] },
         { name: "Liver health and metabolic support", products: ["vitaliv-powder", "vitaliv-liquid"] },
         { name: "Feed efficiency and FCR improvement", products: ["super-g-powder", "super-g-liquid", "vital-g", "serizyme-polypro", "serizyme-phytase-10000-ftu"] },
@@ -208,7 +208,7 @@ export const VERTICALS: Vertical[] = [
         { name: "Egg production and shell quality", products: ["vitalacid-dry", "serizyme-polypro", "hl-stress-guard"] },
         { name: "Breeder health and reproductive performance", products: ["e-care-se", "e-sel-forte", "vital-g"] },
         { name: "Farm hygiene and biosecurity", products: ["sanitech-super"] },
-        { name: "Responsible disease management", products: ["superquinol-60", "triquinol-12-5"] },
+        { name: "Responsible disease management", products: ["superquinol-os", "superquinol-12-5", "triquinol-12-5"] },
         { name: "Drinking water quality and acidification", products: ["vitalacid-liquid", "sanitech-super"] },
       ],
       cta: "Explore Poultry Solutions",
@@ -438,7 +438,9 @@ export const PRODUCTS: Product[] = [
   P("vegboost-hume", "agri", "VegBoost Hume", "Plant biostimulants", "Liquid"),
 
   // 03 Poultry
-  P("superquinol-60", "poultry", "SUPERQUINOL 60%", "Antibacterial products", "Powder"),
+  P("superquinol-os", "poultry", "SUPERQUINOL OS", "Antibacterial products", "Powder", { img: "/images/products/superquinol-60.webp" }),
+  // no pack photo yet: shows the Poultry placeholder image until one is supplied
+  P("superquinol-12-5", "poultry", "SUPERQUINOL 12.5% (Feed Grade)", "Antibacterial products", "Powder", { img: "", alsoIn: ["large"] }),
   P("triquinol-12-5", "poultry", "TRIQUINOL 12.5%", "Antibacterial products", "Powder"),
   P("super-g-powder", "poultry", "SUPER-G – Powder", "Gut health and performance supplements", "Powder", { pair: "super-g-liquid" }),
   SOON("super-g-liquid", "poultry", "SUPER-G – Liquid", "Gut health and performance supplements", "Liquid", { pair: "super-g-powder" }),

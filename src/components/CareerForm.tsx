@@ -1,9 +1,10 @@
 import { useState, type SyntheticEvent } from "react";
 import { SITE } from "../data/site";
 import { rules, cleanName, cleanMobile, type Rule } from "../lib/validate";
+import { sendForm, MAX_UPLOAD } from "../lib/sendForm";
 
 // Careers application form: same look and validation as the enquiry form (EnquiryForm.tsx).
-// No backend yet, so it opens the visitor's email app; they attach their CV there.
+// Sent with the CV attached through public/api/send-mail.php.
 
 export const ROLE_OPTIONS = [
   "Sales & Marketing",
@@ -36,6 +37,12 @@ export default function CareerForm() {
   const [values, setValues] = useState<Values>(EMPTY);
   const [errors, setErrors] = useState<Partial<Record<keyof Values, string>>>({});
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState("");
+  const [cv, setCv] = useState<File | null>(null);
+  const [cvError, setCvError] = useState("");
+  const [trap, setTrap] = useState(""); // honeypot: real visitors never see or fill this
+  const [formKey, setFormKey] = useState(0); // bumped after sending to clear the file input
 
   const validate = (name: keyof Values, value: string) => {
     const result = VALIDATORS[name](value);
@@ -66,35 +73,41 @@ export default function CareerForm() {
     </span>
   );
 
-  function onSubmit(e: SyntheticEvent) {
+  const checkCv = (f: File | null) => {
+    const msg = !f
+      ? "Attach your CV (PDF or Word)"
+      : !/\.(pdf|docx?)$/i.test(f.name)
+        ? "Your CV must be a PDF or Word file"
+        : f.size > MAX_UPLOAD
+          ? "Your CV must be smaller than 5 MB"
+          : "";
+    setCvError(msg);
+    return !msg;
+  };
+
+  async function onSubmit(e: SyntheticEvent) {
     e.preventDefault();
     const keys = Object.keys(VALIDATORS) as (keyof Values)[];
     const results = keys.map((k) => validate(k, values[k]));
     const firstBad = keys.find((_, i) => !results[i]);
+    const cvOk = checkCv(cv);
     if (firstBad) {
       document.getElementById(`c-${firstBad}`)?.focus();
       return;
     }
+    if (!cvOk) return document.getElementById("c-cv")?.focus();
 
-    const d = values;
-    const subject = `Job application: ${d.role} (${d.name})`;
-    const body = [
-      `Name: ${d.name}`,
-      `Mobile: +91 ${d.mobile}`,
-      `Email: ${d.email.trim()}`,
-      `Location: ${d.location.trim()}`,
-      `Applying for: ${d.role}`,
-      `Experience: ${d.experience}`,
-      `Highest qualification: ${d.qualification.trim()}`,
-      "",
-      "About me:",
-      d.message.trim(),
-      "",
-      "[Please attach your CV to this email before sending]",
-    ].join("\n");
-
-    location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    if (sending) return;
+    setSending(true);
+    setFailed("");
+    setSent(false);
+    const result = await sendForm("career", { ...values, website: trap }, { cv });
+    setSending(false);
+    if (!result.ok) return setFailed(result.error);
     setSent(true);
+    setValues(EMPTY);
+    setCv(null);
+    setFormKey((k) => k + 1);
   }
 
   return (
@@ -155,11 +168,39 @@ export default function CareerForm() {
         <textarea {...field("message")} placeholder="Your current role, key skills and why you'd like to join HLPL" />
         {err("message")}
       </div>
-      <div className={`ok${sent ? " show" : ""}`} role="status">
+      <div className={`fld full${cvError ? " bad" : ""}`}>
+        <label htmlFor="c-cv">Upload your CV (PDF or Word, up to 5 MB) <em>*</em></label>
+        <input
+          key={formKey}
+          id="c-cv"
+          name="cv"
+          type="file"
+          required
+          accept=".pdf,.doc,.docx"
+          aria-invalid={cvError ? true : undefined}
+          aria-describedby={cvError ? "c-cv-err" : undefined}
+          onChange={(e) => {
+            const f = e.target.files?.[0] || null;
+            setCv(f);
+            checkCv(f);
+          }}
+        />
+        <span className="err" id="c-cv-err">{cvError}</span>
+      </div>
+      <div className="hp" aria-hidden="true">
+        <label htmlFor="c-website">Website</label>
+        <input id="c-website" tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} />
+      </div>
+      <div className={`ok${sent || failed ? " show" : ""}${failed ? " fail" : ""}`} role="status" aria-live="polite">
         {sent && (
           <>
-            Your email app should now open with your application filled in. <strong>Attach your CV</strong>, then press{" "}
-            <strong>Send</strong>. If nothing opened, email your CV to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+            <strong>Thank you, your application has been sent.</strong> Our HR team will review it and contact you if your profile
+            matches an opening.
+          </>
+        )}
+        {failed && (
+          <>
+            {failed} You can also email your CV to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
           </>
         )}
       </div>
@@ -171,8 +212,8 @@ export default function CareerForm() {
           </svg>
           We use these details only to consider your application.
         </small>
-        <button type="submit" className="btn btn-solid">
-          Submit application{" "}
+        <button type="submit" className="btn btn-solid" disabled={sending} aria-busy={sending}>
+          {sending ? "Sending…" : "Submit application"}{" "}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M5 12h14M13 6l6 6-6 6" />
           </svg>

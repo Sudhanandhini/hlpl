@@ -2,11 +2,11 @@ import { useEffect, useState, type SyntheticEvent } from "react";
 import { VERTICALS } from "../data/catalog";
 import { SITE } from "../data/site";
 import { rules, cleanName, cleanMobile, type Rule } from "../lib/validate";
+import { sendForm, MAX_UPLOAD } from "../lib/sendForm";
 
 // "Ask Our Experts" technical enquiry form (Knowledge Centre, and the "Speak to Our Experts" popup).
-// No backend yet: it opens the visitor's email app addressed to HLPL with the question filled in,
-// so the team can route it. Swap onSubmit for a POST to the CMS / CRM endpoint when available
-// (that endpoint should also handle the attachment upload and server-side spam checks).
+// Sent, with the optional attachment, through public/api/send-mail.php (Gmail SMTP), which also
+// re-validates every field and rate-limits submissions.
 
 type Key = "name" | "organisation" | "designation" | "mobile" | "email" | "state" | "district" | "vertical" | "question";
 type Values = Record<Key, string>;
@@ -52,7 +52,11 @@ export default function TechQuestionForm({ idPrefix = "q", vertical, heading = "
   const [values, setValues] = useState<Values>({ ...EMPTY, vertical: verticalName(vertical) });
   const [errors, setErrors] = useState<Partial<Record<Key | "consent", string>>>({});
   const [consent, setConsent] = useState(false);
-  const [fileName, setFileName] = useState("");
+  const [file, setFile] = useState<File | null>(null);
+  const [fileError, setFileError] = useState("");
+  const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState("");
+  const [formKey, setFormKey] = useState(0); // bumped after sending to clear the file input
   const [trap, setTrap] = useState(""); // honeypot: real visitors never see or fill this
   const [sent, setSent] = useState(false);
   const id = (k: string) => `${idPrefix}-${k}`;
@@ -97,7 +101,7 @@ export default function TechQuestionForm({ idPrefix = "q", vertical, heading = "
     </span>
   );
 
-  function onSubmit(e: SyntheticEvent) {
+  async function onSubmit(e: SyntheticEvent) {
     e.preventDefault();
     if (trap) return; // bot
     const keys = Object.keys(RULES) as Key[];
@@ -106,19 +110,20 @@ export default function TechQuestionForm({ idPrefix = "q", vertical, heading = "
     const firstBad = keys.find((_, i) => !ok[i]);
     if (firstBad) return document.getElementById(id(firstBad))?.focus();
     if (!consent) return document.getElementById(id("consent"))?.focus();
+    if (fileError) return document.getElementById(id("file"))?.focus();
 
-    const d = values;
-    const subject = `Technical question: ${d.vertical} (${d.name})`;
-    const body = [
-      ...(Object.keys(LABELS) as Key[]).filter((k) => k !== "question").map((k) => `${LABELS[k]}: ${k === "mobile" ? "+91 " : ""}${d[k].trim()}`),
-      fileName ? `Attachment: ${fileName} (attached to this email)` : "Attachment: none",
-      "Consent: agreed to the privacy notice",
-      "",
-      "Technical question:",
-      d.question.trim(),
-    ].join("\n");
-    location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    if (sending) return;
+    setSending(true);
+    setFailed("");
+    setSent(false);
+    const result = await sendForm("question", { ...values, consent: "yes", website: trap }, { file });
+    setSending(false);
+    if (!result.ok) return setFailed(result.error);
     setSent(true);
+    setValues({ ...EMPTY, vertical: values.vertical });
+    setConsent(false);
+    setFile(null);
+    setFormKey((k) => k + 1);
   }
 
   return (
@@ -155,10 +160,20 @@ export default function TechQuestionForm({ idPrefix = "q", vertical, heading = "
         <textarea {...field("question")} placeholder="Describe your crop, species or farm situation and your question" />
         {err("question")}
       </div>
-      <div className="fld full">
-        <label htmlFor={id("file")}>Attachment (photo, report or document, optional)</label>
-        <input id={id("file")} type="file" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx" onChange={(e) => setFileName(e.target.files?.[0]?.name || "")} />
-        {fileName && <span className="ask-hint">Please attach <strong>{fileName}</strong> in your email app before sending.</span>}
+      <div className={`fld full${fileError ? " bad" : ""}`}>
+        <label htmlFor={id("file")}>Attachment (photo, report or document, optional, up to 5 MB)</label>
+        <input
+          key={formKey}
+          id={id("file")}
+          type="file"
+          accept="image/*,.pdf,.doc,.docx,.xls,.xlsx"
+          onChange={(e) => {
+            const f = e.target.files?.[0] || null;
+            setFile(f);
+            setFileError(f && f.size > MAX_UPLOAD ? "The attachment must be smaller than 5 MB" : "");
+          }}
+        />
+        <span className="err" id={id("file-err")}>{fileError}</span>
       </div>
       <div className="hp" aria-hidden="true">
         <label htmlFor={id("website")}>Website</label>
@@ -182,11 +197,16 @@ export default function TechQuestionForm({ idPrefix = "q", vertical, heading = "
         </label>
         {err("consent")}
       </div>
-      <div className={`ok${sent ? " show" : ""}`} role="status">
+      <div className={`ok${sent || failed ? " show" : ""}${failed ? " fail" : ""}`} role="status" aria-live="polite">
         {sent && (
           <>
-            Your email app should now open with your question filled in. Press <strong>Send</strong> there and it will be routed to our{" "}
-            {values.vertical} technical team. If nothing opened, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or call{" "}
+            <strong>Thank you, your question has been sent</strong> to our {values.vertical} technical team. An expert will get back to
+            you shortly.
+          </>
+        )}
+        {failed && (
+          <>
+            {failed} You can also email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or call{" "}
             <a href={SITE.phoneHref}>{SITE.phone}</a>.
           </>
         )}
@@ -199,8 +219,8 @@ export default function TechQuestionForm({ idPrefix = "q", vertical, heading = "
           </svg>
           Your details are used only to respond to your question.
         </small>
-        <button type="submit" className="btn btn-solid">
-          Submit Your Question{" "}
+        <button type="submit" className="btn btn-solid" disabled={sending} aria-busy={sending}>
+          {sending ? "Sending…" : "Submit Your Question"}{" "}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M5 12h14M13 6l6 6-6 6" />
           </svg>

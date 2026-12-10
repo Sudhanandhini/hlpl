@@ -3,3 +3,5 @@ dist/
 .astro/
 .env
 hlpl-site.zip
+public/api/.env
+!public/api/.env.example

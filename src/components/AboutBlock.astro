@@ -5,12 +5,16 @@ type Props = { more?: boolean; page?: boolean };
 const { more = false, page = false } = Astro.props;
 ---
 
-<section id="about">
+<section id="about" class={page ? "about-page" : undefined}>
   <div class="wrap">
     <div class="about-grid">
       <div class="about-media">
         <figure class="about-img" data-rv="wipe">
-          <img src={url("/images/campus.webp")} alt="Healthline Private Limited (HLPL) headquarters in Bengaluru" loading="lazy" />
+          {page ? (
+            <img src={url("/images/about.jpeg")} alt="Healthline Private Limited (HLPL) campus with sericulture, agriculture and horticulture, poultry and large animals" width="1600" height="900" loading="lazy" />
+          ) : (
+            <img src={url("/images/campus.webp")} alt="Healthline Private Limited (HLPL) headquarters in Bengaluru" loading="lazy" />
+          )}
         </figure>
         <div class="about-seal" data-rv="pop" style="--d:.9s">
           <svg class="about-seal-ring" viewBox="0 0 160 160" aria-hidden="true">
@@ -21,6 +25,7 @@ const { more = false, page = false } = Astro.props;
         </div>
       </div>
       <div class="about-txt">
+        <div class="about-col">
         <span class="about-kicker" data-rv>Who we are</span>
         <h2 data-rv style="--d:.08s">Healthline Private Limited (HLPL)</h2>
         <p class="about-est" data-rv style="--d:.12s">Established in 1984 <span class="about-est-sep" aria-hidden="true"></span> Bengaluru, India</p>
@@ -32,6 +37,8 @@ const { more = false, page = false } = Astro.props;
           With a legacy dating back to 1984, HLPL has built its business on quality, reliability, practical industry knowledge and
           long-standing relationships with farmers, industry professionals, distributors, and institutional customers.
         </p>
+        </div>
+        <div class="about-col">
         <div class="approach" data-rv style="--d:.32s">
           {page ? (
             <h3>Today, HLPL operates across five strategic business divisions:</h3>
@@ -65,6 +72,7 @@ const { more = false, page = false } = Astro.props;
               <a href="#why" class="link">Why choose HLPL <svg class="chev"><use href="#i-chev" /></svg></a>
             )
           }
+        </div>
         </div>
       </div>
     </div>

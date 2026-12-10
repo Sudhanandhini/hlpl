@@ -97,12 +97,13 @@ export default function Header({ current }: Props) {
           <nav aria-label="Main">
             <ul className="menu-list">
               {NAV.map((item, i) => (
-                <li key={item.href}>
+                <li key={item.label}>
                   <a
-                    href={url(item.href)}
+                    href={item.external ? item.href : url(item.href)}
+                    {...(item.external ? { target: "_blank", rel: "noopener" } : {})}
                     ref={i === 0 ? firstLink : undefined}
-                    className={isCurrent(item.href) ? "on" : undefined}
-                    aria-current={isCurrent(item.href) ? "page" : undefined}
+                    className={!item.external && isCurrent(item.href) ? "on" : undefined}
+                    aria-current={!item.external && isCurrent(item.href) ? "page" : undefined}
                     onClick={close}
                   >
                     <span>{item.label}</span>

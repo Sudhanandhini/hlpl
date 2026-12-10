@@ -63,7 +63,7 @@ export const DETAILS: Record<string, ProductDetail> = {
   },
 
   "sanitech-super": {
-    tagline: "A powerful, versatile, safe and user-friendly disinfectant – one disinfectant all around the farm",
+    tagline: "A powerful, versatile, safe and user-friendly disinfectant for poultry farms – one disinfectant all around the farm",
     highlights: ["Stabilised chlorine dioxide 40,000 ppm", "Kills pathogens in 10–30 min"],
     species: ["Poultry farms", "Silkworm rearing houses"],
     composition: { items: ["Stabilised chlorine dioxide (40,000 ppm) with activator crystals"] },
@@ -88,27 +88,25 @@ export const DETAILS: Record<string, ProductDetail> = {
       "100% assured disinfection.",
       "Less solution is required per square metre of floor area, hence cost-effective.",
     ],
+    // Preparation, dosage and packs: HLPL printed product brochure (SANITECH SUPER page), December 2026.
     preparation: [
-      "Add 50 g of activator crystals to 500 ml SANITECH SUPER in a clean, dry container.",
-      "Allow the mixture to stand for 5 minutes until the crystals dissolve completely and the solution turns yellow, indicating activation.",
-      "This activated solution is the stock solution (40,000 ppm concentrate).",
+      "Mix the activator crystals with 500 ml SANITECH SUPER.",
+      "Allow to activate for 5 minutes. The activated solution is the stock solution used in the dosage table.",
     ],
-    // VERIFY: the sericare.com page notes that some values in this table were read from a blurred image.
     dosageTables: [
       {
-        caption: "Application table",
-        head: ["Application", "Required ppm", "Stock solution per 100 L water"],
+        caption: "Dosage (activated solution per litre of water)",
+        head: ["Application", "Activated solution per litre of water"],
         rows: [
-          ["Drinking water treatment", "5–10 ppm", "12.5–25 ml"],
-          ["Disinfection of walls and ceiling", "500 ppm", "1250 ml (1.25 L)"],
-          ["Fogging (presence of birds)", "0.2–0.5 ml*", "50–75 ml"],
-          ["Hatchery and equipment disinfection", "300 ppm", "750 ml"],
-          ["Terminal disinfection (empty shed)", "500–1000 ppm", "1250–2500 ml"],
-          ["Vehicle wheel disinfection pit / foot bath", "300 ppm", "750 ml"],
+          ["Drinking water", "0.5 ml"],
+          ["During viral and bacterial outbreaks", "1 ml"],
+          ["Fogging / presence of birds", "0.5 ml"],
+          ["Hatchery and equipment spraying", "12.5 ml"],
+          ["Foot dipping", "12.5 ml"],
         ],
       },
     ],
-    packs: ["500 ml", "1 L", "5 L"],
+    packs: ["500 ml", "5 L can", "200 L drum"],
     precautions: ["Always dilute before use.", "Prepare fresh stock solution daily."],
   },
 
@@ -795,12 +793,20 @@ export const DETAILS: Record<string, ProductDetail> = {
     packs: ["1 L"],
   },
 
-  "superquinol-60": {
-    tagline: "Four-way growth promoter with Salmonella and Clostridium countering factors – antibiotic free",
-    intro: "SuperQuinol is a blend of potentiated chlorohydroxyquinoline, designed specifically to eliminate Clostridia and Salmonella species, apart from other pathogens.",
-    highlights: ["Antibiotic free", "60% pCHQ", "3-day withdrawal"],
+  // Source: HLPL printed product brochure (SuperQuinol OS page), December 2026.
+  "superquinol-os": {
+    tagline: "Four-way growth promoter with Salmonella and Clostridium countering factors – antibiotic free gut ecology modifier",
+    intro:
+      "SuperQuinol OS is a blend of potentiated chlorohydroxyquinoline, organic acid salts and mannan oligosaccharides. The product is designed specifically to eliminate Clostridia and Salmonella species, apart from other pathogens. A unique product that promotes growth through its four-way action.",
+    highlights: ["Antibiotic free", "55% pCHQ", "Gut ecology modifier", "3-day withdrawal"],
     species: ["Broilers", "Layers"],
-    composition: { rows: [["Potentiated chlorohydroxyquinoline (pCHQ)", "60%"]] },
+    composition: {
+      rows: [
+        ["Potentiated chlorohydroxyquinoline (pCHQ)", "55%"],
+        ["Acidifiers", "2.5%"],
+        ["MOS (mannan oligosaccharides)", "2.5%"],
+      ],
+    },
     mode: [
       "Better chelating action by potentiated chlorohydroxyquinoline (pCHQ).",
       "Higher lipophilicity ensures better access to the active metallic prosthetic sites of respiratory enzymes in pathogenic microbes.",
@@ -822,7 +828,7 @@ export const DETAILS: Record<string, ProductDetail> = {
       "Controls diarrhoea by slowing intestinal motility.",
     ],
     dosage: ["Broilers and layers: 100 g per ton of feed for growth promotion."],
-    packs: ["1 kg", "25 kg bag"],
+    packs: ["1 kg bag", "25 kg bag"],
     precautions: ["Even at double dose, SuperQuinol does not leave traces in blood plasma or muscle tissue, and is safe for dressed birds."],
     withdrawal: "Suggested withdrawal period for CHQ: 3 days prior to slaughter.",
   },
@@ -886,6 +892,38 @@ export const DETAILS: Record<string, ProductDetail> = {
     ],
     dosage: ["Poultry: 50–75 g per ton of feed.", "Laying birds: 30–45 g per ton of feed.", "Or as directed by a veterinarian or animal nutritionist."],
     storage: "Store in a dry, cool place away from heat and direct sunlight.",
+  },
+
+  // Source: HLPL printed product brochure (SUPERQUINOL 12.5% Feed Grade page), December 2026.
+  "superquinol-12-5": {
+    tagline: "Chlorohydroxyquinoline 12.5% (feed grade)",
+    intro:
+      "SUPERQUINOL reduces the load of pathogenic bacteria in the feed and intestine. It slows down the motility of the gastrointestinal tract, so the transit time of the ingested feed gets longer, which leads to better digestion and absorption of nutrients.",
+    highlights: ["Chlorohydroxyquinoline 12.5%", "Feed grade", "2-year shelf life"],
+    species: ["Poultry", "Layers", "Swine", "Calves"],
+    composition: { rows: [["Chlorohydroxyquinoline", "12.5%"], ["Excipients", "Q.S."]] },
+    mode: [
+      "Combines with the metallic prosthetic group of respiratory enzymes in the cytoplasmic membrane of organisms, depriving the cell of respiration and consequently destroying it.",
+    ],
+    benefits: [
+      "Improves growth rate and feed conversion efficiency.",
+      "Improves egg production in layers, with better egg grading.",
+      "Helps overcome wet droppings and scour crop.",
+      "Ensures better absorption of nutrients.",
+    ],
+    dosage: [
+      "Mix uniformly throughout the feed.",
+      "Poultry / swine, for growth promotion: 250–500 g per ton of feed.",
+      "Calves: 10–15 g up to 50 kg body weight, or as recommended by a nutritionist or consultant.",
+    ],
+    properties: [
+      ["Description", "Yellowish white to yellowish grey granular powder with a characteristic odour of cresol"],
+      ["Moisture", "Not more than 2%"],
+    ],
+    packs: ["1 kg metallised poly pack", "25 kg metallised poly pack"],
+    storage: "Store in a cool, dry place.",
+    shelfLife: "2 years from the date of manufacture.",
+    precautions: ["Keep the container tightly closed and away from light."],
   },
 
   "triquinol-12-5": {
