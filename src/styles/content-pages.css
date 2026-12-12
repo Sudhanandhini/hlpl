@@ -1562,12 +1562,9 @@ body.page-content {
 }
 @media (max-width: 560px) {
   .kx-tabs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* one tab per row, in order 01–05, so long names never break mid-word */
+    grid-template-columns: 1fr;
     gap: 0.5rem;
-  }
-  /* odd one out (05) spans the full row */
-  .kx-tab:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
   }
   .kx-tab {
     gap: 0.55rem;
@@ -1582,8 +1579,7 @@ body.page-content {
     font-size: 0.75rem;
   }
   .kx-tab-name {
-    font-size: 0.85rem;
-    overflow-wrap: anywhere;
+    font-size: 0.9rem;
   }
 }
 @media (max-width: 900px) {

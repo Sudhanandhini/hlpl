@@ -1,14 +1,14 @@
 # HLPL website - Apache settings for cPanel / shared hosting
-# The site lives in the /hlpl/ folder (public_html/hlpl). If you move it,
-# change "/hlpl/" below and `base` in astro.config.mjs to match.
+# The site lives at the domain root (https://hlplgroup.com/, public_html). If you move it
+# to a sub-folder, change "/" below and `base` in astro.config.mjs to match.
 
 Options -Indexes
 DirectoryIndex index.html
-ErrorDocument 404 /hlpl/404.html
+ErrorDocument 404 /404.html
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteBase /hlpl/
+  RewriteBase /
 
   # Always use HTTPS (turn on the free SSL certificate in cPanel > SSL/TLS Status first)
   RewriteCond %{HTTPS} !=on
@@ -19,7 +19,7 @@ ErrorDocument 404 /hlpl/404.html
   RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
   RewriteRule ^(.*/)?index\.html$ $1 [L,R=301]
 
-  # /hlpl/about -> /hlpl/about/ (pages are folders with an index.html)
+  # /about -> /about/ (pages are folders with an index.html)
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME}/index.html -f
   RewriteRule ^(.*[^/])$ $1/ [L,R=301]

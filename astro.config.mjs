@@ -8,8 +8,10 @@ import { fileURLToPath } from "node:url";
 
 // Where the site is hosted. When it moves to its own domain, change these two
 // (e.g. site: "https://www.hlplgroup.com", base: "/") and rebuild.
-const SITE_URL = "https://sunsysweb.co.in";
-const BASE_PATH = "/hlpl";
+const SITE_URL = "https://hlplgroup.com";
+const BASE_PATH = "/";
+// BASE_PATH without its trailing slash, for joining paths: "/" -> "", "/hlpl/" -> "/hlpl"
+const BASE = BASE_PATH.replace(/\/$/, "");
 
 // `astro dev` can't run PHP, so in dev we start PHP's built-in server for public/ and forward
 // /hlpl/api/* to it: the forms (public/api/send-mail.php) then really send email on localhost too.
@@ -29,7 +31,7 @@ function phpDevServer() {
         // forward /hlpl/api/* to PHP (registered before Vite serves public/ as plain files)
         server.middlewares.use((req, res, next) => {
           // Astro has already stripped the /hlpl base here, but accept both forms
-          const path = req.url?.startsWith(`${BASE_PATH}/api/`) ? req.url.slice(BASE_PATH.length) : req.url;
+          const path = req.url?.startsWith(`${BASE}/api/`) ? req.url.slice(BASE.length) : req.url;
           if (!path?.startsWith("/api/")) return next();
           // same rule as public/api/.htaccess on the server: only the PHP script is reachable
           if (!/^\/api\/[\w-]+\.php(\?|$)/.test(path)) {
@@ -72,24 +74,26 @@ export default defineConfig({
   redirects: {
     "/expertise/sericulture": "https://www.sericare.com/",
     // Agriculture and Horticulture are now one division
-    "/expertise/agriculture": `${BASE_PATH}/expertise/agriculture-horticulture/`,
-    "/expertise/horticulture": `${BASE_PATH}/expertise/agriculture-horticulture/`,
+    "/expertise/agriculture": `${BASE}/expertise/agriculture-horticulture/`,
+    "/expertise/horticulture": `${BASE}/expertise/agriculture-horticulture/`,
     // product pages renamed or removed in the new portfolio (powder and liquid now listed separately)
-    "/products/super-g": `${BASE_PATH}/products/super-g-powder/`,
-    "/products/vitaliv": `${BASE_PATH}/products/vitaliv-powder/`,
-    "/products/sanitech-super-activator": `${BASE_PATH}/products/sanitech-super/`,
-    "/products/poultry-range": `${BASE_PATH}/products/`,
-    "/products/cattle-range": `${BASE_PATH}/products/`,
-    "/products/triquinol": `${BASE_PATH}/products/`,
-    "/products/superquinol-60": `${BASE_PATH}/products/superquinol-os/`,
+    "/products/super-g": `${BASE}/products/super-g-powder/`,
+    "/products/vitaliv": `${BASE}/products/vitaliv-powder/`,
+    "/products/sanitech-super-activator": `${BASE}/products/sanitech-super/`,
+    "/products/poultry-range": `${BASE}/products/`,
+    "/products/cattle-range": `${BASE}/products/`,
+    "/products/triquinol": `${BASE}/products/`,
+    "/products/superquinol-60": `${BASE}/products/superquinol-os/`,
     // division pages now named after the verticals
-    "/products/animal-health": `${BASE_PATH}/products/poultry/`,
-    "/products/animal-welfare": `${BASE_PATH}/products/large-animals/`,
-    "/expertise/animal-health": `${BASE_PATH}/expertise/poultry/`,
-    "/expertise/animal-welfare": `${BASE_PATH}/expertise/large-animals/`,
+    "/products/animal-health": `${BASE}/products/poultry/`,
+    "/products/animal-welfare": `${BASE}/products/large-animals/`,
+    "/expertise/animal-health": `${BASE}/expertise/poultry/`,
+    "/expertise/animal-welfare": `${BASE}/expertise/large-animals/`,
   },
   // hide Astro's floating developer toolbar in `astro dev` (it never appears on the live site)
   devToolbar: { enabled: false },
+  // builds use their own Vite cache, so building while `astro dev` runs can't break the dev server's cache
+  vite: process.argv.includes("build") ? { cacheDir: "node_modules/.vite-build" } : {},
   integrations: [
     phpDevServer(),
     react(),
